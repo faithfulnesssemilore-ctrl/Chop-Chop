@@ -18,9 +18,6 @@
             </div>
          </div>
       </div>
-      <!-- ============================================================
-         NAVBAR
-         ============================================================ -->
       <nav class="navbar navbar-expand-lg" id="nav">
          <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
@@ -33,7 +30,7 @@
                </div>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-            <i class="fas fa-bars" style="color:var(--primary);font-size:1.35rem;"></i>
+               <i class="fas fa-bars" style="color:var(--primary);font-size:1.35rem;"></i>
             </button>
             <div class="collapse navbar-collapse" id="navmenu">
                <ul class="navbar-nav mx-auto">
@@ -46,59 +43,48 @@
                   <li class="nav-item"><a class="nav-link" href="#contact-section">Contact</a></li>
                </ul>
                <div class="d-flex align-items-center gap-1">
-                  <!-- FIX 1: Search button -->
                   <button id="navSearchBtn" title="Search"><i class="fas fa-search"></i></button>
-                  <a href="#menu" class="nav-link nav-cta"><i class="fas fa-shopping-bag me-1"></i>Order Now</a>
+                  @auth
+                     @if (auth()->user()->hasRole('super_admin') || auth()->user()->hasRole('admin'))
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link"><i class="fas fa-gauge-high me-1"></i>Admin</a>
+                     @else
+                        <a href="{{ route('account.orders.index') }}" class="nav-link"><i class="fas fa-user me-1"></i>My Orders</a>
+                        @if (auth()->user()->hasRole('customer'))
+                           <a href="{{ route('account.addresses.index') }}" class="nav-link">Addresses</a>
+                           <a href="{{ route('account.wishlist.index') }}" class="nav-link">Wishlist</a>
+                        @endif
+                     @endif
+                  @else
+                     <a href="{{ route('login') }}" class="nav-link"><i class="fas fa-user me-1"></i>Sign in</a>
+                  @endauth
+                  <a href="{{ route('cart.show') }}" class="nav-link nav-cta" aria-label="Shopping cart, {{ $cartItemCount ?? 0 }} {{ ($cartItemCount ?? 0) === 1 ? 'item' : 'items' }}">
+                     <i class="fas fa-shopping-bag me-1" aria-hidden="true"></i>My Cart
+                     <span id="cartCount" class="badge bg-light text-dark ms-1">{{ $cartItemCount ?? 0 }}</span>
+                  </a>
                </div>
             </div>
          </div>
       </nav>
-      <!-- ============================================================
-         FIX 1 � SEARCH OVERLAY POPUP
-         ============================================================ -->
       <div id="searchOv">
          <button class="sovclose" id="searchClose"><i class="fas fa-times"></i></button>
          <div class="sovbox">
             <h4>What are you craving today?</h4>
-            <div class="sovinput">
-               <input type="text" id="searchInput" placeholder="Search burgers, pizza, chicken..." autocomplete="off"/>
-               <button><i class="fas fa-search"></i></button>
-            </div>
-            <!-- Categories inside search box -->
+            <form class="sovinput" method="GET" action="{{ route('products.index') }}">
+               <input type="search" id="searchInput" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Search burgers, pizza, chicken..." autocomplete="off" maxlength="100"/>
+               <button type="submit" aria-label="Search menu"><i class="fas fa-search" aria-hidden="true"></i></button>
+            </form>
             <div class="sovcats">
-               <div class="sovcat active" data-cat="all">
-                  <img src="{{ asset('assets/images/menu/1.jpg') }}" alt=""/>All Items
-               </div>
-               <div class="sovcat" data-cat="burgers">
-                  <img src="{{ asset('assets/images/menu/1.jpg') }}" alt=""/>Burgers
-               </div>
-               <div class="sovcat" data-cat="pizza">
-                  <img src="{{ asset('assets/images/menu/2.jpg') }}" alt=""/>Pizza
-               </div>
-               <div class="sovcat" data-cat="chicken">
-                  <img src="{{ asset('assets/images/menu/3.jpg') }}" alt=""/>Chicken
-               </div>
-               <div class="sovcat" data-cat="wraps">
-                  <img src="{{ asset('assets/images/menu/4.jpg') }}" alt=""/>Wraps
-               </div>
-               <div class="sovcat" data-cat="pasta">
-                  <img src="{{ asset('assets/images/menu/5.jpg') }}" alt=""/>Pasta
-               </div>
-               <div class="sovcat" data-cat="desserts">
-                  <img src="{{ asset('assets/images/menu/6.jpg') }}" alt=""/>Desserts
-               </div>
+               <div class="sovcat active" data-cat="all"><img src="{{ asset('assets/images/menu/1.jpg') }}" alt=""/>All Items</div>
+               <div class="sovcat" data-cat="burgers"><img src="{{ asset('assets/images/menu/1.jpg') }}" alt=""/>Burgers</div>
+               <div class="sovcat" data-cat="pizza"><img src="{{ asset('assets/images/menu/2.jpg') }}" alt=""/>Pizza</div>
+               <div class="sovcat" data-cat="chicken"><img src="{{ asset('assets/images/menu/3.jpg') }}" alt=""/>Chicken</div>
+               <div class="sovcat" data-cat="wraps"><img src="{{ asset('assets/images/menu/4.jpg') }}" alt=""/>Wraps</div>
+               <div class="sovcat" data-cat="pasta"><img src="{{ asset('assets/images/menu/5.jpg') }}" alt=""/>Pasta</div>
+               <div class="sovcat" data-cat="desserts"><img src="{{ asset('assets/images/menu/6.jpg') }}" alt=""/>Desserts</div>
             </div>
             <div class="sovtrend">
                <p><i class="fas fa-fire me-1" style="color:var(--secondary);"></i>Trending Searches</p>
-               <span class="ttag">Smash Burger</span>
-               <span class="ttag">Nashville Chicken</span>
-               <span class="ttag">Truffle Pizza</span>
-               <span class="ttag">Lava Cake</span>
-               <span class="ttag">Loaded Fries</span>
-               <span class="ttag">Mango Shake</span>
+               <span class="ttag">Smash Burger</span><span class="ttag">Nashville Chicken</span><span class="ttag">Truffle Pizza</span><span class="ttag">Lava Cake</span><span class="ttag">Loaded Fries</span><span class="ttag">Mango Shake</span>
             </div>
          </div>
       </div>
-      <!-- ============================================================
-         HERO
-         ============================================================ -->

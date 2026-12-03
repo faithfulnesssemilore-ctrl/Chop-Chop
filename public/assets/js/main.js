@@ -7,7 +7,8 @@ AOS.init({
 /* NAVBAR SCROLL & ACTIVE LINK  */
 window.addEventListener('scroll', function() {
     document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-    document.getElementById('btt').classList.toggle('show', window.scrollY > 300);
+    var backToTop = document.getElementById('btt');
+    if (backToTop) backToTop.classList.toggle('show', window.scrollY > 300);
     document.querySelectorAll('section[id]').forEach(function(sec) {
         var top = sec.offsetTop - 110,
             bot = top + sec.offsetHeight;
@@ -81,6 +82,7 @@ document.querySelectorAll('.sovcat').forEach(function(btn) {
         });
         this.classList.add('active');
         var f = this.getAttribute('data-cat');
+        if (!document.getElementById('menu')) return;
         closeSearch();
         setTimeout(function() {
             filterMenu(f);
@@ -164,7 +166,16 @@ document.querySelectorAll('.catcard').forEach(function(card) {
 
 
 var menuPop = document.getElementById('menuPop');
+function closeMenuPop() {
+    if (!menuPop) return;
+    menuPop.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+if (menuPop) {
 var mpQty = 1;
+var selectedProductSlug = '';
+var selectedProductStock = 0;
 
 function openMenuPop(card) {
     var img = card.getAttribute('data-img');
@@ -178,26 +189,21 @@ function openMenuPop(card) {
     var time = card.getAttribute('data-time');
     var desc = card.getAttribute('data-desc');
     var tags = card.getAttribute('data-tags') || '';
+    selectedProductSlug = card.getAttribute('data-slug');
+    selectedProductStock = parseInt(card.getAttribute('data-stock'), 10) || 0;
 
     document.getElementById('mpImg').setAttribute('src', img);
     document.getElementById('mpCat').textContent = cat;
     document.getElementById('mpTitle').textContent = title;
 
-    var full = Math.round(rating),
-        empty = 5 - full;
-    document.getElementById('mpStars').innerHTML =
-        '<i class="fas fa-star"></i>'.repeat(full) + 'â˜†'.repeat(empty) +
-        ' <span style="color:#bbb;font-size:.78rem;">' + rating + ' (' + reviews + ' reviews)</span>';
+    document.getElementById('mpStars').textContent = selectedProductStock + ' available';
 
     document.getElementById('mpDesc').textContent = desc;
 
     document.getElementById('mpPrice').innerHTML =
         price + (old ? '<small style="color:#ccc;text-decoration:line-through;margin-left:8px;font-size:1rem;">' + old + '</small>' : '');
 
-    document.getElementById('mpMeta').innerHTML =
-        '<div class="mpm"><div class="mpmv">' + cal + ' kcal</div><div class="mpml">Calories</div></div>' +
-        '<div class="mpm"><div class="mpmv">' + time + ' min</div><div class="mpml">Prep Time</div></div>' +
-        '<div class="mpm"><div class="mpmv">' + rating + '/5</div><div class="mpml">Rating</div></div>';
+    document.getElementById('mpMeta').textContent = '';
 
     document.getElementById('mpTags').innerHTML =
         tags.split(',').filter(Boolean).map(function(t) {
@@ -208,6 +214,8 @@ function openMenuPop(card) {
     document.getElementById('mpQnum').textContent = 1;
     document.getElementById('mpAddCart').innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
     document.getElementById('mpAddCart').style.background = '';
+    document.getElementById('mpAddCart').disabled = selectedProductStock < 1;
+    document.getElementById('mpCartMessage').textContent = selectedProductStock < 1 ? 'Currently unavailable.' : '';
 
     menuPop.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -216,6 +224,10 @@ function openMenuPop(card) {
 // Card click open popup
 document.querySelectorAll('.mcard').forEach(function(card) {
     card.addEventListener('click', function() {
+        if (this.dataset.url) {
+            window.location.href = this.dataset.url;
+            return;
+        }
         openMenuPop(this);
     });
 });
@@ -245,14 +257,11 @@ menuPop.addEventListener('click', function(e) {
     if (e.target === this) closeMenuPop();
 });
 
-function closeMenuPop() {
-    menuPop.classList.remove('open');
-    document.body.style.overflow = '';
-}
-
 // Qty +/-
 document.getElementById('mpPlus').addEventListener('click', function() {
-    document.getElementById('mpQnum').textContent = ++mpQty;
+    if (mpQty < selectedProductStock && mpQty < 20) {
+        document.getElementById('mpQnum').textContent = ++mpQty;
+    }
 });
 document.getElementById('mpMinus').addEventListener('click', function() {
     if (mpQty > 1) document.getElementById('mpQnum').textContent = --mpQty;
@@ -260,20 +269,51 @@ document.getElementById('mpMinus').addEventListener('click', function() {
 
 // Add to cart button
 document.getElementById('mpAddCart').addEventListener('click', function() {
-    var cnt = parseInt(document.getElementById('cartCount').textContent) + mpQty;
-    document.getElementById('cartCount').textContent = cnt;
-    this.innerHTML = '<i class="fas fa-check"></i> Added to Cart!';
-    this.style.background = 'linear-gradient(135deg,var(--green),#1a4a35)';
-    var self = this;
-    setTimeout(function() {
-        closeMenuPop();
-        self.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
-        self.style.background = '';
-    }, 1000);
+    var button = this;
+    var message = document.getElementById('mpCartMessage');
+    button.disabled = true;
+    message.textContent = 'Adding to cart...';
+
+    fetch(button.dataset.cartUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ product_slug: selectedProductSlug, quantity: mpQty })
+    }).then(function(response) {
+        return response.json().then(function(data) {
+            if (!response.ok) {
+                throw new Error(data.errors?.quantity?.[0] || data.message || 'Unable to add this item.');
+            }
+            return data;
+        });
+    }).then(function(data) {
+        var cartCount = document.getElementById('cartCount');
+        if (cartCount) {
+            cartCount.textContent = data.count;
+            cartCount.closest('a')?.setAttribute('aria-label', 'Shopping cart, ' + data.count + ' ' + (data.count === 1 ? 'item' : 'items'));
+        }
+        message.textContent = 'Added to your cart.';
+        setTimeout(closeMenuPop, 700);
+    }).catch(function(error) {
+        message.textContent = error.message;
+        button.disabled = selectedProductStock < 1;
+    });
 });
+}
 
 
 var galPop = document.getElementById('galPop');
+function closeGal() {
+    if (!galPop) return;
+    galPop.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+if (galPop) {
 var galData = [];
 var galIdx = 0;
 
@@ -303,17 +343,13 @@ galPop.addEventListener('click', function(e) {
     if (e.target === this) closeGal();
 });
 
-function closeGal() {
-    galPop.classList.remove('open');
-    document.body.style.overflow = '';
-}
-
 document.getElementById('gpPrev').addEventListener('click', function() {
     openGal((galIdx - 1 + galData.length) % galData.length);
 });
 document.getElementById('gpNext').addEventListener('click', function() {
     openGal((galIdx + 1) % galData.length);
 });
+}
 
 /*  ESC key closes everything */
 document.addEventListener('keydown', function(e) {
@@ -326,7 +362,7 @@ document.addEventListener('keydown', function(e) {
 });
 
 
-new Swiper('.tesSwiper', {
+if (document.querySelector('.tesSwiper')) new Swiper('.tesSwiper', {
     slidesPerView: 1,
     spaceBetween: 22,
     loop: true,
@@ -352,7 +388,7 @@ new Swiper('.tesSwiper', {
 var cH = 8,
     cM = 45,
     cS = 30;
-setInterval(function() {
+if (document.getElementById('cdH')) setInterval(function() {
     cS--;
     if (cS < 0) {
         cS = 59;

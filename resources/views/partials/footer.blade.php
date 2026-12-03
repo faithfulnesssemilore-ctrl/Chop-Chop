@@ -17,13 +17,9 @@
             </div>
          </div>
       </section>
-	  
-      <!-- ============================================================
-         FIX 6 � CONTACT FORM
-         ============================================================ -->
       <footer>
          <div class="container">
-            <div class="row g-5">
+            <div class="row g-4">
                <div class="col-lg-4">
                   <div class="fnm">Chop <span>Chop Naija</span></div>
                   <p class="fdesc">We bring the world's finest flavors together in a fast, friendly, and affordable experience. Every meal crafted with love.</p>

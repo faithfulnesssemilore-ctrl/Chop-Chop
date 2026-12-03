@@ -1,12 +1,59 @@
 <?php
 
+use App\Http\Controllers\Account\AddressController;
+use App\Http\Controllers\Account\OrderController as AccountOrderController;
+use App\Http\Controllers\Account\WishlistController;
+use App\Http\Controllers\Admin\AdminInventoryController;
+use App\Http\Controllers\Admin\AdminOrderController;
+use App\Http\Controllers\Admin\AdminProductImageController;
+use App\Http\Controllers\Admin\AdminProductVariantController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/products', [PageController::class, 'index'])->name('products.index');
+Route::get('/products/{slug}', [PageController::class, 'product'])->name('products.show');
+Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
+Route::post('/cart/items', [CartController::class, 'store'])
+    ->middleware('throttle:30,1')
+    ->name('cart.items.store');
+Route::patch('/cart/items/{product:slug}', [CartController::class, 'update'])->name('cart.items.update');
+Route::delete('/cart/items/{product:slug}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+Route::patch('/cart/line-items/{cartItem}', [CartController::class, 'updateLineItem'])->name('cart.line-items.update');
+Route::delete('/cart/line-items/{cartItem}', [CartController::class, 'destroyLineItem'])->name('cart.line-items.destroy');
+Route::post('/checkout', [CheckoutController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('checkout.store');
+Route::get('/orders/{order:uuid}', [CheckoutController::class, 'show'])->name('orders.show');
+Route::get('/menu', [PageController::class, 'menu'])->name('menu');
+Route::post('/email/verify-code', [EmailVerificationController::class, 'verify'])
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('email-verification.verify-code');
+
+Route::middleware(['auth', 'verified', 'account.active'])
+    ->prefix('account')
+    ->name('account.')
+    ->group(function (): void {
+        Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
+        Route::get('/addresses', [AddressController::class, 'index'])->name('addresses.index');
+        Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
+        Route::patch('/addresses/{address}', [AddressController::class, 'update'])->name('addresses.update');
+        Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
+        Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+        Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+        Route::delete('/wishlist/{product}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+        Route::get('/security', fn () => view('pages.account-security'))->name('security');
+    });
 Route::post('/reservations', [ReservationController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('reservations.store');
@@ -16,3 +63,58 @@ Route::post('/contact', [ContactController::class, 'store'])
 Route::post('/newsletter', [NewsletterController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('newsletter.store');
+
+Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])
+    ->middleware('guest')
+    ->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
+    ->middleware('guest')
+    ->name('google.callback');
+Route::get('/home', fn () => redirect()->route('home'));
+
+Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::get('/', DashboardController::class)
+            ->middleware('can:view_admin_dashboard')
+            ->name('dashboard');
+
+        Route::resource('products', AdminProductController::class)
+            ->only(['index', 'create', 'store', 'edit', 'update'])
+            ->middleware('can:manage_products');
+
+        Route::post('/products/{product}/variants', [AdminProductVariantController::class, 'store'])
+            ->middleware('can:manage_products')
+            ->name('products.variants.store');
+        Route::patch('/variants/{variant}', [AdminProductVariantController::class, 'update'])
+            ->middleware('can:manage_products')
+            ->name('variants.update');
+        Route::post('/inventory/{variant}/adjust', [AdminInventoryController::class, 'adjust'])
+            ->middleware('can:manage_inventory')
+            ->name('inventory.adjust');
+        Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+            ->middleware('can:manage_orders')
+            ->name('orders.status');
+        Route::post('/products/{product}/images', [AdminProductImageController::class, 'store'])
+            ->middleware('can:manage_products')
+            ->name('products.images.store');
+        Route::delete('/product-images/{image}', [AdminProductImageController::class, 'destroy'])
+            ->middleware('can:manage_products')
+            ->name('product-images.destroy');
+
+        Route::get('/users', [AdminUserController::class, 'index'])
+            ->middleware('can:manage_roles')
+            ->name('users.index');
+        Route::patch('/users/{user}/status', [AdminUserController::class, 'updateStatus'])
+            ->middleware('can:suspend_users')
+            ->name('users.status');
+        Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])
+            ->middleware('can:manage_roles')
+            ->name('users.role');
+        Route::delete('/users/{user}/sessions', [AdminUserController::class, 'logoutSessions'])
+            ->middleware('can:suspend_users')
+            ->name('users.sessions');
+    });
+
+require __DIR__.'/api.php';
