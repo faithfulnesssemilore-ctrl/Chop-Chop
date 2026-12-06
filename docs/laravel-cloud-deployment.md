@@ -173,3 +173,30 @@ Before redeployment, verify:
 - Uploaded product images are tested in the production environment.
 
 No Cloudflare domain or R2 configuration was changed in this step.
+
+## Production environment variables
+
+Use [`.env.production.example`](../../.env.production.example) as the configuration template. Laravel Cloud injects database and object-storage values when resources are attached. Store real secrets in Laravel Cloud environment variables or Secrets Manager.
+
+Required production groups:
+
+- Application: `APP_KEY`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_NAME`
+- Database: Cloud-injected MySQL values
+- Storage: Cloud-injected public bucket values and `FILESYSTEM_DISK=public`
+- Sessions and cache: `SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, `CACHE_STORE=database`
+- Queue: `QUEUE_CONNECTION=database` until managed queues are justified
+- Mail: `MAIL_MAILER=resend` after Resend is attached
+- Google: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`
+- Paystack: `PAYSTACK_SECRET_KEY`, `PAYSTACK_WEBHOOK_SECRET`, `PAYSTACK_RESERVATION_MINUTES`
+
+Do not commit `.env.production` or secret values.
+
+## 2026-12-06: GitHub Actions unit-suite failure
+
+GitHub Actions reported:
+
+```text
+Test directory "/home/runner/work/Chop-Chop/Chop-Chop/tests/Unit" not found
+```
+
+The repository had removed the Laravel example unit test, but `phpunit.xml` still declared a Unit test suite. The suite declaration was removed. The CI workflow now runs all tests found in `tests/Feature`.
