@@ -1,4 +1,4 @@
-# Laravel Cloud Deployment Record
+see no i am not writing anything in the terminal i trust to paste it my self in .env # Laravel Cloud Deployment Record
 
 ## 2026-12-06: Public Object Storage
 
@@ -218,3 +218,53 @@ Test directory "/home/runner/work/Chop-Chop/Chop-Chop/tests/Unit" not found
 ```
 
 The repository had removed the Laravel example unit test, but `phpunit.xml` still declared a Unit test suite. The suite declaration was removed. The CI workflow now runs all tests found in `tests/Feature`.
+
+## Paystack configuration
+
+### URLs
+
+The application defines these routes:
+
+- Callback: `https://chop-chop-production-drhyek.laravel.cloud/payments/paystack/callback`
+- Webhook: `https://chop-chop-production-drhyek.laravel.cloud/webhooks/paystack`
+
+For local testing through ngrok:
+
+- Set `APP_URL` to the ngrok HTTPS URL.
+- Callback: `<ngrok-url>/payments/paystack/callback`
+- Webhook: `<ngrok-url>/webhooks/paystack`
+
+Use `/webhooks/paystack`, not `/paystack/webhook`; the current application route is `/webhooks/paystack`.
+
+### Laravel environment
+
+Local placeholders are in ignored `.env`:
+
+- `PAYSTACK_PUBLIC_KEY`
+- `PAYSTACK_SECRET_KEY`
+- `PAYSTACK_WEBHOOK_SECRET`
+- `PAYSTACK_BASE_URL=https://api.paystack.co`
+- `PAYSTACK_RESERVATION_MINUTES=30`
+
+`PAYSTACK_PUBLIC_KEY` is public and is stored for dashboard/frontend configuration. `PAYSTACK_SECRET_KEY` and `PAYSTACK_WEBHOOK_SECRET` must remain secret.
+
+For the initial test setup, use Paystack test keys. If no separate webhook signing secret is issued, set `PAYSTACK_WEBHOOK_SECRET` to the test secret key so the app can verify its legacy and modern signature formats.
+
+### Paystack dashboard actions
+
+1. Enable Test Mode.
+2. Configure the test callback URL with the Cloud or ngrok callback URL.
+3. Configure the webhook URL with `/webhooks/paystack` on the matching environment.
+4. Paste the test public key into `PAYSTACK_PUBLIC_KEY` only on the environment that should use it.
+5. Store the test secret key in `PAYSTACK_SECRET_KEY`.
+6. Store the webhook signing secret in `PAYSTACK_WEBHOOK_SECRET`, or use the test secret key as the webhook secret if that is the dashboard's supported setup.
+7. Do not place a live secret or live webhook secret in Git, `.env.example`, or the deployment log.
+
+### Security checks
+
+- Checkout reloads prices and inventory server-side.
+- The callback verifies the Paystack reference and amount in NGN.
+- The webhook checks a timestamped HMAC signature.
+- Payment settlement uses database row locks and inventory confirmation.
+- The webhook route bypasses CSRF but enforces Paystack signature verification.
+- Use test keys until callback and webhook flows are verified locally and on staging.
