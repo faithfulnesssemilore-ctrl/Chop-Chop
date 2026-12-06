@@ -20,6 +20,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'account.active' => EnsureAccountIsActive::class,
             'privileged.mfa' => EnsurePrivilegedUserHasTwoFactor::class,
         ]);
+        $middleware->redirectGuestsTo(fn (Request $request): string => $request->is('admin', 'admin/*')
+            ? route('admin.login')
+            : route('login'));
+        $middleware->redirectUsersTo(fn (Request $request): string => $request->user()?->hasAnyRole(['admin', 'super_admin'])
+            ? route('admin.dashboard')
+            : route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

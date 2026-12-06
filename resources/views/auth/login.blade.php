@@ -3,60 +3,70 @@
 @section('title', 'Sign in')
 
 @section('content')
-<section class="py-5">
+<section class="customer-auth-page customer-auth-login">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-5">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
-                        <h2 class="mb-4">Welcome back</h2>
-
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul class="mb-0">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        <form method="POST" action="{{ route('login') }}">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email address</label>
-                                <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control" required autofocus>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="password" class="form-label">Password</label>
-                                <input id="password" type="password" name="password" class="form-control" required>
-                            </div>
-
-                            <div class="mb-3 form-check">
-                                <input id="remember" type="checkbox" name="remember" class="form-check-input">
-                                <label for="remember" class="form-check-label">Remember me</label>
-                            </div>
-
-                            <button type="submit" class="btn btn-dark w-100">Sign in</button>
-                        </form>
-
-                        <div class="mt-3 text-center">
-                            <a href="{{ route('password.request') }}" class="text-decoration-none">Forgot your password?</a>
-                        </div>
-
-                        <hr class="my-4">
-
-                        <a href="{{ route('google.redirect') }}" class="btn btn-outline-dark w-100">Continue with Google</a>
-
-                        <div class="mt-3 text-center">
-                            <span>New here?</span>
-                            <a href="{{ route('register') }}" class="text-decoration-none">Create an account</a>
-                        </div>
-                    </div>
+        <div class="customer-auth-layout">
+            <aside class="auth-story">
+                <img src="{{ asset('assets/images/banner-img.jpg') }}" alt="A freshly prepared Chop Chop Naija meal">
+                <div class="auth-story-copy">
+                    <p class="auth-eyebrow">GOOD FOOD, YOUR WAY</p>
+                    <h1>Your next favourite is waiting.</h1>
+                    <p>Sign in to pick up where you left off and keep your orders close.</p>
+                    <a href="{{ route('products.index') }}">Explore the menu <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
-            </div>
+            </aside>
+
+            <section class="auth-panel" aria-labelledby="login-form-title">
+                <div class="auth-panel-inner">
+                    <p class="auth-eyebrow">YOUR CHOP CHOP ACCOUNT</p>
+                    <h2 id="login-form-title">Welcome back</h2>
+                    <p class="auth-intro">Sign in to continue to your account.</p>
+
+                    @if ($errors->any())
+                        <div class="alert alert-danger auth-errors" role="alert">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('login') }}" class="auth-form">
+                        @csrf
+
+                        <div class="auth-field">
+                            <label for="email" class="form-label">Email address</label>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="username" required>
+                        </div>
+
+                        <div class="auth-field">
+                            <div class="auth-password-heading">
+                                <label for="password" class="form-label">Password</label>
+                                <a href="{{ route('password.request') }}">Forgot password?</a>
+                            </div>
+                            <input id="password" type="password" name="password" class="form-control" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="auth-form-options">
+                            <label class="auth-remember" for="remember">
+                                <input id="remember" type="checkbox" name="remember" value="1">
+                                <span>Keep me signed in</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="store-button store-button-primary auth-submit">Sign in <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+
+                    <div class="auth-divider"><span>or continue with</span></div>
+
+                    <a href="{{ route('google.redirect') }}" class="auth-google-button">Continue with Google</a>
+
+                    <p class="auth-switch">New to Chop Chop? <a href="{{ route('register') }}">Create an account</a></p>
+
+                    <a href="{{ route('admin.login') }}" class="auth-staff-link">Staff sign in</a>
+                </div>
+            </section>
         </div>
     </div>
 </section>

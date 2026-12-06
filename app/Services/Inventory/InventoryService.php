@@ -6,6 +6,8 @@ use App\Models\Inventory;
 use App\Models\InventoryMovement;
 use App\Models\InventoryReservation;
 use App\Models\InventoryReservationItem;
+use App\Models\OrderStatusHistory;
+use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +30,7 @@ class InventoryService
     {
         return Inventory::query()
             ->with('variant')
-            ->whereColumn('quantity_on_hand', '<=', 'low_stock_threshold')
+            ->whereRaw('(quantity_on_hand - reserved_quantity) <= low_stock_threshold')
             ->get();
     }
 
@@ -186,7 +188,7 @@ class InventoryService
             InventoryReservation::query()
                 ->where('status', 'active')
                 ->where('expires_at', '<=', now())
-                ->with('items')
+                ->with(['items', 'order.items', 'order.payment'])
                 ->lockForUpdate()
                 ->eachById(function (InventoryReservation $reservation) use (&$released): void {
                     foreach ($reservation->items as $item) {
@@ -205,6 +207,32 @@ class InventoryService
                             'reason' => 'Inventory reservation expired.',
                             'actor_id' => null,
                         ]);
+                    }
+
+                    $order = $reservation->order;
+                    if ($order !== null && $order->payment?->status !== 'paid') {
+                        foreach ($order->items->whereNull('variant_id') as $orderItem) {
+                            if ($orderItem->product_id !== null) {
+                                Product::query()->whereKey($orderItem->product_id)->increment('stock_quantity', $orderItem->quantity);
+                            }
+                        }
+
+                        if ($order->payment !== null) {
+                            $order->payment->update(['status' => 'expired']);
+                            $order->payment->attempts()
+                                ->where('status', 'pending')
+                                ->update(['status' => 'expired']);
+                        }
+                        if ($order->status === 'payment_pending') {
+                            OrderStatusHistory::query()->create([
+                                'order_id' => $order->id,
+                                'from_status' => $order->status,
+                                'to_status' => 'payment_expired',
+                                'actor_id' => null,
+                                'reason' => 'Payment and inventory reservation expired.',
+                            ]);
+                            $order->update(['status' => 'payment_expired']);
+                        }
                     }
 
                     $reservation->update(['status' => 'expired']);

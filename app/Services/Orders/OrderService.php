@@ -22,6 +22,12 @@ class OrderService
         'cancelled' => [],
     ];
 
+    /** @return array<int, string> */
+    public function nextStatusesForAdmin(Order $order): array
+    {
+        return self::ADMIN_TRANSITIONS[$order->status] ?? [];
+    }
+
     public function transitionForAdmin(Order $order, string $nextStatus, User $actor, ?string $reason = null): Order
     {
         return DB::transaction(function () use ($order, $nextStatus, $actor, $reason): Order {

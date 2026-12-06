@@ -1,0 +1,927 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: 
+        - text: +1 (800) 123-4567
+      - generic [ref=e8]:
+        - generic [ref=e9]: 
+        - text: hello@chopchop.example
+      - generic [ref=e10]:
+        - generic [ref=e11]: 
+        - text: 42 Flavor Street, NY
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]: 
+        - text: Free Delivery Today!
+      - generic [ref=e15]:
+        - link "" [ref=e16] [cursor=pointer]:
+          - /url: "#"
+        - link "" [ref=e18] [cursor=pointer]:
+          - /url: "#"
+        - link "" [ref=e20] [cursor=pointer]:
+          - /url: "#"
+        - link "" [ref=e22] [cursor=pointer]:
+          - /url: "#"
+  - navigation [ref=e24]:
+    - generic [ref=e25]:
+      - link " CHOP CHOP Fast Food & Restaurant" [ref=e26] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e27]:
+          - generic [ref=e28]: 
+          - generic [ref=e30]:
+            - generic [ref=e31]: CHOP CHOP
+            - generic [ref=e32]: Fast Food & Restaurant
+      - text: 
+      - generic [ref=e33]:
+        - list [ref=e34]:
+          - listitem [ref=e35]:
+            - link "Home" [ref=e36] [cursor=pointer]:
+              - /url: "#hero"
+          - listitem [ref=e37]:
+            - link "About" [ref=e38] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e39]:
+            - link "Menu" [ref=e40] [cursor=pointer]:
+              - /url: "#menu"
+          - listitem [ref=e41]:
+            - link "Chefs" [ref=e42] [cursor=pointer]:
+              - /url: "#chefs"
+          - listitem [ref=e43]:
+            - link "Reservation" [ref=e44] [cursor=pointer]:
+              - /url: "#reservation"
+          - listitem [ref=e45]:
+            - link "Reviews" [ref=e46] [cursor=pointer]:
+              - /url: "#testimonials"
+          - listitem [ref=e47]:
+            - link "Contact" [ref=e48] [cursor=pointer]:
+              - /url: "#contact-section"
+        - generic [ref=e49]:
+          - button "" [ref=e50] [cursor=pointer]
+          - link " Order Now" [ref=e52] [cursor=pointer]:
+            - /url: "#menu"
+            - generic [ref=e53]: 
+            - text: Order Now
+  - text:   
+  - generic [ref=e54]:
+    - generic: FOOD
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: 
+          - generic [ref=e63]: "#1 Rated Fast Food Restaurant in New York"
+        - heading "Delicious Fast Food for Every Moment" [level=1] [ref=e64]:
+          - text: Delicious
+          - generic [ref=e65]: Fast Food
+          - text: for Every Moment
+        - paragraph [ref=e66]: Experience bold flavors crafted from premium ingredients. From crispy burgers to gourmet pizzas - every bite is an adventure worth savoring.
+        - generic [ref=e67]:
+          - link " Explore Menu" [ref=e68] [cursor=pointer]:
+            - /url: "#menu"
+            - generic [ref=e69]: 
+            - text: Explore Menu
+          - link " Watch Our Story" [ref=e70] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=RXv_uIN6e-Y
+            - generic [ref=e71]: 
+            - generic [ref=e73]: Watch Our Story
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - text: "850"
+              - emphasis [ref=e77]: +
+            - text: Happy Customers
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - text: "120"
+              - emphasis [ref=e81]: +
+            - text: Menu Items
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - text: "15"
+              - emphasis [ref=e85]: +
+            - text: Expert Chefs
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - text: "12"
+              - emphasis [ref=e89]: yr
+            - text: Experience
+      - generic [ref=e91]:
+        - img "Burger" [ref=e93]
+        - generic [ref=e94]:
+          - generic [ref=e95]: 
+          - generic [ref=e97]:
+            - generic [ref=e98]: Hot Deal
+            - text: 30% off today
+        - generic [ref=e99]:
+          - generic [ref=e100]: 
+          - generic [ref=e102]:
+            - generic [ref=e103]: 4.9/5
+            - text: 2k+ reviews
+        - generic [ref=e104]:
+          - generic [ref=e105]: 
+          - generic [ref=e107]:
+            - generic [ref=e108]: 20 min
+            - text: Fast delivery
+  - generic [ref=e110]:
+    - generic [ref=e111]:
+      - generic [ref=e112]: 
+      - text: Crispy Fried Chicken
+    - generic [ref=e113]:
+      - generic [ref=e114]: 
+      - text: Gourmet Burgers
+    - generic [ref=e115]:
+      - generic [ref=e116]: 
+      - text: Artisan Pizzas
+    - generic [ref=e117]:
+      - generic [ref=e118]: 
+      - text: Fresh Wraps & Rolls
+    - generic [ref=e119]:
+      - generic [ref=e120]: 
+      - text: Loaded Fries
+    - generic [ref=e121]:
+      - generic [ref=e122]: 
+      - text: Ice Cream Shakes
+    - generic [ref=e123]:
+      - generic [ref=e124]: 
+      - text: Grilled Sandwiches
+    - generic [ref=e125]:
+      - generic [ref=e126]: 
+      - text: Crispy Fried Chicken
+    - generic [ref=e127]:
+      - generic [ref=e128]: 
+      - text: Gourmet Burgers
+    - generic [ref=e129]:
+      - generic [ref=e130]: 
+      - text: Artisan Pizzas
+    - generic [ref=e131]:
+      - generic [ref=e132]: 
+      - text: Fresh Wraps & Rolls
+    - generic [ref=e133]:
+      - generic [ref=e134]: 
+      - text: Loaded Fries
+    - generic [ref=e135]:
+      - generic [ref=e136]: 
+      - text: Ice Cream Shakes
+    - generic [ref=e137]:
+      - generic [ref=e138]: 
+      - text: Grilled Sandwiches
+  - generic [ref=e140]:
+    - generic [ref=e141]:
+      - generic [ref=e142]: What We Offer
+      - heading "Browse by Category" [level=2] [ref=e143]
+      - paragraph [ref=e145]: From sizzling burgers to exotic world cuisines - find your favourite in our menu
+    - generic [ref=e146]:
+      - generic [ref=e148] [cursor=pointer]:
+        - generic [ref=e149]: All Items
+        - generic [ref=e150]: 99 items
+      - generic [ref=e152] [cursor=pointer]:
+        - generic [ref=e153]: Burgers
+        - generic [ref=e154]: 24 items
+      - generic [ref=e156] [cursor=pointer]:
+        - generic [ref=e157]: Pizza
+        - generic [ref=e158]: 18 items
+      - generic [ref=e160] [cursor=pointer]:
+        - generic [ref=e161]: Fried Chicken
+        - generic [ref=e162]: 15 items
+      - generic [ref=e164] [cursor=pointer]:
+        - generic [ref=e165]: Wraps
+        - generic [ref=e166]: 12 items
+      - generic [ref=e168] [cursor=pointer]:
+        - generic [ref=e169]: Desserts
+        - generic [ref=e170]: 20 items
+  - generic [ref=e173]:
+    - generic [ref=e175]:
+      - generic [ref=e176]:
+        - generic [ref=e177]: 12+
+        - generic [ref=e178]: Years ofExcellence
+      - img "Restaurant" [ref=e180]
+    - generic [ref=e182]:
+      - generic [ref=e183]: Our Story
+      - heading "We Invite You to Visit Our Food Restaurant" [level=2] [ref=e184]: We Invite You to VisitOur Food Restaurant
+      - paragraph [ref=e186]: CHOP CHOP began as a small corner joint with a big dream - to serve food that brings people together. Today we're proud to serve our community with the same passion that started it all.
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - generic [ref=e189]: 
+          - generic [ref=e191]:
+            - heading "100% Fresh Ingredients" [level=6] [ref=e192]
+            - paragraph [ref=e193]: We source locally and sustainably. Every ingredient is hand-picked daily for maximum freshness.
+        - generic [ref=e194]:
+          - generic [ref=e195]: 
+          - generic [ref=e197]:
+            - heading "Award-Winning Recipes" [level=6] [ref=e198]
+            - paragraph [ref=e199]: Our signature recipes have won national culinary awards 5 years in a row.
+        - generic [ref=e200]:
+          - generic [ref=e201]: 
+          - generic [ref=e203]:
+            - heading "Lightning-Fast Delivery" [level=6] [ref=e204]
+            - paragraph [ref=e205]: Order online and get hot, fresh food at your door in under 25 minutes, guaranteed.
+      - link " View Full Menu" [ref=e206] [cursor=pointer]:
+        - /url: "#menu"
+        - generic [ref=e207]: 
+        - text: View Full Menu
+  - generic [ref=e209]:
+    - generic [ref=e210]:
+      - generic [ref=e211]: What's Cooking
+      - heading "Our Delicious Menu" [level=2] [ref=e212]
+    - generic [ref=e214]:
+      - button "All" [ref=e215] [cursor=pointer]
+      - button "Burgers" [ref=e216] [cursor=pointer]
+      - button "Pizza" [ref=e217] [cursor=pointer]
+      - button "Chicken" [ref=e218] [cursor=pointer]
+      - button "Wraps" [ref=e219] [cursor=pointer]
+      - button "Desserts" [ref=e220] [cursor=pointer]
+      - button "Pasta" [ref=e221] [cursor=pointer]
+    - generic [ref=e222]:
+      - generic [ref=e224] [cursor=pointer]:
+        - generic [ref=e225]:
+          - img "Smash Burger" [ref=e226]
+          - generic [ref=e227]:
+            - generic [ref=e228]: 
+            - text: Hot
+          - generic [ref=e229]: 
+        - generic [ref=e231]:
+          - generic [ref=e232]: Burgers
+          - generic [ref=e233]: Classic Smash Burger
+          - generic [ref=e234]: Double smashed patty, cheddar, caramelized onions, pickles & special sauce
+          - generic [ref=e235]:
+            - generic [ref=e236]:
+              - generic [ref=e237]: $14.99 $18.99
+              - generic [ref=e238]:
+                - generic [ref=e239]: 
+                - text: (128)
+            - button "+" [ref=e240]
+      - generic [ref=e243] [cursor=pointer]:
+        - generic [ref=e244]:
+          - img "Pizza" [ref=e245]
+          - generic [ref=e246]:
+            - generic [ref=e247]: 
+            - text: New
+          - generic [ref=e248]: 
+        - generic [ref=e250]:
+          - generic [ref=e251]: Pizza
+          - generic [ref=e252]: Margherita Royale
+          - generic [ref=e253]: San Marzano tomatoes, buffalo mozzarella, basil & truffle oil on sourdough
+          - generic [ref=e254]:
+            - generic [ref=e255]:
+              - generic [ref=e256]: $19.99 $24.99
+              - generic [ref=e257]:
+                - generic [ref=e258]: 
+                - text: (95)
+            - button "+" [ref=e259]
+      - generic [ref=e262] [cursor=pointer]:
+        - generic [ref=e263]:
+          - img "Chicken" [ref=e264]
+          - generic [ref=e265]:
+            - generic [ref=e266]: 
+            - text: Best Seller
+          - generic [ref=e267]: 
+        - generic [ref=e269]:
+          - generic [ref=e270]: Chicken
+          - generic [ref=e271]: Nashville Hot Chicken
+          - generic [ref=e272]: Crispy fried chicken in fiery Nashville spice blend with honey drizzle
+          - generic [ref=e273]:
+            - generic [ref=e274]:
+              - generic [ref=e275]: $12.99 $16.99
+              - generic [ref=e276]:
+                - generic [ref=e277]: 
+                - text: (210)
+            - button "+" [ref=e278]
+      - generic [ref=e281] [cursor=pointer]:
+        - generic [ref=e282]:
+          - img "Wrap" [ref=e283]
+          - generic [ref=e284]: 
+        - generic [ref=e286]:
+          - generic [ref=e287]: Wraps
+          - generic [ref=e288]: Loaded Fajita Wrap
+          - generic [ref=e289]: Grilled chicken, peppers, sour cream & guacamole in a warm tortilla
+          - generic [ref=e290]:
+            - generic [ref=e291]:
+              - generic [ref=e292]: $10.99
+              - generic [ref=e293]:
+                - generic [ref=e294]: 
+                - text: (74)
+            - button "+" [ref=e295]
+      - generic [ref=e298] [cursor=pointer]:
+        - generic [ref=e299]:
+          - img "Lava Cake" [ref=e300]
+          - generic [ref=e301]:
+            - generic [ref=e302]: 
+            - text: New
+          - generic [ref=e303]: 
+        - generic [ref=e305]:
+          - generic [ref=e306]: Desserts
+          - generic [ref=e307]: Nutella Lava Cake
+          - generic [ref=e308]: Molten chocolate cake with Nutella center, vanilla ice cream & caramel
+          - generic [ref=e309]:
+            - generic [ref=e310]:
+              - generic [ref=e311]: $8.99 $11.99
+              - generic [ref=e312]:
+                - generic [ref=e313]: 
+                - text: (56)
+            - button "+" [ref=e314]
+      - generic [ref=e317] [cursor=pointer]:
+        - generic [ref=e318]:
+          - img "Pasta" [ref=e319]
+          - generic [ref=e320]: Chef's Pick
+          - generic [ref=e321]: 
+        - generic [ref=e323]:
+          - generic [ref=e324]: Pasta
+          - generic [ref=e325]: Truffle Mushroom Pasta
+          - generic [ref=e326]: Al dente tagliatelle, wild mushrooms, black truffle, parmesan & thyme
+          - generic [ref=e327]:
+            - generic [ref=e328]:
+              - generic [ref=e329]: $16.99
+              - generic [ref=e330]:
+                - generic [ref=e331]: 
+                - text: (88)
+            - button "+" [ref=e332]
+    - link " View Full Menu" [ref=e335] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e336]: 
+      - text: View Full Menu
+  - text:  
+  - generic [ref=e339]:
+    - generic [ref=e340]:
+      - generic [ref=e341]:
+        - generic [ref=e342]: 
+        - text: Limited Time Offer
+      - heading "Get 30% Off Our Signature Burger Meal" [level=2] [ref=e343]: Get 30% OffOur SignatureBurger Meal
+      - paragraph [ref=e344]: Don't miss our weekend special - grab our award-winning signature burger combo with loaded fries and a premium shake at an unbeatable price.
+      - generic [ref=e345]:
+        - generic [ref=e346]:
+          - generic [ref=e347]: "08"
+          - generic [ref=e348]: Hours
+        - generic [ref=e349]:
+          - generic [ref=e350]: "45"
+          - generic [ref=e351]: Minutes
+        - generic [ref=e352]:
+          - generic [ref=e353]: "29"
+          - generic [ref=e354]: Seconds
+      - link " Grab the Deal" [ref=e355] [cursor=pointer]:
+        - /url: "#menu"
+        - generic [ref=e356]: 
+        - text: Grab the Deal
+    - generic [ref=e358]:
+      - generic [ref=e360]:
+        - generic [ref=e361]: $24.99
+        - generic [ref=e362]: $17.49
+      - img "Special Burger" [ref=e363]
+  - generic [ref=e365]:
+    - generic [ref=e366]:
+      - generic [ref=e367]: Food Showcase
+      - heading "Let's See Our Fast Food" [level=2] [ref=e368]
+    - generic [ref=e370]:
+      - generic [ref=e371] [cursor=pointer]:
+        - img "Burgers" [ref=e372]
+        - generic [ref=e374]:
+          - generic [ref=e375]: 
+          - text: Gourmet Burgers
+      - generic [ref=e376] [cursor=pointer]:
+        - img "Pizza" [ref=e377]
+        - generic [ref=e379]:
+          - generic [ref=e380]: 
+          - text: Wood-Fired Pizza
+      - generic [ref=e381] [cursor=pointer]:
+        - img "Chicken" [ref=e382]
+        - generic [ref=e384]:
+          - generic [ref=e385]: 
+          - text: Crispy Fried Chicken
+      - generic [ref=e386] [cursor=pointer]:
+        - img "Desserts" [ref=e387]
+        - generic [ref=e389]:
+          - generic [ref=e390]: 
+          - text: Sweet Desserts
+      - generic [ref=e391] [cursor=pointer]:
+        - img "Wraps" [ref=e392]
+        - generic [ref=e394]:
+          - generic [ref=e395]: 
+          - text: Fresh Wraps & Rolls
+  - text:   
+  - generic [ref=e397]:
+    - generic [ref=e398]:
+      - generic [ref=e399]: Our Journey
+      - heading "A History of Restaurant" [level=2] [ref=e400]
+      - paragraph [ref=e402]: From humble beginnings to the city's most beloved restaurant - every chapter written with passion.
+    - generic [ref=e403]:
+      - generic [ref=e405]:
+        - generic [ref=e406]: "2012"
+        - heading "Evolution of Restaurants" [level=5] [ref=e407]
+        - paragraph [ref=e408]: CHOP CHOP opens its first 20-seat diner on Flavor Street. Within months, lines stretch around the block every evening as word of our food spreads.
+      - generic [ref=e414]:
+        - generic [ref=e415]: "2015"
+        - heading "Fine Dining & The Concept" [level=5] [ref=e416]
+        - paragraph [ref=e417]: Expanding the vision - we introduced our signature tasting menu and hired our first Michelin-trained chef, elevating our craft to remarkable new heights.
+      - generic [ref=e419]:
+        - generic [ref=e420]: "2019"
+        - heading "Modern Fast Food Origins" [level=5] [ref=e421]
+        - paragraph [ref=e422]: Launched our signature fast-food line, merging gourmet quality with speed and convenience. Within 6 months we won 3 prestigious culinary awards nationally.
+      - generic [ref=e428]:
+        - generic [ref=e429]: "2026"
+        - heading "National Expansion" [level=5] [ref=e430]
+        - paragraph [ref=e431]: Now operating in 8 cities across the US with an online delivery platform handling 10,000+ orders weekly - and growing every single day.
+  - generic [ref=e433]:
+    - generic [ref=e434]:
+      - generic [ref=e435]: The Culinary Team
+      - heading "Meet Our Expert Chefs" [level=2] [ref=e436]
+    - generic [ref=e438]:
+      - generic [ref=e440]:
+        - generic [ref=e442]:
+          - link "" [ref=e443] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e445] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e447] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e449]:
+          - generic [ref=e450]: Alice Mortal
+          - generic [ref=e451]: Head Chef
+          - generic [ref=e452]: 12 years experience
+      - generic [ref=e454]:
+        - generic [ref=e456]:
+          - link "" [ref=e457] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e459] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e461] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e463]:
+          - generic [ref=e464]: Michael Corn
+          - generic [ref=e465]: Grill Master
+          - generic [ref=e466]: 8 years experience
+      - generic [ref=e468]:
+        - generic [ref=e470]:
+          - link "" [ref=e471] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e473] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e475] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e477]:
+          - generic [ref=e478]: Faz Chowdel
+          - generic [ref=e479]: Pastry Chef
+          - generic [ref=e480]: 10 years experience
+      - generic [ref=e482]:
+        - generic [ref=e484]:
+          - link "" [ref=e485] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e487] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e489] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e491]:
+          - generic [ref=e492]: William Latnum
+          - generic [ref=e493]: Pizza Artisan
+          - generic [ref=e494]: 9 years experience
+  - generic [ref=e497]:
+    - generic [ref=e498]:
+      - generic [ref=e499]: Opening Hours
+      - heading "We're Open For You" [level=2] [ref=e500]
+    - generic [ref=e502]:
+      - generic [ref=e504]:
+        - generic [ref=e505]:
+          - generic [ref=e506]:
+            - generic [ref=e507]: 
+            - text: Monday - Tuesday
+          - generic [ref=e508]: Closed
+        - generic [ref=e511]:
+          - generic [ref=e512]:
+            - generic [ref=e513]: 
+            - text: Wednesday - Thursday
+          - generic [ref=e514]: 09:00 AM - 10:00 PM
+        - generic [ref=e517]:
+          - generic [ref=e518]:
+            - generic [ref=e519]: 
+            - text: Friday
+          - generic [ref=e520]: 09:00 AM - 11:00 PM
+        - generic [ref=e523]:
+          - generic [ref=e524]:
+            - generic [ref=e525]: 
+            - text: Saturday
+          - generic [ref=e526]: 10:00 AM - 11:30 PM
+        - generic [ref=e529]:
+          - generic [ref=e530]:
+            - generic [ref=e531]: 
+            - text: Sunday
+          - generic [ref=e532]: 11:00 AM - 09:00 PM
+      - generic [ref=e536]:
+        - generic [ref=e537]: 
+        - heading "Order Online" [level=4] [ref=e538]
+        - paragraph [ref=e539]: Get hot food delivered in 25 minutes
+        - link "Order Now ?" [ref=e540] [cursor=pointer]:
+          - /url: "#menu"
+      - generic [ref=e542]:
+        - heading " Find Us" [level=5] [ref=e543]:
+          - generic [ref=e544]: 
+          - text: Find Us
+        - generic [ref=e545]:
+          - generic [ref=e546]:
+            - generic [ref=e547]: 
+            - text: Address
+          - generic [ref=e548]: 42 Flavor Street, NY
+        - generic [ref=e549]:
+          - generic [ref=e550]:
+            - generic [ref=e551]: 
+            - text: Phone
+          - generic [ref=e552]: +1 (800) 123-4567
+        - generic [ref=e553]:
+          - generic [ref=e554]:
+            - generic [ref=e555]: 
+            - text: Email
+          - generic [ref=e556]: hello@chopchop.example
+  - generic [ref=e558]:
+    - generic [ref=e559]:
+      - generic [ref=e560]: What People Say
+      - heading "Our Customers Feedback" [level=2] [ref=e561]
+    - generic [ref=e563]:
+      - generic [ref=e564]:
+        - group "1 / 4" [ref=e565]:
+          - generic [ref=e566]:
+            - generic [ref=e567]: "\""
+            - generic [ref=e568]:
+              - generic [ref=e569]: 
+              - generic [ref=e570]: 
+              - generic [ref=e571]: 
+              - generic [ref=e572]: 
+              - generic [ref=e573]: 
+            - paragraph [ref=e574]: Honestly the best burgers I've ever had. The smash burger is incredible - perfectly crispy edges, juicy inside, and those pickles! We come every Friday now.
+            - generic [ref=e576]:
+              - generic [ref=e577]: Monica Wilber
+              - generic [ref=e578]: Regular Customer
+        - group "2 / 4" [ref=e579]:
+          - generic [ref=e580]:
+            - generic [ref=e581]: "\""
+            - generic [ref=e582]:
+              - generic [ref=e583]: 
+              - generic [ref=e584]: 
+              - generic [ref=e585]: 
+              - generic [ref=e586]: 
+              - generic [ref=e587]: 
+            - paragraph [ref=e588]: Ordered delivery and the food arrived hot and fresh in 22 minutes. Portions are generous. CHOP CHOP has become my go-to comfort food spot without question.
+            - generic [ref=e590]:
+              - generic [ref=e591]: Cameron Fox
+              - generic [ref=e592]: Food Blogger
+        - group "3 / 4" [ref=e593]:
+          - generic [ref=e594]:
+            - generic [ref=e595]: "\""
+            - generic [ref=e596]:
+              - generic [ref=e597]: 
+              - generic [ref=e598]: 
+              - generic [ref=e599]: 
+              - generic [ref=e600]: 
+              - generic [ref=e601]: 
+            - paragraph [ref=e602]: The truffle pasta blew my mind. I didn't expect that quality from a fast food place. Great ambiance, super friendly staff. Highly recommended!
+            - generic [ref=e604]:
+              - generic [ref=e605]: Priya Sharma
+              - generic [ref=e606]: Food Enthusiast
+        - group "4 / 4" [ref=e607]:
+          - generic [ref=e608]:
+            - generic [ref=e609]: "\""
+            - generic [ref=e610]:
+              - generic [ref=e611]: 
+              - generic [ref=e612]: 
+              - generic [ref=e613]: 
+              - generic [ref=e614]: 
+              - generic [ref=e615]: 
+            - paragraph [ref=e616]: Catered our office party of 50 people and everything was flawless. Fresh, delicious, on time and well presented. Nashville chicken was the absolute star!
+            - generic [ref=e618]:
+              - generic [ref=e619]: David Park
+              - generic [ref=e620]: Corporate Client
+      - generic [ref=e621]:
+        - button "Go to slide 1" [ref=e622] [cursor=pointer]
+        - button "Go to slide 2" [ref=e623] [cursor=pointer]
+        - button "Go to slide 3" [ref=e624] [cursor=pointer]
+        - button "Go to slide 4" [ref=e625] [cursor=pointer]
+  - generic [ref=e627]:
+    - generic [ref=e628]:
+      - generic [ref=e629]: Book a Table
+      - heading "Make a Reservation" [level=2] [ref=e630]
+      - paragraph [ref=e632]: Reserve your table for a memorable dining experience. We recommend booking 24 hours in advance for weekend evenings.
+    - generic [ref=e633]:
+      - generic [ref=e635]:
+        - heading "Contact Info" [level=4] [ref=e636]
+        - paragraph [ref=e637]: We're happy to help you plan the perfect dining experience.
+        - generic [ref=e638]:
+          - generic [ref=e639]:
+            - generic [ref=e640]: 
+            - generic [ref=e642]:
+              - strong [ref=e643]: Opening Hours
+              - text: Wed - Sun, 9 AM - 11 PM
+          - generic [ref=e644]:
+            - generic [ref=e645]: 
+            - generic [ref=e647]:
+              - strong [ref=e648]: Call for Booking
+              - text: +1 (800) 123-4567
+          - generic [ref=e649]:
+            - generic [ref=e650]: 
+            - generic [ref=e652]:
+              - strong [ref=e653]: Group Dining
+              - text: Special menus for 10+ guests
+          - generic [ref=e654]:
+            - generic [ref=e655]: 
+            - generic [ref=e657]:
+              - strong [ref=e658]: Location
+              - text: 42 Flavor Street, NY
+      - generic [ref=e659]:
+        - generic [ref=e660]:
+          - generic [ref=e661]:
+            - generic [ref=e662]: Full Name *
+            - textbox "John Doe" [ref=e663]
+          - generic [ref=e664]:
+            - generic [ref=e665]: Phone Number *
+            - textbox "+1 (800) 000-0000" [ref=e666]
+          - generic [ref=e667]:
+            - generic [ref=e668]: Email Address *
+            - textbox "you@email.com" [ref=e669]
+          - generic [ref=e670]:
+            - generic [ref=e671]: Number of Guests *
+            - combobox [ref=e672]:
+              - option "1 Person" [selected]
+              - option "2 People"
+              - option "3 - 4 People"
+              - option "5 - 6 People"
+              - option "7 -10 People"
+              - option "10+ People"
+          - generic [ref=e673]:
+            - generic [ref=e674]: Date *
+            - textbox [ref=e675]
+          - generic [ref=e676]:
+            - generic [ref=e677]: Time *
+            - combobox [ref=e678]:
+              - option "09:00 AM" [selected]
+              - option "10:00 AM"
+              - option "11:00 AM"
+              - option "12:00 PM"
+              - option "01:00 PM"
+              - option "02:00 PM"
+              - option "06:00 PM"
+              - option "07:00 PM"
+              - option "08:00 PM"
+              - option "09:00 PM"
+              - option "10:00 PM"
+          - generic [ref=e679]:
+            - generic [ref=e680]: Special Requests
+            - textbox "Allergies, dietary needs, special occasions..." [ref=e681]
+          - button " Confirm Reservation" [ref=e683] [cursor=pointer]:
+            - generic [ref=e684]: 
+            - text: Confirm Reservation
+        - text: 
+  - generic [ref=e686]:
+    - generic [ref=e687]:
+      - generic [ref=e688]: News & Updates
+      - heading "Our Latest Blog Posts" [level=2] [ref=e689]
+    - generic [ref=e691]:
+      - generic [ref=e693]:
+        - generic [ref=e695]:
+          - generic [ref=e696]: "14"
+          - text: Mar
+        - generic [ref=e697]:
+          - generic [ref=e698]: Food & Health
+          - 'link "Healthy Fast Food: A Myth or Beautiful Reality" [ref=e700] [cursor=pointer]':
+            - /url: "#"
+          - generic [ref=e701]:
+            - generic [ref=e702]:
+              - generic [ref=e703]: 
+              - text: James Writer
+            - generic [ref=e704]:
+              - generic [ref=e705]: 
+              - text: 24 Comments
+          - link "Read More " [ref=e706] [cursor=pointer]:
+            - /url: "#"
+            - text: Read More
+            - generic [ref=e707]: 
+      - generic [ref=e709]:
+        - generic [ref=e711]:
+          - generic [ref=e712]: "28"
+          - text: Feb
+        - generic [ref=e713]:
+          - generic [ref=e714]: Food Science
+          - link "Is Fast Food Getting Healthier? Here's What We Found" [ref=e716] [cursor=pointer]:
+            - /url: "#"
+          - generic [ref=e717]:
+            - generic [ref=e718]:
+              - generic [ref=e719]: 
+              - text: Sarah Grain
+            - generic [ref=e720]:
+              - generic [ref=e721]: 
+              - text: 18 Comments
+          - link "Read More " [ref=e722] [cursor=pointer]:
+            - /url: "#"
+            - text: Read More
+            - generic [ref=e723]: 
+      - generic [ref=e725]:
+        - generic [ref=e727]:
+          - generic [ref=e728]: "05"
+          - text: Jan
+        - generic [ref=e729]:
+          - generic [ref=e730]: Recipes
+          - link "Innovative Hot Chickpeas Flake Crackin' Recipe at Home" [ref=e732] [cursor=pointer]:
+            - /url: "#"
+          - generic [ref=e733]:
+            - generic [ref=e734]:
+              - generic [ref=e735]: 
+              - text: Chef Marcus
+            - generic [ref=e736]:
+              - generic [ref=e737]: 
+              - text: 32 Comments
+          - link "Read More " [ref=e738] [cursor=pointer]:
+            - /url: "#"
+            - text: Read More
+            - generic [ref=e739]: 
+  - generic [ref=e743]:
+    - generic [ref=e744]: Stay Connected
+    - heading "Subscribe & Get Exclusive Deals" [level=2] [ref=e745]
+    - paragraph [ref=e746]: Get 15% off your first order plus early access to new menu items
+    - generic [ref=e747]:
+      - textbox "Enter your email address..." [ref=e748]
+      - button " Subscribe" [ref=e749] [cursor=pointer]:
+        - generic [ref=e750]: 
+        - text: Subscribe
+    - paragraph [ref=e751]:
+      - generic [ref=e752]: 
+      - text: No spam, unsubscribe anytime.
+  - generic [ref=e754]:
+    - generic [ref=e755]:
+      - generic [ref=e756]: Get In Touch
+      - heading "Contact Us" [level=2] [ref=e757]
+      - paragraph [ref=e759]: Have a question, feedback, or want to plan a special event? We'd love to hear from you.
+    - generic [ref=e760]:
+      - generic [ref=e762]:
+        - heading "Let's Talk" [level=4] [ref=e763]
+        - paragraph [ref=e764]: We typically respond within 2 hours during business hours.
+        - generic [ref=e765]:
+          - generic [ref=e766]: 
+          - generic [ref=e768]:
+            - strong [ref=e769]: Address
+            - generic [ref=e770]: 42 Flavor Street, Manhattan,New York, NY 10001
+        - generic [ref=e771]:
+          - generic [ref=e772]: 
+          - generic [ref=e774]:
+            - strong [ref=e775]: Phone
+            - text: +1 (800) 123-4567
+        - generic [ref=e776]:
+          - generic [ref=e777]: 
+          - generic [ref=e779]:
+            - strong [ref=e780]: Email
+            - text: hello@chopchop.example
+        - generic [ref=e781]:
+          - generic [ref=e782]: 
+          - generic [ref=e784]:
+            - strong [ref=e785]: Working Hours
+            - text: "Wed - Sun: 9 AM - 11 PM"
+        - generic [ref=e786]:
+          - link "" [ref=e787] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e789] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e791] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e793] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e796]:
+        - generic [ref=e797]:
+          - generic [ref=e798]:
+            - generic [ref=e799]: Your Name *
+            - textbox "John Doe" [ref=e800]
+          - generic [ref=e801]:
+            - generic [ref=e802]: Email Address *
+            - textbox "you@email.com" [ref=e803]
+          - generic [ref=e804]:
+            - generic [ref=e805]: Phone Number
+            - textbox "+1 (800) 000-0000" [ref=e806]
+          - generic [ref=e807]:
+            - generic [ref=e808]: Subject *
+            - combobox [ref=e809]:
+              - option "General Inquiry" [selected]
+              - option "Catering & Events"
+              - option "Feedback"
+              - option "Partnership"
+              - option "Media & Press"
+          - generic [ref=e810]:
+            - generic [ref=e811]: Message *
+            - textbox "Write your message here..." [ref=e812]
+          - button " Send Message" [ref=e814] [cursor=pointer]:
+            - generic [ref=e815]: 
+            - text: Send Message
+        - text: 
+  - contentinfo [ref=e816]:
+    - generic [ref=e818]:
+      - generic [ref=e819]:
+        - generic [ref=e820]: CHOP CHOP
+        - paragraph [ref=e821]: We bring the world's finest flavors together in a fast, friendly, and affordable experience. Every meal crafted with love.
+        - generic [ref=e822]:
+          - link "" [ref=e823] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e825] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e827] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e829] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=e831] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e833]:
+        - generic [ref=e834]: Quick Links
+        - list [ref=e835]:
+          - listitem [ref=e836]:
+            - link " Home" [ref=e837] [cursor=pointer]:
+              - /url: "#hero"
+              - generic [ref=e838]: 
+              - text: Home
+          - listitem [ref=e839]:
+            - link " About Us" [ref=e840] [cursor=pointer]:
+              - /url: "#about"
+              - generic [ref=e841]: 
+              - text: About Us
+          - listitem [ref=e842]:
+            - link " Our Menu" [ref=e843] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e844]: 
+              - text: Our Menu
+          - listitem [ref=e845]:
+            - link " Reservation" [ref=e846] [cursor=pointer]:
+              - /url: "#reservation"
+              - generic [ref=e847]: 
+              - text: Reservation
+          - listitem [ref=e848]:
+            - link " Blog" [ref=e849] [cursor=pointer]:
+              - /url: "#blog"
+              - generic [ref=e850]: 
+              - text: Blog
+          - listitem [ref=e851]:
+            - link " Contact" [ref=e852] [cursor=pointer]:
+              - /url: "#contact-section"
+              - generic [ref=e853]: 
+              - text: Contact
+      - generic [ref=e854]:
+        - generic [ref=e855]: Our Menu
+        - list [ref=e856]:
+          - listitem [ref=e857]:
+            - link " Burgers" [ref=e858] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e859]: 
+              - text: Burgers
+          - listitem [ref=e860]:
+            - link " Pizza" [ref=e861] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e862]: 
+              - text: Pizza
+          - listitem [ref=e863]:
+            - link " Fried Chicken" [ref=e864] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e865]: 
+              - text: Fried Chicken
+          - listitem [ref=e866]:
+            - link " Wraps & Rolls" [ref=e867] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e868]: 
+              - text: Wraps & Rolls
+          - listitem [ref=e869]:
+            - link " Pasta" [ref=e870] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e871]: 
+              - text: Pasta
+          - listitem [ref=e872]:
+            - link " Desserts" [ref=e873] [cursor=pointer]:
+              - /url: "#menu"
+              - generic [ref=e874]: 
+              - text: Desserts
+      - generic [ref=e875]:
+        - generic [ref=e876]: Get In Touch
+        - generic [ref=e877]:
+          - generic [ref=e878]: 
+          - generic [ref=e880]:
+            - strong [ref=e881]: Address
+            - text: 42 Flavor Street, Manhattan, NY 10001
+        - generic [ref=e882]:
+          - generic [ref=e883]: 
+          - generic [ref=e885]:
+            - strong [ref=e886]: Phone
+            - text: +1 (800) 123-4567
+        - generic [ref=e887]:
+          - generic [ref=e888]: 
+          - generic [ref=e890]:
+            - strong [ref=e891]: Email
+            - text: hello@chopchop.example
+        - generic [ref=e892]:
+          - generic [ref=e893]: 
+          - generic [ref=e895]:
+            - strong [ref=e896]: Hours
+            - text: "Wed - Sun: 09 AM - 11 PM"
+    - generic [ref=e899]:
+      - paragraph [ref=e900]:
+        - text: © 2026 CHOP CHOP. Original template by
+        - link "Bestwpware" [ref=e901] [cursor=pointer]:
+          - /url: https://bestwpware.com/
+        - text: . Made with
+        - generic [ref=e902]: 
+        - text: Distributed by
+        - link "ThemeWagon" [ref=e904] [cursor=pointer]:
+          - /url: https://themewagon.com
+      - generic [ref=e905]:
+        - link "Privacy Policy" [ref=e906] [cursor=pointer]:
+          - /url: "#"
+        - link "Terms" [ref=e907] [cursor=pointer]:
+          - /url: "#"
+        - link "Cookies" [ref=e908] [cursor=pointer]:
+          - /url: "#"
+  - button "" [ref=e909] [cursor=pointer]

@@ -1,0 +1,710 @@
+- generic [ref=f15e1]:
+  - generic [ref=f15e3]:
+    - generic [ref=f15e4]: Chop Chop Naija · Nigerian favourites, familiar global plates
+    - link "09026446100" [ref=f15e5] [cursor=pointer]:
+      - /url: tel:+2349026446100
+      - generic [aria-hidden] [ref=f15e6]: 
+      - text: "09026446100"
+  - navigation "Main navigation" [ref=f15e7]:
+    - generic [ref=f15e8]:
+      - link "Chop Chop Naija home" [ref=f15e9] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000
+        - generic [aria-hidden] [ref=f15e11]: 
+        - generic [ref=f15e12]:
+          - strong [ref=f15e13]:
+            - text: Chop Chop
+            - emphasis [ref=f15e14]: Naija
+          - generic [ref=f15e15]: Good food, your way
+      - text: 
+      - generic [ref=f15e16]:
+        - generic [ref=f15e17]:
+          - link "Home" [ref=f15e18] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000
+          - link "Our kitchen" [ref=f15e19] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#about
+          - link "Menu" [ref=f15e20] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products
+          - link "Gallery" [ref=f15e21] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#gallery
+          - link "Reservation" [ref=f15e22] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#reservation
+          - link "Contact" [ref=f15e23] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#contact-section
+        - generic [ref=f15e24]:
+          - button "Search menu" [ref=f15e25] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f15e26]: 
+          - link "Sign in" [ref=f15e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/login
+            - generic [aria-hidden] [ref=f15e28]: 
+          - link "Shopping cart, 0 items" [ref=f15e30] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/cart
+            - generic [aria-hidden] [ref=f15e31]: 
+            - generic [ref=f15e32]: Cart
+            - generic [ref=f15e33]: "0"
+  - dialog "What are you craving?" [ref=f15e719]:
+    - button "Close search" [ref=f15e720] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f15e721]: 
+    - generic [ref=f15e722]:
+      - paragraph [ref=f15e723]: Search the menu
+      - heading "What are you craving?" [level=2] [ref=f15e724]
+      - generic [ref=f15e725]:
+        - generic [ref=f15e726]: Search dishes and ingredients
+        - searchbox "Search dishes and ingredients" [active] [ref=f15e727]
+        - button "Search menu" [ref=f15e728] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f15e729]: 
+  - text:     
+  - generic [ref=f15e34]:
+    - generic: FOOD
+    - generic [ref=f15e38]:
+      - generic [ref=f15e39]:
+        - generic [ref=f15e40]:
+          - generic [ref=f15e41]: 
+          - generic [ref=f15e43]: Naija heart. Nigerian favourites, all in one menu
+        - heading "Pick your next plate." [level=1] [ref=f15e44]
+        - paragraph [ref=f15e45]: Explore Nigerian-inspired favourites, suya-seasoned bites, peppered chicken, shawarma and more. Browse the menu and order in naira.
+        - generic [ref=f15e46]:
+          - link " Explore Menu" [ref=f15e47] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products
+            - generic [ref=f15e48]: 
+            - text: Explore Menu
+          - link " Call Chop Chop" [ref=f15e49] [cursor=pointer]:
+            - /url: tel:+2349026446100
+            - generic [ref=f15e50]: 
+            - generic [ref=f15e52]: Call Chop Chop
+      - generic [ref=f15e54]:
+        - img "Burger" [ref=f15e56]
+        - generic [ref=f15e57]:
+          - generic [ref=f15e58]: 
+          - generic [ref=f15e60]:
+            - generic [ref=f15e61]: Naija menu
+            - text: Explore the dishes
+        - generic [ref=f15e62]:
+          - generic [ref=f15e63]: 
+          - generic [ref=f15e65]:
+            - generic [ref=f15e66]: Naira prices
+            - text: Shown before checkout
+        - generic [ref=f15e67]:
+          - generic [ref=f15e68]: 
+          - generic [ref=f15e70]:
+            - generic [ref=f15e71]: Order online
+            - text: Add a delivery address
+  - generic [ref=f15e72]:
+    - generic [ref=f15e74]:
+      - generic [ref=f15e75]:
+        - generic [ref=f15e76]: 
+        - text: Crispy Fried Chicken
+      - generic [ref=f15e77]:
+        - generic [ref=f15e78]: 
+        - text: Gourmet Burgers
+      - generic [ref=f15e79]:
+        - generic [ref=f15e80]: 
+        - text: Artisan Pizzas
+      - generic [ref=f15e81]:
+        - generic [ref=f15e82]: 
+        - text: Fresh Wraps & Rolls
+      - generic [ref=f15e83]:
+        - generic [ref=f15e84]: 
+        - text: Loaded Fries
+      - generic [ref=f15e85]:
+        - generic [ref=f15e86]: 
+        - text: Ice Cream Shakes
+      - generic [ref=f15e87]:
+        - generic [ref=f15e88]: 
+        - text: Grilled Sandwiches
+      - generic [ref=f15e89]:
+        - generic [ref=f15e90]: 
+        - text: Crispy Fried Chicken
+      - generic [ref=f15e91]:
+        - generic [ref=f15e92]: 
+        - text: Gourmet Burgers
+      - generic [ref=f15e93]:
+        - generic [ref=f15e94]: 
+        - text: Artisan Pizzas
+      - generic [ref=f15e95]:
+        - generic [ref=f15e96]: 
+        - text: Fresh Wraps & Rolls
+      - generic [ref=f15e97]:
+        - generic [ref=f15e98]: 
+        - text: Loaded Fries
+      - generic [ref=f15e99]:
+        - generic [ref=f15e100]: 
+        - text: Ice Cream Shakes
+      - generic [ref=f15e101]:
+        - generic [ref=f15e102]: 
+        - text: Grilled Sandwiches
+    - button "Pause moving menu highlights" [ref=f15e103] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f15e104]: 
+  - generic [ref=f15e107]:
+    - generic [ref=f15e108]:
+      - generic [ref=f15e109]: What We Offer
+      - heading "Browse by Category" [level=2] [ref=f15e110]
+      - paragraph [ref=f15e112]: From sizzling burgers to exotic world cuisines - find your favourite in our menu
+    - generic [ref=f15e113]:
+      - button "All Items 11 items" [pressed] [ref=f15e115] [cursor=pointer]:
+        - generic [ref=f15e116]: All Items
+        - generic [ref=f15e117]: 11 items
+      - button "Breakfast 1 item" [ref=f15e119] [cursor=pointer]:
+        - generic [ref=f15e120]: Breakfast
+        - generic [ref=f15e121]: 1 item
+      - button "Burgers 1 item" [ref=f15e123] [cursor=pointer]:
+        - generic [ref=f15e124]: Burgers
+        - generic [ref=f15e125]: 1 item
+      - button "Chicken 1 item" [ref=f15e127] [cursor=pointer]:
+        - generic [ref=f15e128]: Chicken
+        - generic [ref=f15e129]: 1 item
+      - button "Desserts 2 items" [ref=f15e131] [cursor=pointer]:
+        - generic [ref=f15e132]: Desserts
+        - generic [ref=f15e133]: 2 items
+      - button "Pizza 1 item" [ref=f15e135] [cursor=pointer]:
+        - generic [ref=f15e136]: Pizza
+        - generic [ref=f15e137]: 1 item
+      - button "Rice & Pasta 1 item" [ref=f15e139] [cursor=pointer]:
+        - generic [ref=f15e140]: Rice & Pasta
+        - generic [ref=f15e141]: 1 item
+      - button "Shawarma 1 item" [ref=f15e143] [cursor=pointer]:
+        - generic [ref=f15e144]: Shawarma
+        - generic [ref=f15e145]: 1 item
+      - button "Snacks 1 item" [ref=f15e147] [cursor=pointer]:
+        - generic [ref=f15e148]: Snacks
+        - generic [ref=f15e149]: 1 item
+      - button "Soups 1 item" [ref=f15e151] [cursor=pointer]:
+        - generic [ref=f15e152]: Soups
+        - generic [ref=f15e153]: 1 item
+      - button "Street Food 1 item" [ref=f15e155] [cursor=pointer]:
+        - generic [ref=f15e156]: Street Food
+        - generic [ref=f15e157]: 1 item
+  - generic [ref=f15e160]:
+    - generic [ref=f15e162]:
+      - generic [ref=f15e163]:
+        - generic [ref=f15e164]: Naija
+        - generic [ref=f15e165]: Food foreveryday
+      - img "Restaurant" [ref=f15e167]
+    - generic [ref=f15e169]:
+      - generic [ref=f15e170]: Our Story
+      - heading "We Invite You to Visit Our Food Restaurant" [level=2] [ref=f15e171]: We Invite You to VisitOur Food Restaurant
+      - paragraph [ref=f15e173]: Chop Chop Naija brings Nigerian-inspired favourites and familiar quick bites together in one online menu. Choose what you like, add it to your order and enter your delivery details at checkout.
+      - generic [ref=f15e174]:
+        - generic [ref=f15e175]:
+          - generic [ref=f15e176]: 
+          - generic [ref=f15e178]:
+            - heading "Nigerian-inspired choices" [level=6] [ref=f15e179]
+            - paragraph [ref=f15e180]: Explore suya-seasoned bites, peppered chicken, jollof spaghetti and other favourites on the current menu.
+        - generic [ref=f15e181]:
+          - generic [ref=f15e182]: 
+          - generic [ref=f15e184]:
+            - heading "Prices shown in naira" [level=6] [ref=f15e185]
+            - paragraph [ref=f15e186]: Check the price of each dish before adding it to your cart.
+        - generic [ref=f15e187]:
+          - generic [ref=f15e188]: 
+          - generic [ref=f15e190]:
+            - heading "Delivery details at checkout" [level=6] [ref=f15e191]
+            - paragraph [ref=f15e192]: Enter your Nigerian delivery address when you place an order.
+      - link " View Full Menu" [ref=f15e193] [cursor=pointer]:
+        - /url: "#menu"
+        - generic [ref=f15e194]: 
+        - text: View Full Menu
+  - generic [ref=f15e196]:
+    - generic [ref=f15e197]:
+      - generic [ref=f15e198]: What's Cooking
+      - heading "Our Delicious Menu" [level=2] [ref=f15e199]
+    - generic [ref=f15e201]:
+      - button "All" [pressed] [ref=f15e202] [cursor=pointer]
+      - button "Breakfast" [ref=f15e203] [cursor=pointer]
+      - button "Burgers" [ref=f15e204] [cursor=pointer]
+      - button "Chicken" [ref=f15e205] [cursor=pointer]
+      - button "Desserts" [ref=f15e206] [cursor=pointer]
+      - button "Pizza" [ref=f15e207] [cursor=pointer]
+      - button "Rice & Pasta" [ref=f15e208] [cursor=pointer]
+      - button "Shawarma" [ref=f15e209] [cursor=pointer]
+      - button "Snacks" [ref=f15e210] [cursor=pointer]
+      - button "Soups" [ref=f15e211] [cursor=pointer]
+      - button "Street Food" [ref=f15e212] [cursor=pointer]
+    - generic [ref=f15e213]:
+      - generic [ref=f15e215] [cursor=pointer]:
+        - img "Akara" [ref=f15e217]
+        - generic [ref=f15e218]:
+          - generic [ref=f15e219]: Breakfast
+          - generic [ref=f15e220]: Akara
+          - generic [ref=f15e221]: Golden deep-fried bean cakes served with pap or bread.
+          - generic [ref=f15e222]:
+            - generic [ref=f15e223]:
+              - generic [ref=f15e224]: ₦1,500.00
+              - generic [ref=f15e225]: 25 available
+            - button "View Akara details" [ref=f15e226]:
+              - generic [aria-hidden] [ref=f15e227]: +
+      - generic [ref=f15e229] [cursor=pointer]:
+        - img "Suya Smash Burger" [ref=f15e231]
+        - generic [ref=f15e232]:
+          - generic [ref=f15e233]: Burgers
+          - generic [ref=f15e234]: Suya Smash Burger
+          - generic [ref=f15e235]: Beef patty with suya spice, lettuce, tomato, onions and mild pepper mayo on a soft bun.
+          - generic [ref=f15e236]:
+            - generic [ref=f15e237]:
+              - generic [ref=f15e238]: ₦6,490.00
+              - generic [ref=f15e239]: 25 available
+            - button "View Suya Smash Burger details" [ref=f15e240]:
+              - generic [aria-hidden] [ref=f15e241]: +
+      - generic [ref=f15e243] [cursor=pointer]:
+        - img "Pepper Grilled Chicken" [ref=f15e245]
+        - generic [ref=f15e246]:
+          - generic [ref=f15e247]: Chicken
+          - generic [ref=f15e248]: Pepper Grilled Chicken
+          - generic [ref=f15e249]: Grilled chicken with a Nigerian pepper marinade, served with a bright, savoury finish.
+          - generic [ref=f15e250]:
+            - generic [ref=f15e251]:
+              - generic [ref=f15e252]: ₦4,200.00
+              - generic [ref=f15e253]: 25 available
+            - button "View Pepper Grilled Chicken details" [ref=f15e254]:
+              - generic [aria-hidden] [ref=f15e255]: +
+      - generic [ref=f15e257] [cursor=pointer]:
+        - img "Chin Chin Chocolate Sundae" [ref=f15e259]
+        - generic [ref=f15e260]:
+          - generic [ref=f15e261]: Desserts
+          - generic [ref=f15e262]: Chin Chin Chocolate Sundae
+          - generic [ref=f15e263]: Warm chocolate cake with crunchy chin chin pieces and vanilla ice cream.
+          - generic [ref=f15e264]:
+            - generic [ref=f15e265]:
+              - generic [ref=f15e266]: ₦2,500.00
+              - generic [ref=f15e267]: 25 available
+            - button "View Chin Chin Chocolate Sundae details" [ref=f15e268]:
+              - generic [aria-hidden] [ref=f15e269]: +
+      - generic [ref=f15e271] [cursor=pointer]:
+        - img "Puff-Puff" [ref=f15e273]
+        - generic [ref=f15e274]:
+          - generic [ref=f15e275]: Desserts
+          - generic [ref=f15e276]: Puff-Puff
+          - generic [ref=f15e277]: Deep-fried sweet dough balls, soft and fluffy.
+          - generic [ref=f15e278]:
+            - generic [ref=f15e279]:
+              - generic [ref=f15e280]: ₦1,000.00
+              - generic [ref=f15e281]: 25 available
+            - button "View Puff-Puff details" [ref=f15e282]:
+              - generic [aria-hidden] [ref=f15e283]: +
+      - generic [ref=f15e285] [cursor=pointer]:
+        - img "Naija Garden Pizza" [ref=f15e287]
+        - generic [ref=f15e288]:
+          - generic [ref=f15e289]: Pizza
+          - generic [ref=f15e290]: Naija Garden Pizza
+          - generic [ref=f15e291]: Mozzarella, tomato, sweet peppers and red onion with a light yaji finish on a crisp base.
+          - generic [ref=f15e292]:
+            - generic [ref=f15e293]:
+              - generic [ref=f15e294]: ₦5,200.00
+              - generic [ref=f15e295]: 25 available
+            - button "View Naija Garden Pizza details" [ref=f15e296]:
+              - generic [aria-hidden] [ref=f15e297]: +
+      - generic [ref=f15e299] [cursor=pointer]:
+        - img "Jollof Spaghetti" [ref=f15e301]
+        - generic [ref=f15e302]:
+          - generic [ref=f15e303]: Rice & Pasta
+          - generic [ref=f15e304]: Jollof Spaghetti
+          - generic [ref=f15e305]: Spaghetti tossed in a tomato and pepper sauce with sweet peppers and herbs.
+          - generic [ref=f15e306]:
+            - generic [ref=f15e307]:
+              - generic [ref=f15e308]: ₦4,800.00
+              - generic [ref=f15e309]: 25 available
+            - button "View Jollof Spaghetti details" [ref=f15e310]:
+              - generic [aria-hidden] [ref=f15e311]: +
+      - generic [ref=f15e313] [cursor=pointer]:
+        - img "Chicken Shawarma Wrap" [ref=f15e315]
+        - generic [ref=f15e316]:
+          - generic [ref=f15e317]: Shawarma
+          - generic [ref=f15e318]: Chicken Shawarma Wrap
+          - generic [ref=f15e319]: Chicken, cabbage, tomato and pepper sauce wrapped in soft flatbread.
+          - generic [ref=f15e320]:
+            - generic [ref=f15e321]:
+              - generic [ref=f15e322]: ₦3,800.00
+              - generic [ref=f15e323]: 25 available
+            - button "View Chicken Shawarma Wrap details" [ref=f15e324]:
+              - generic [aria-hidden] [ref=f15e325]: +
+      - generic [ref=f15e327] [cursor=pointer]:
+        - img "Moi Moi" [ref=f15e329]
+        - generic [ref=f15e330]:
+          - generic [ref=f15e331]: Snacks
+          - generic [ref=f15e332]: Moi Moi
+          - generic [ref=f15e333]: Steamed bean pudding with egg, fish or pepper garnish.
+          - generic [ref=f15e334]:
+            - generic [ref=f15e335]:
+              - generic [ref=f15e336]: ₦1,200.00
+              - generic [ref=f15e337]: 25 available
+            - button "View Moi Moi details" [ref=f15e338]:
+              - generic [aria-hidden] [ref=f15e339]: +
+      - generic [ref=f15e341] [cursor=pointer]:
+        - img "Pounded Yam and Egusi Soup" [ref=f15e343]
+        - generic [ref=f15e344]:
+          - generic [ref=f15e345]: Soups
+          - generic [ref=f15e346]: Pounded Yam and Egusi Soup
+          - generic [ref=f15e347]: Pounded yam served with melon seed soup, assorted meat and vegetables.
+          - generic [ref=f15e348]:
+            - generic [ref=f15e349]:
+              - generic [ref=f15e350]: ₦3,500.00
+              - generic [ref=f15e351]: 25 available
+            - button "View Pounded Yam and Egusi Soup details" [ref=f15e352]:
+              - generic [aria-hidden] [ref=f15e353]: +
+      - generic [ref=f15e355] [cursor=pointer]:
+        - img "Suya" [ref=f15e357]
+        - generic [ref=f15e358]:
+          - generic [ref=f15e359]: Street Food
+          - generic [ref=f15e360]: Suya
+          - generic [ref=f15e361]: Spicy grilled beef skewers coated with traditional yaji spice.
+          - generic [ref=f15e362]:
+            - generic [ref=f15e363]:
+              - generic [ref=f15e364]: ₦2,800.00
+              - generic [ref=f15e365]: 25 available
+            - button "View Suya details" [ref=f15e366]:
+              - generic [aria-hidden] [ref=f15e367]: +
+    - link "Menu" [ref=f15e369] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/menu
+      - generic [aria-hidden] [ref=f15e370]: 
+      - text: Menu
+    - link "View Cart" [ref=f15e372] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/cart
+      - generic [aria-hidden] [ref=f15e373]: 
+      - text: View Cart
+  - text:  
+  - generic [ref=f15e376]:
+    - generic [ref=f15e377]:
+      - generic [ref=f15e378]:
+        - generic [ref=f15e379]: 
+        - text: From our menu
+      - heading "Find something good to eat" [level=2] [ref=f15e380]: Find somethinggood to eat
+      - paragraph [ref=f15e381]: Browse the current selection of Nigerian-inspired dishes and familiar favourites. Prices and availability are shown in the menu.
+      - link " Browse the menu" [ref=f15e382] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/products
+        - generic [ref=f15e383]: 
+        - text: Browse the menu
+    - img "Dish from the Chop Chop Naija menu" [ref=f15e387]
+  - generic [ref=f15e389]:
+    - generic [ref=f15e390]:
+      - generic [ref=f15e391]: Food Showcase
+      - heading "Let's See Our Fast Food" [level=2] [ref=f15e392]
+    - generic [ref=f15e394]:
+      - generic [ref=f15e395] [cursor=pointer]:
+        - img "Burgers" [ref=f15e396]
+        - generic [ref=f15e398]:
+          - generic [ref=f15e399]: 
+          - text: Gourmet Burgers
+      - generic [ref=f15e400] [cursor=pointer]:
+        - img "Pizza" [ref=f15e401]
+        - generic [ref=f15e403]:
+          - generic [ref=f15e404]: 
+          - text: Wood-Fired Pizza
+      - generic [ref=f15e405] [cursor=pointer]:
+        - img "Chicken" [ref=f15e406]
+        - generic [ref=f15e408]:
+          - generic [ref=f15e409]: 
+          - text: Crispy Fried Chicken
+      - generic [ref=f15e410] [cursor=pointer]:
+        - img "Desserts" [ref=f15e411]
+        - generic [ref=f15e413]:
+          - generic [ref=f15e414]: 
+          - text: Sweet Desserts
+      - generic [ref=f15e415] [cursor=pointer]:
+        - img "Wraps" [ref=f15e416]
+        - generic [ref=f15e418]:
+          - generic [ref=f15e419]: 
+          - text: Fresh Wraps & Rolls
+  - text:   
+  - generic [ref=f15e421]:
+    - generic [ref=f15e422]:
+      - generic [ref=f15e423]: Our Journey
+      - heading "A History of Restaurant" [level=2] [ref=f15e424]
+      - paragraph [ref=f15e426]: Browse the menu, choose your dishes and share your delivery details when you place an order.
+    - generic [ref=f15e427]:
+      - generic [ref=f15e429]:
+        - generic [ref=f15e430]: "01"
+        - heading "Browse the menu" [level=5] [ref=f15e431]
+        - paragraph [ref=f15e432]: Explore the current selection of Nigerian-inspired dishes and familiar favourites.
+      - generic [ref=f15e438]:
+        - generic [ref=f15e439]: "02"
+        - heading "Choose your dishes" [level=5] [ref=f15e440]
+        - paragraph [ref=f15e441]: Check each dish's description, current price and availability before adding it to your cart.
+      - generic [ref=f15e443]:
+        - generic [ref=f15e444]: "03"
+        - heading "Review your cart" [level=5] [ref=f15e445]
+        - paragraph [ref=f15e446]: Update quantities and add any special instructions before checkout.
+      - generic [ref=f15e452]:
+        - generic [ref=f15e453]: "04"
+        - heading "Enter delivery details" [level=5] [ref=f15e454]
+        - paragraph [ref=f15e455]: Provide your contact details and Nigerian delivery address when placing your order.
+  - generic [ref=f15e457]:
+    - generic [ref=f15e458]:
+      - generic [ref=f15e459]: Our Kitchen
+      - heading "Nigerian-inspired favourites" [level=2] [ref=f15e460]
+    - paragraph [ref=f15e462]: Explore the current menu for dishes inspired by Nigerian flavours, including suya-seasoned bites, peppered chicken and jollof spaghetti.
+  - generic [ref=f15e465]:
+    - generic [ref=f15e466]:
+      - generic [ref=f15e467]: Before you order
+      - heading "Check delivery availability" [level=2] [ref=f15e468]
+    - generic [ref=f15e470]:
+      - generic [ref=f15e473]:
+        - generic [ref=f15e474]:
+          - generic [ref=f15e475]: 
+          - text: Current hours
+        - generic [ref=f15e476]: Call to confirm today's hours.
+      - generic [ref=f15e478]:
+        - generic [ref=f15e479]: 
+        - heading "Order Online" [level=4] [ref=f15e480]
+        - paragraph [ref=f15e481]: Confirm delivery availability for your area before ordering.
+        - link "Browse menu" [ref=f15e482] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/products
+      - generic [ref=f15e484]:
+        - heading " Find Us" [level=5] [ref=f15e485]:
+          - generic [ref=f15e486]: 
+          - text: Find Us
+        - generic [ref=f15e487]:
+          - generic [ref=f15e488]:
+            - generic [ref=f15e489]: 
+            - text: Delivery area
+          - generic [ref=f15e490]: Call to confirm
+        - generic [ref=f15e491]:
+          - generic [ref=f15e492]:
+            - generic [ref=f15e493]: 
+            - text: Phone
+          - link "09026446100" [ref=f15e494] [cursor=pointer]:
+            - /url: tel:+2349026446100
+        - generic [ref=f15e495]:
+          - generic [ref=f15e496]:
+            - generic [ref=f15e497]: 
+            - text: Email
+          - link "faithflnesssemilore@gmai.com" [ref=f15e498] [cursor=pointer]:
+            - /url: mailto:faithflnesssemilore@gmai.com
+  - generic [ref=f15e500]:
+    - generic [ref=f15e501]:
+      - generic [ref=f15e502]: Customer feedback
+      - heading "A space for real voices" [level=2] [ref=f15e503]
+      - paragraph [ref=f15e505]: Sample layout only. These placeholders are not published customer reviews.
+    - button "Pause customer feedback carousel" [ref=f15e507] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f15e508]: 
+    - region "Customer feedback sample templates" [ref=f15e510]:
+      - generic [ref=f15e511]:
+        - group "1 / 4" [ref=f15e512]:
+          - generic [ref=f15e513]:
+            - generic [ref=f15e514]: Sample template
+            - generic "Rating placeholder" [ref=f15e515]: ☆ ☆ ☆ ☆ ☆
+          - heading "How was the food?" [level=3] [ref=f15e516]
+          - blockquote [ref=f15e517]: "[Customer's own words about flavour, portion and presentation.]"
+          - generic [ref=f15e518]:
+            - generic [ref=f15e520]: 
+            - generic [ref=f15e521]:
+              - strong [ref=f15e522]: "[Customer name]"
+              - generic [ref=f15e523]: Verified order · [Dish name]
+        - group "2 / 4" [ref=f15e524]:
+          - generic [ref=f15e525]:
+            - generic [ref=f15e526]: Sample template
+            - generic "Rating placeholder" [ref=f15e527]: ☆ ☆ ☆ ☆ ☆
+          - heading "How did delivery feel?" [level=3] [ref=f15e528]
+          - blockquote [ref=f15e529]: "[Customer's own words about timing, packaging and warmth.]"
+          - generic [ref=f15e530]:
+            - generic [ref=f15e532]: 
+            - generic [ref=f15e533]:
+              - strong [ref=f15e534]: "[Customer name]"
+              - generic [ref=f15e535]: Verified order · [Delivery experience]
+        - group "3 / 4" [ref=f15e536]:
+          - generic [ref=f15e537]:
+            - generic [ref=f15e538]: Sample template
+            - generic "Rating placeholder" [ref=f15e539]: ☆ ☆ ☆ ☆ ☆
+          - heading "Would you order again?" [level=3] [ref=f15e540]
+          - blockquote [ref=f15e541]: "[Customer's own words about the overall experience.]"
+          - generic [ref=f15e542]:
+            - generic [ref=f15e544]: 
+            - generic [ref=f15e545]:
+              - strong [ref=f15e546]: "[Customer name]"
+              - generic [ref=f15e547]: Verified order · [Order reference]
+        - group "4 / 4" [ref=f15e548]:
+          - generic [ref=f15e549]:
+            - generic [ref=f15e550]: Sample template
+            - generic "Rating placeholder" [ref=f15e551]: ☆ ☆ ☆ ☆ ☆
+          - heading "What made it memorable?" [level=3] [ref=f15e552]
+          - blockquote [ref=f15e553]: "[Customer's own words about the detail they appreciated most.]"
+          - generic [ref=f15e554]:
+            - generic [ref=f15e556]: 
+            - generic [ref=f15e557]:
+              - strong [ref=f15e558]: "[Customer name]"
+              - generic [ref=f15e559]: Verified order · [Favourite detail]
+      - generic "Feedback template slides" [ref=f15e560]:
+        - button "Go to slide 1" [ref=f15e561] [cursor=pointer]
+        - button "Go to slide 2" [ref=f15e562] [cursor=pointer]
+        - button "Go to slide 3" [ref=f15e563] [cursor=pointer]
+        - button "Go to slide 4" [ref=f15e564] [cursor=pointer]
+    - link "Share your feedback" [ref=f15e566] [cursor=pointer]:
+      - /url: "#contact-section"
+      - generic [aria-hidden] [ref=f15e567]: 
+      - text: Share your feedback
+  - generic [ref=f15e569]:
+    - generic [ref=f15e570]:
+      - generic [ref=f15e571]: Book a Table
+      - heading "Make a Reservation" [level=2] [ref=f15e572]
+      - paragraph [ref=f15e574]: Reserve your table for a memorable dining experience. We recommend booking 24 hours in advance for weekend evenings.
+    - generic [ref=f15e575]:
+      - generic [ref=f15e577]:
+        - heading "Contact Info" [level=4] [ref=f15e578]
+        - paragraph [ref=f15e579]: We're happy to help you plan the perfect dining experience.
+        - generic [ref=f15e580]:
+          - generic [ref=f15e581]:
+            - generic [ref=f15e582]: 
+            - generic [ref=f15e584]:
+              - strong [ref=f15e585]: Opening Hours
+              - text: Call to confirm today's hours
+          - generic [ref=f15e586]:
+            - generic [ref=f15e587]: 
+            - generic [ref=f15e589]:
+              - strong [ref=f15e590]: Call for Booking
+              - link "09026446100" [ref=f15e591] [cursor=pointer]:
+                - /url: tel:+2349026446100
+          - generic [ref=f15e592]:
+            - generic [ref=f15e593]: 
+            - generic [ref=f15e595]:
+              - strong [ref=f15e596]: Group Dining
+              - text: Special menus for 10+ guests
+          - generic [ref=f15e597]:
+            - generic [ref=f15e598]: 
+            - generic [ref=f15e600]:
+              - strong [ref=f15e601]: Delivery area
+              - text: Call to confirm availability
+      - generic [ref=f15e604]:
+        - generic [ref=f15e605]:
+          - generic [ref=f15e606]: Full Name *
+          - textbox "Full Name *" [ref=f15e607]:
+            - /placeholder: John Doe
+        - generic [ref=f15e608]:
+          - generic [ref=f15e609]: Phone Number *
+          - textbox "Phone Number *" [ref=f15e610]:
+            - /placeholder: +234 800 000 0000
+        - generic [ref=f15e611]:
+          - generic [ref=f15e612]: Email Address *
+          - textbox "Email Address *" [ref=f15e613]:
+            - /placeholder: you@email.com
+        - generic [ref=f15e614]:
+          - generic [ref=f15e615]: Number of Guests *
+          - combobox "Number of Guests *" [ref=f15e616]:
+            - option "1 Person" [selected]
+            - option "2 People"
+            - option "3 - 4 People"
+            - option "5 - 6 People"
+            - option "7 - 10 People"
+            - option "10+ People"
+        - generic [ref=f15e617]:
+          - generic [ref=f15e618]: Date *
+          - textbox "Date *" [ref=f15e619]
+        - generic [ref=f15e620]:
+          - generic [ref=f15e621]: Time *
+          - combobox "Time *" [ref=f15e622]:
+            - option "09:00 AM" [selected]
+            - option "10:00 AM"
+            - option "11:00 AM"
+            - option "12:00 PM"
+            - option "01:00 PM"
+            - option "02:00 PM"
+            - option "06:00 PM"
+            - option "07:00 PM"
+            - option "08:00 PM"
+            - option "09:00 PM"
+            - option "10:00 PM"
+        - generic [ref=f15e623]:
+          - generic [ref=f15e624]: Special Requests
+          - textbox "Special Requests" [ref=f15e625]:
+            - /placeholder: Allergies, dietary needs, special occasions...
+        - button " Confirm Reservation" [ref=f15e627] [cursor=pointer]:
+          - generic [ref=f15e628]: 
+          - text: Confirm Reservation
+  - generic [ref=f15e630]:
+    - generic [ref=f15e631]:
+      - generic [ref=f15e632]: Get In Touch
+      - heading "Contact Us" [level=2] [ref=f15e633]
+      - paragraph [ref=f15e635]: Have a question, feedback, or want to plan a special event? We'd love to hear from you.
+    - generic [ref=f15e636]:
+      - generic [ref=f15e638]:
+        - heading "Let's Talk" [level=4] [ref=f15e639]
+        - paragraph [ref=f15e640]: We typically respond within 2 hours during business hours.
+        - generic [ref=f15e641]:
+          - generic [ref=f15e642]: 
+          - generic [ref=f15e644]:
+            - strong [ref=f15e645]: Delivery area
+            - text: Contact us to confirm delivery availability for your location.
+        - generic [ref=f15e646]:
+          - generic [ref=f15e647]: 
+          - generic [ref=f15e649]:
+            - strong [ref=f15e650]: Phone
+            - link "09026446100" [ref=f15e651] [cursor=pointer]:
+              - /url: tel:+2349026446100
+        - generic [ref=f15e652]:
+          - generic [ref=f15e653]: 
+          - generic [ref=f15e655]:
+            - strong [ref=f15e656]: Email
+            - link "faithflnesssemilore@gmai.com" [ref=f15e657] [cursor=pointer]:
+              - /url: mailto:faithflnesssemilore@gmai.com
+        - generic [ref=f15e658]:
+          - generic [ref=f15e659]: 
+          - generic [ref=f15e661]:
+            - strong [ref=f15e662]: Working Hours
+            - text: Call to confirm today's hours
+        - generic [ref=f15e663]:
+          - link "" [ref=f15e664] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=f15e666] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=f15e668] [cursor=pointer]:
+            - /url: "#"
+          - link "" [ref=f15e670] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=f15e675]:
+        - generic [ref=f15e676]:
+          - generic [ref=f15e677]: Your Name *
+          - textbox "Your Name *" [ref=f15e678]:
+            - /placeholder: John Doe
+        - generic [ref=f15e679]:
+          - generic [ref=f15e680]: Email Address *
+          - textbox "Email Address *" [ref=f15e681]:
+            - /placeholder: you@email.com
+        - generic [ref=f15e682]:
+          - generic [ref=f15e683]: Phone Number
+          - textbox "Phone Number" [ref=f15e684]:
+            - /placeholder: +234 800 000 0000
+        - generic [ref=f15e685]:
+          - generic [ref=f15e686]: Subject *
+          - combobox "Subject *" [ref=f15e687]:
+            - option "General Inquiry" [selected]
+            - option "Catering & Events"
+            - option "Feedback"
+            - option "Partnership"
+            - option "Media & Press"
+        - generic [ref=f15e688]:
+          - generic [ref=f15e689]: Message *
+          - textbox "Message *" [ref=f15e690]:
+            - /placeholder: Write your message here...
+        - button " Send Message" [ref=f15e692] [cursor=pointer]:
+          - generic [ref=f15e693]: 
+          - text: Send Message
+  - contentinfo [ref=f15e694]:
+    - generic [ref=f15e695]:
+      - generic [ref=f15e696]:
+        - link "Chop Chop Naija Good food, your way" [ref=f15e697] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [aria-hidden] [ref=f15e699]: 
+          - generic [ref=f15e700]:
+            - strong [ref=f15e701]:
+              - text: Chop Chop
+              - emphasis [ref=f15e702]: Naija
+            - generic [ref=f15e703]: Good food, your way
+        - paragraph [ref=f15e704]: Nigerian favourites and familiar global plates, all in one menu.
+      - generic [ref=f15e705]:
+        - strong [ref=f15e706]: Explore
+        - link "Full menu" [ref=f15e707] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/products
+        - link "Your cart" [ref=f15e708] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/cart
+        - link "Contact" [ref=f15e709] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000#contact-section
+      - generic [ref=f15e710]:
+        - strong [ref=f15e711]: Talk to us
+        - link "09026446100" [ref=f15e712] [cursor=pointer]:
+          - /url: tel:+2349026446100
+          - generic [aria-hidden] [ref=f15e713]: 
+          - text: "09026446100"
+        - link "faithflnesssemilore@gmai.com" [ref=f15e714] [cursor=pointer]:
+          - /url: mailto:faithflnesssemilore@gmai.com
+          - generic [aria-hidden] [ref=f15e715]: 
+          - text: faithflnesssemilore@gmai.com
+    - generic [ref=f15e716]: © 2026 Chop Chop Naija
+  - button "Back to top" [ref=f15e717] [cursor=pointer]:
+    - generic [aria-hidden] [ref=f15e718]: 

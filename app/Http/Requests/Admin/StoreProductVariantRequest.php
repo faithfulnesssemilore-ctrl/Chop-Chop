@@ -21,8 +21,8 @@ class StoreProductVariantRequest extends FormRequest
             'attributes.size' => ['nullable', 'string', 'max:100'],
             'attributes.slices' => ['nullable', 'integer', 'min:1'],
             'attributes.crust' => ['nullable', 'string', 'max:100'],
-            'price_minor' => ['required', 'integer', 'min:1'],
-            'compare_at_price_minor' => ['nullable', 'integer', 'min:1'],
+            'price' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:42949672.95'],
+            'compare_at_price' => ['nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'max:42949672.95'],
             'is_active' => ['nullable', 'boolean'],
             'is_default' => ['nullable', 'boolean'],
         ];

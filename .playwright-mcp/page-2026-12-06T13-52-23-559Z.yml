@@ -1,0 +1,121 @@
+- generic [ref=f21e1]:
+  - link "Skip to main content" [active] [ref=f21e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f21e4]:
+    - generic [ref=f21e5]: Chop Chop Naija · Nigerian favourites, familiar global plates
+    - link "09026446100" [ref=f21e6] [cursor=pointer]:
+      - /url: tel:+2349026446100
+      - generic [aria-hidden] [ref=f21e7]: 
+      - text: "09026446100"
+  - navigation "Main navigation" [ref=f21e8]:
+    - generic [ref=f21e9]:
+      - link "Chop Chop Naija home" [ref=f21e10] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000
+        - generic [aria-hidden] [ref=f21e12]: 
+        - generic [ref=f21e13]:
+          - strong [ref=f21e14]:
+            - text: Chop Chop
+            - emphasis [ref=f21e15]: Naija
+          - generic [ref=f21e16]: Good food, your way
+      - text: 
+      - generic [ref=f21e17]:
+        - generic [ref=f21e18]:
+          - link "Home" [ref=f21e19] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000
+          - link "Our kitchen" [ref=f21e20] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#about
+          - link "Menu" [ref=f21e21] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products
+          - link "Gallery" [ref=f21e22] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#gallery
+          - link "Reservation" [ref=f21e23] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#reservation
+          - link "Contact" [ref=f21e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000#contact-section
+        - generic [ref=f21e25]:
+          - button "Search menu" [ref=f21e26] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f21e27]: 
+          - link "Sign in" [ref=f21e28] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/login
+            - generic [aria-hidden] [ref=f21e29]: 
+          - link "Shopping cart, 0 items" [ref=f21e31] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/cart
+            - generic [aria-hidden] [ref=f21e32]: 
+            - generic [ref=f21e33]: Cart
+            - generic [ref=f21e34]: "0"
+  - text:       
+  - main [ref=f21e35]:
+    - generic [ref=f21e38]:
+      - complementary [ref=f21e39]:
+        - img "A freshly prepared Chop Chop Naija meal" [ref=f21e40]
+        - generic [ref=f21e41]:
+          - paragraph [ref=f21e42]: GOOD FOOD, YOUR WAY
+          - heading "Your next favourite is waiting." [level=1] [ref=f21e43]
+          - paragraph [ref=f21e44]: Sign in to pick up where you left off and keep your orders close.
+          - link "Explore the menu" [ref=f21e45] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products
+            - text: Explore the menu
+            - generic [aria-hidden] [ref=f21e46]: 
+      - region "Welcome back" [ref=f21e47]:
+        - generic [ref=f21e48]:
+          - paragraph [ref=f21e49]: YOUR CHOP CHOP ACCOUNT
+          - heading "Welcome back" [level=2] [ref=f21e50]
+          - paragraph [ref=f21e51]: Sign in to continue to your account.
+          - generic [ref=f21e52]:
+            - generic [ref=f21e53]:
+              - generic [ref=f21e54]: Email address
+              - textbox "Email address" [ref=f21e55]
+            - generic [ref=f21e56]:
+              - generic [ref=f21e57]:
+                - generic [ref=f21e58]: Password
+                - link "Forgot password?" [ref=f21e59] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/forgot-password
+              - textbox "Password" [ref=f21e60]
+            - generic [ref=f21e62]:
+              - checkbox "Keep me signed in" [ref=f21e63]
+              - generic [ref=f21e64]: Keep me signed in
+            - button "Sign in" [ref=f21e65] [cursor=pointer]:
+              - text: Sign in
+              - generic [aria-hidden] [ref=f21e66]: 
+          - generic [ref=f21e67]: or continue with
+          - link "Continue with Google" [ref=f21e69] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/google/redirect
+            - generic [aria-hidden] [ref=f21e70]: 
+            - text: Continue with Google
+          - paragraph [ref=f21e71]:
+            - text: New to Chop Chop?
+            - link "Create an account" [ref=f21e72] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/register
+          - link "Staff sign in" [ref=f21e73] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/login
+  - contentinfo [ref=f21e74]:
+    - generic [ref=f21e75]:
+      - generic [ref=f21e76]:
+        - link "Chop Chop Naija Good food, your way" [ref=f21e77] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [aria-hidden] [ref=f21e79]: 
+          - generic [ref=f21e80]:
+            - strong [ref=f21e81]:
+              - text: Chop Chop
+              - emphasis [ref=f21e82]: Naija
+            - generic [ref=f21e83]: Good food, your way
+        - paragraph [ref=f21e84]: Nigerian favourites and familiar global plates, all in one menu.
+      - generic [ref=f21e85]:
+        - strong [ref=f21e86]: Explore
+        - link "Full menu" [ref=f21e87] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/products
+        - link "Your cart" [ref=f21e88] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/cart
+        - link "Contact" [ref=f21e89] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000#contact-section
+      - generic [ref=f21e90]:
+        - strong [ref=f21e91]: Talk to us
+        - link "09026446100" [ref=f21e92] [cursor=pointer]:
+          - /url: tel:+2349026446100
+          - generic [aria-hidden] [ref=f21e93]: 
+          - text: "09026446100"
+        - link "faithflnesssemilore@gmai.com" [ref=f21e94] [cursor=pointer]:
+          - /url: mailto:faithflnesssemilore@gmai.com
+          - generic [aria-hidden] [ref=f21e95]: 
+          - text: faithflnesssemilore@gmai.com
+    - generic [ref=f21e96]: © 2026 Chop Chop Naija

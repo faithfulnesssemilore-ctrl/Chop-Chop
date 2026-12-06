@@ -1,0 +1,30 @@
+- generic [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "CHOP CHOP ADMIN WORKSPACE" [ref=f2e3] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001/admin/login
+      - generic [ref=f2e5]: 
+      - generic [ref=f2e6]:
+        - text: CHOP CHOP
+        - generic [ref=f2e7]: ADMIN WORKSPACE
+    - link "Return to storefront" [ref=f2e8] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001
+  - main [ref=f2e9]:
+    - region "Staff sign in" [ref=f2e10]:
+      - paragraph [ref=f2e11]: Staff access
+      - heading "Staff sign in" [level=1] [ref=f2e12]
+      - paragraph [ref=f2e13]: Authorized administrators only. Multi-factor authentication is required for privileged access.
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]: Work email
+        - textbox "Work email" [active] [ref=f2e16]
+        - generic [ref=f2e17]: Password
+        - textbox "Password" [ref=f2e18]
+        - generic [ref=f2e19]:
+          - checkbox "Remember me" [ref=f2e20]
+          - generic [ref=f2e21]: Remember me
+        - button "Sign in to admin" [ref=f2e22] [cursor=pointer]
+      - generic [ref=f2e23]:
+        - link "Forgot your password?" [ref=f2e24] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001/forgot-password
+        - link "Customer sign in" [ref=f2e25] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001/login
+  - contentinfo [ref=f2e26]: Authorized staff only · Chop Chop Naija

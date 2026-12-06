@@ -11,6 +11,9 @@ use App\Models\User;
 use App\Services\Inventory\InventoryService;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class InventoryReservationTest extends TestCase
@@ -77,11 +80,51 @@ class InventoryReservationTest extends TestCase
         $this->assertSame(0, InventoryMovement::query()->count());
     }
 
+    public function test_admin_can_view_inventory_and_recent_movements(): void
+    {
+        $admin = $this->createConfirmedMfaAdmin();
+        $variant = $this->createActiveVariant(5);
+        app(InventoryService::class)->adjust($variant->id, 2, 'Supplier delivery.', $admin->id);
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index'))
+            ->assertOk()
+            ->assertSee('Inventory')
+            ->assertSee($variant->sku)
+            ->assertSee('Supplier delivery.')
+            ->assertSee('name="quantity_delta"', false);
+    }
+
+    public function test_customer_cannot_view_inventory_management(): void
+    {
+        $customer = User::factory()->create();
+        $customer->assignRole('customer');
+
+        $this->actingAs($customer)
+            ->get(route('admin.inventory.index'))
+            ->assertForbidden();
+    }
+
     public function test_low_stock_inventory_is_detected_at_the_configured_threshold(): void
     {
         $variant = $this->createActiveVariant(5);
         $inventory = Inventory::query()->where('variant_id', $variant->id)->firstOrFail();
         $inventory->update(['quantity_on_hand' => 5, 'low_stock_threshold' => 5]);
+
+        $lowStock = app(InventoryService::class)->getLowStockInventory();
+
+        $this->assertTrue($lowStock->contains(fn (Inventory $record): bool => $record->variant_id === $variant->id));
+    }
+
+    public function test_low_stock_uses_available_quantity_after_reservations(): void
+    {
+        $variant = $this->createActiveVariant(10);
+        $inventory = Inventory::query()->where('variant_id', $variant->id)->firstOrFail();
+        $inventory->update([
+            'quantity_on_hand' => 10,
+            'reserved_quantity' => 8,
+            'low_stock_threshold' => 5,
+        ]);
 
         $lowStock = app(InventoryService::class)->getLowStockInventory();
 
@@ -102,9 +145,8 @@ class InventoryReservationTest extends TestCase
 
         $this->postJson(route('cart.items.store'), [
             'product_slug' => $product->slug,
+            'variant_id' => $variant->id,
             'quantity' => 2,
-            'size' => 'medium',
-            'crust' => 'hand-tossed',
         ])
             ->assertOk();
 
@@ -114,6 +156,23 @@ class InventoryReservationTest extends TestCase
         ]);
 
         $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        config([
+            'services.paystack.secret_key' => 'sk_test_for_tests_only',
+            'services.paystack.webhook_secret' => 'whsec_test_for_tests_only',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://api.paystack.co/transaction/initialize' => function (HttpRequest $request) {
+                return Http::response([
+                    'status' => true,
+                    'data' => [
+                        'authorization_url' => 'https://checkout.paystack.com/test-authorization',
+                        'access_code' => 'test-access-code',
+                        'reference' => $request['reference'],
+                    ],
+                ]);
+            },
+        ]);
 
         $this->post(route('checkout.store'), [
             'idempotency_key' => 'f1b5e6e8-6b63-4e6a-a7e8-1a8ebf7d6bb1',
@@ -185,7 +244,10 @@ class InventoryReservationTest extends TestCase
     private function createConfirmedMfaAdmin(): User
     {
         $admin = User::factory()->create();
-        $admin->forceFill(['two_factor_confirmed_at' => now()])->save();
+        $admin->forceFill([
+            'two_factor_secret' => Crypt::encryptString('test-two-factor-secret'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
         $admin->assignRole('admin');
 
         return $admin;

@@ -155,6 +155,7 @@
         }
         .topbar-actions { gap: 16px; }
         .today { color: var(--muted); font-size: 12px; }
+        .admin-logout { min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: #536059; font-size: 12px; font-weight: 700; }
         .admin-identity { gap: 10px; padding-left: 16px; border-left: 1px solid var(--line); }
         .avatar {
             display: grid;
@@ -183,16 +184,6 @@
         h1, h2 { font-family: Manrope, sans-serif; }
         h1 { margin-bottom: 5px; font-size: 25px; letter-spacing: 0; line-height: 1.25; }
         .page-subtitle { margin: 0; color: var(--muted); font-size: 13px; }
-        .period-control {
-            min-height: 36px;
-            padding: 0 11px;
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            background: var(--surface);
-            color: #49534e;
-            font-size: 12px;
-            font-weight: 600;
-        }
         .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
         .stat-card, .panel {
             border: 1px solid var(--line);
@@ -287,7 +278,6 @@
             .stats-grid { gap: 9px; }
             .stat-card { min-height: 122px; padding: 13px; }
             .stat-value { font-size: 22px; }
-            .period-control { padding: 0 8px; font-size: 11px; }
             .panel-header, .panel-body { padding-right: 13px; padding-left: 13px; }
             th, td { padding-right: 12px; padding-left: 12px; }
         }
@@ -308,8 +298,15 @@
                 <div class="nav-group">
                     <p class="nav-label">Workspace</p>
                     <a class="nav-link active" href="{{ route('admin.dashboard') }}" aria-current="page"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></a>
-                    <a class="nav-link" href="#orders"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
-                    <a class="nav-link" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box"></i><span>Products</span></a>
+                    @can('manage_orders')
+                        <a class="nav-link" href="{{ route('admin.orders.index') }}"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+                    @endcan
+                    @can('manage_inventory')
+                        <a class="nav-link" href="{{ route('admin.inventory.index') }}"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+                    @endcan
+                    @can('manage_products')
+                        <a class="nav-link" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box"></i><span>Products</span></a>
+                    @endcan
                 </div>
                 <div class="nav-group">
                     <p class="nav-label">Store</p>
@@ -341,6 +338,7 @@
                             <div class="identity-role">{{ auth()->user()?->getRoleNames()->first() ?? 'Admin workspace' }}</div>
                         </div>
                     </div>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="admin-logout" type="submit">Sign out</button></form>
                 </div>
             </header>
 
@@ -351,37 +349,36 @@
                         <h1>Overview</h1>
                         <p class="page-subtitle">A clear view of your store's activity.</p>
                     </div>
-                    <span class="period-control">Current month</span>
                 </section>
 
                 <section class="stats-grid" aria-label="Store metrics">
                     <article class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Gross sales</span><span class="stat-icon orange"><i class="fa-solid fa-naira-sign" aria-hidden="true"></i></span></div>
-                        <p class="stat-value">{{ isset($grossSales) ? '₦'.number_format((float) $grossSales, 2) : '—' }}</p>
-                        <p class="stat-note">For the current reporting period</p>
+                        <div class="stat-top"><span class="stat-label">Paid sales today</span><span class="stat-icon orange"><i class="fa-solid fa-naira-sign" aria-hidden="true"></i></span></div>
+                        <p class="stat-value">{{ isset($todayPaidSales) ? '₦'.number_format((float) $todayPaidSales, 2) : '—' }}</p>
+                        <p class="stat-note">Verified payments received today</p>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Orders</span><span class="stat-icon green"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span></div>
-                        <p class="stat-value">{{ isset($orderCount) ? number_format((int) $orderCount) : '—' }}</p>
-                        <p class="stat-note">All order statuses</p>
+                        <div class="stat-top"><span class="stat-label">Orders today</span><span class="stat-icon green"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span></div>
+                        <p class="stat-value">{{ isset($ordersToday) ? number_format((int) $ordersToday) : '—' }}</p>
+                        <p class="stat-note">Orders placed since midnight</p>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Products</span><span class="stat-icon blue"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span></div>
-                        <p class="stat-value">{{ isset($productCount) ? number_format((int) $productCount) : '—' }}</p>
-                        <p class="stat-note">Across your catalog</p>
+                        <div class="stat-top"><span class="stat-label">Orders to process</span><span class="stat-icon blue"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span></div>
+                        <p class="stat-value">{{ isset($ordersToProcess) ? number_format((int) $ordersToProcess) : '—' }}</p>
+                        <p class="stat-note">Paid orders awaiting preparation</p>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-top"><span class="stat-label">Customers</span><span class="stat-icon gold"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span></div>
-                        <p class="stat-value">{{ isset($customerCount) ? number_format((int) $customerCount) : '—' }}</p>
-                        <p class="stat-note">Registered customer accounts</p>
+                        <div class="stat-top"><span class="stat-label">Low-stock variants</span><span class="stat-icon gold"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span></div>
+                        <p class="stat-value">{{ isset($lowStockCount) ? number_format((int) $lowStockCount) : '—' }}</p>
+                        <p class="stat-note">At or below their stock threshold</p>
                     </article>
                 </section>
 
                 <section class="dashboard-grid" aria-label="Sales and order summary">
                     <article class="panel" id="sales">
                         <div class="panel-header">
-                            <div><h2>Sales overview</h2><p class="panel-subtitle">Monthly revenue</p></div>
-                            <span class="chart-legend"><span class="legend-dot"></span>Revenue</span>
+                            <div><h2>Sales overview</h2><p class="panel-subtitle">Verified paid sales by month</p></div>
+                            <span class="chart-legend"><span class="legend-dot"></span>Paid sales</span>
                         </div>
                         <div class="panel-body">
                             @if (!empty($salesSeries))
@@ -422,10 +419,11 @@
                     </article>
                 </section>
 
+                @can('manage_orders')
                 <section class="panel table-panel" id="orders">
                     <div class="panel-header">
                         <div><h2>Recent orders</h2><p class="panel-subtitle">Latest activity from your store</p></div>
-                        <span class="panel-action">Latest activity</span>
+                        <a class="panel-action" href="{{ route('admin.orders.index') }}">View all orders</a>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -446,30 +444,35 @@
                         </table>
                     </div>
                 </section>
+                @endcan
 
-                <section class="panel table-panel" id="products">
+                @can('manage_inventory')
+                <section class="panel table-panel" id="low-stock">
                     <div class="panel-header">
-                        <div><h2>Products</h2><p class="panel-subtitle">Recently updated catalog items</p></div>
-                        <span class="panel-action">Catalog</span>
+                        <div><h2>Low-stock variants</h2><p class="panel-subtitle">Active variants at or below their threshold</p></div>
+                        @can('manage_inventory')
+                            <a class="panel-action" href="{{ route('admin.inventory.index') }}">Open inventory</a>
+                        @endcan
                     </div>
                     <div class="table-wrap">
                         <table>
-                            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+                            <thead><tr><th>Product / variant</th><th>SKU</th><th>Available</th><th>Threshold</th></tr></thead>
                             <tbody>
-                                @forelse ($recentProducts ?? [] as $product)
+                                @forelse ($lowStockVariants ?? [] as $inventory)
                                     <tr>
-                                        <td>{{ $product['name'] ?? '—' }}</td>
-                                        <td>{{ $product['category'] ?? '—' }}</td>
-                                        <td>₦{{ number_format((float) ($product['price'] ?? 0), 2) }}</td>
-                                        <td>{{ number_format((int) ($product['stock'] ?? 0)) }}</td>
+                                        <td>{{ $inventory->variant->product->name }}<div class="text-secondary small">{{ $inventory->variant->title }}</div></td>
+                                        <td>{{ $inventory->variant->sku }}</td>
+                                        <td>{{ number_format($inventory->available_quantity) }}</td>
+                                        <td>{{ number_format($inventory->low_stock_threshold) }}</td>
                                     </tr>
                                 @empty
-                                    <tr><td class="empty-row" colspan="4"><i class="fa-solid fa-box-open" aria-hidden="true"></i>No products to show.</td></tr>
+                                    <tr><td class="empty-row" colspan="4"><i class="fa-solid fa-box-open" aria-hidden="true"></i>No low-stock active variants.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
                     </div>
                 </section>
+                @endcan
 
                 <div class="footer-note">Chop Chop Naija · Admin workspace · <a href="https://datadropx.net" target="_blank" rel="noopener noreferrer">Designed &amp; developed by DataDropX</a></div>
             </main>

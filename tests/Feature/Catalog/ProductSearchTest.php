@@ -11,6 +11,12 @@ class ProductSearchTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_legacy_menu_route_redirects_to_the_product_catalog(): void
+    {
+        $this->get(route('menu'))
+            ->assertRedirect(route('products.index'));
+    }
+
     public function test_search_returns_only_published_products(): void
     {
         Product::factory()->create([

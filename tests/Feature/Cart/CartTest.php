@@ -94,6 +94,55 @@ class CartTest extends TestCase
             ->assertSee('2');
     }
 
+    public function test_guest_cart_is_merged_when_an_existing_customer_logs_in(): void
+    {
+        $product = Product::factory()->create(['stock_quantity' => 5]);
+        $customer = User::factory()->create([
+            'email' => 'returning-customer@example.test',
+            'password' => 'strong-password-123',
+        ]);
+        $customer->assignRole('customer');
+        $customerCart = Cart::query()->create([
+            'session_id' => 'returning-customer-session',
+            'user_id' => $customer->id,
+        ]);
+        $customerCart->items()->create([
+            'product_id' => $product->id,
+            'quantity' => 1,
+            'special_instructions' => 'No pepper',
+        ]);
+
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 2,
+            'special_instructions' => 'Pack separately',
+        ])->assertOk();
+        $guestCart = Cart::query()->whereNull('user_id')->firstOrFail();
+
+        $this->withCookie(config('session.cookie'), $guestCart->session_id)
+            ->post(route('login'), [
+                'email' => 'returning-customer@example.test',
+                'password' => 'strong-password-123',
+            ])
+            ->assertRedirect();
+
+        $this->get(route('home'))->assertSee('Shopping cart, 3 items');
+
+        $this->get(route('cart.show'))
+            ->assertOk()
+            ->assertSee('No pepper')
+            ->assertSee('Pack separately');
+
+        $this->assertDatabaseCount('cart_items', 1);
+        $this->assertDatabaseHas('cart_items', [
+            'cart_id' => $customerCart->id,
+            'product_id' => $product->id,
+            'quantity' => 3,
+            'special_instructions' => "No pepper\nPack separately",
+        ]);
+        $this->assertDatabaseMissing('carts', ['id' => $guestCart->id]);
+    }
+
     private function createVariant(Product $product, string $sku, string $size, int $price): ProductVariant
     {
         return $product->variants()->create([

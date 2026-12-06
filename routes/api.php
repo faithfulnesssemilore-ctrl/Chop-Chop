@@ -15,7 +15,7 @@ Route::post('/api/auth/login', [AuthApiController::class, 'login']);
 Route::middleware('auth')->group(function () {
     Route::get('/api/me', [AuthApiController::class, 'me']);
 
-    Route::middleware('can:suspend_users')->group(function () {
+    Route::middleware(['verified', 'account.active', 'privileged.mfa', 'can:suspend_users', 'password.confirm'])->group(function () {
         Route::patch('/api/admin/users/{user}/status', [AdminUserController::class, 'updateStatus'])
             ->name('api.admin.users.status');
         Route::delete('/api/admin/users/{user}/sessions', [AdminUserController::class, 'logoutSessions'])

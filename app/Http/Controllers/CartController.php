@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
-use App\Models\ProductVariant;
+use App\Services\Payments\PaystackPaymentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +15,7 @@ use Illuminate\View\View;
 
 final class CartController extends Controller
 {
-    public function show(Request $request): View
+    public function show(Request $request, PaystackPaymentService $paystack): View
     {
         $cart = $this->resolveCart($request);
         $checkoutKey = $request->session()->get('checkout_idempotency_key');
@@ -38,6 +38,7 @@ final class CartController extends Controller
             'cartItemCount' => $cartItems->sum('quantity'),
             'cartTotalCents' => $cartItems->sum(fn ($item): int => $item->display_unit_price_cents * $item->quantity),
             'checkoutKey' => $checkoutKey,
+            'paystackConfigured' => $paystack->isConfigured(),
             'savedAddresses' => $request->user()?->addresses()->orderByDesc('is_default')->get() ?? collect(),
         ]);
     }
@@ -48,8 +49,6 @@ final class CartController extends Controller
             'product_slug' => ['required', 'string', 'exists:products,slug'],
             'variant_id' => ['nullable', 'integer', 'exists:product_variants,id'],
             'quantity' => ['required', 'integer', 'min:1', 'max:20'],
-            'size' => ['nullable', 'string', 'in:personal,medium,large,party'],
-            'crust' => ['nullable', 'string', 'in:hand-tossed,thin-crispy,stuffed-cheese,gluten-free'],
             'special_instructions' => ['nullable', 'string', 'max:300'],
         ]);
 
@@ -58,19 +57,6 @@ final class CartController extends Controller
             ->where('status', 'active')
             ->where('is_active', true)
             ->firstOrFail();
-        $size = $validated['size'] ?? 'medium';
-        $crust = $validated['crust'] ?? 'hand-tossed';
-        $sizeDeltaCents = match ($size) {
-            'personal' => -400,
-            'large' => 400,
-            'party' => 900,
-            default => 0,
-        };
-        $crustSurchargeCents = match ($crust) {
-            'stuffed-cheese' => 350,
-            'gluten-free' => 300,
-            default => 0,
-        };
         $variant = null;
         if (isset($validated['variant_id'])) {
             $variant = $product->variants()
@@ -78,31 +64,14 @@ final class CartController extends Controller
                 ->where('is_active', true)
                 ->first();
             abort_if($variant === null, 404);
-        } else {
-            $variant = $product->variants()
-                ->where('is_active', true)
-                ->get()
-                ->first(function (ProductVariant $candidate) use ($size, $crust): bool {
-                    $attributes = $candidate->attributes ?? [];
-
-                    return ($attributes['size'] ?? null) === ucfirst(str_replace('-', ' ', $size))
-                        && ($attributes['crust'] ?? null) === match ($crust) {
-                            'thin-crispy' => 'Thin Crispy',
-                            'stuffed-cheese' => 'Stuffed',
-                            'gluten-free' => 'Gluten-Free',
-                            default => 'Classic',
-                        };
-                });
-
-            if ($variant === null && $product->variants()->where('is_active', true)->exists()) {
-                throw ValidationException::withMessages([
-                    'variant_id' => 'Choose an available product configuration.',
-                ]);
-            }
+        } elseif ($product->variants()->where('is_active', true)->exists()) {
+            throw ValidationException::withMessages([
+                'variant_id' => 'Choose an available product configuration.',
+            ]);
         }
 
-        $unitPriceCents = $variant ? $variant->price_minor : max(100, $product->price_cents + $sizeDeltaCents + $crustSurchargeCents);
-        $variantLabel = $variant?->title ?? $this->variantLabel($size, $crust);
+        $unitPriceCents = $variant?->price_minor ?? $product->price_cents;
+        $variantLabel = $variant?->title;
 
         $cart = $this->resolveCart($request);
         $itemQuery = $cart->items()->where('product_id', $product->id);
@@ -198,24 +167,6 @@ final class CartController extends Controller
         $cart->items()->where('product_id', $product->id)->delete();
 
         return to_route('cart.show');
-    }
-
-    private function variantLabel(string $size, string $crust): string
-    {
-        $sizes = [
-            'personal' => '10-inch Personal',
-            'medium' => '12-inch Medium',
-            'large' => '14-inch Large',
-            'party' => '16-inch Party XL',
-        ];
-        $crusts = [
-            'hand-tossed' => 'Classic Hand-Tossed',
-            'thin-crispy' => 'Thin & Crispy',
-            'stuffed-cheese' => 'Stuffed Cheese Crust',
-            'gluten-free' => 'Gluten-Free Cauliflower',
-        ];
-
-        return $sizes[$size].' • '.$crusts[$crust];
     }
 
     private function resolveCart(Request $request): Cart

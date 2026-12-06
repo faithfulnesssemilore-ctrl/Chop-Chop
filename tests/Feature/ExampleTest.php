@@ -14,14 +14,14 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_homepage_renders_original_storefront_and_security_headers(): void
+    public function test_homepage_renders_nigerian_storefront_and_security_headers(): void
     {
         $response = $this->get(route('home'));
 
         $response->assertOk()
             ->assertSee('Chop Chop Naija', false)
             ->assertSee('navSearchBtn', false)
-            ->assertSee('Our Delicious', false)
+            ->assertSee('Naija heart.', false)
             ->assertSee(route('cart.show'), false)
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('X-Content-Type-Options', 'nosniff')

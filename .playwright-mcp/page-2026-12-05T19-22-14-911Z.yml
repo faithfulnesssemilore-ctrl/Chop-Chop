@@ -1,0 +1,90 @@
+- generic [active] [ref=f19e1]:
+  - generic [ref=f19e3]:
+    - generic [ref=f19e4]: Chop Chop Naija · Nigerian favourites, familiar global plates
+    - link "09026446100" [ref=f19e5] [cursor=pointer]:
+      - /url: tel:+2349026446100
+      - generic [aria-hidden] [ref=f19e6]: 
+      - text: "09026446100"
+  - navigation "Main navigation" [ref=f19e7]:
+    - generic [ref=f19e8]:
+      - link "Chop Chop Naija home" [ref=f19e9] [cursor=pointer]:
+        - /url: http://127.0.0.1:8001
+        - generic [aria-hidden] [ref=f19e11]: 
+        - generic [ref=f19e12]:
+          - strong [ref=f19e13]:
+            - text: Chop Chop
+            - emphasis [ref=f19e14]: Naija
+          - generic [ref=f19e15]: Good food, your way
+      - button "Toggle navigation" [ref=f19e16] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f19e17]: 
+      - text:   
+  - text:  
+  - navigation "Quick navigation" [ref=f19e18]:
+    - link "Home" [ref=f19e19] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001
+      - generic [aria-hidden] [ref=f19e20]: 
+    - link "Menu" [ref=f19e22] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001/products
+      - generic [aria-hidden] [ref=f19e23]: 
+    - button "Search menu" [ref=f19e25] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f19e26]: 
+      - generic [ref=f19e27]: Search
+    - link "Cart 0" [ref=f19e28] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001/cart
+      - generic [aria-hidden] [ref=f19e29]: 
+      - generic [ref=f19e30]: Cart
+      - generic [ref=f19e31]: "0"
+    - link "Account" [ref=f19e32] [cursor=pointer]:
+      - /url: http://127.0.0.1:8001/account/orders
+      - generic [aria-hidden] [ref=f19e33]: 
+  - generic [ref=f19e36]:
+    - generic [ref=f19e37]:
+      - generic [ref=f19e38]:
+        - paragraph [ref=f19e39]: My account
+        - heading "My orders" [level=1] [ref=f19e40]
+        - paragraph [ref=f19e41]: Review your recent purchases and delivery status.
+      - link "Continue shopping" [ref=f19e42] [cursor=pointer]:
+        - /url: http://127.0.0.1:8001#menu
+    - table [ref=f19e46]:
+      - rowgroup [ref=f19e47]:
+        - row [ref=f19e48]:
+          - columnheader "Order" [ref=f19e49]
+          - columnheader "Date" [ref=f19e50]
+          - columnheader "Status" [ref=f19e51]
+          - columnheader "Total" [ref=f19e52]
+          - columnheader [ref=f19e53]
+      - rowgroup [ref=f19e54]:
+        - row [ref=f19e55]:
+          - cell "You have not placed any orders yet." [ref=f19e56]
+  - contentinfo [ref=f19e57]:
+    - generic [ref=f19e58]:
+      - generic [ref=f19e59]:
+        - link "Chop Chop Naija Good food, your way" [ref=f19e60] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001
+          - generic [aria-hidden] [ref=f19e62]: 
+          - generic [ref=f19e63]:
+            - strong [ref=f19e64]:
+              - text: Chop Chop
+              - emphasis [ref=f19e65]: Naija
+            - generic [ref=f19e66]: Good food, your way
+        - paragraph [ref=f19e67]: Nigerian favourites and familiar global plates, all in one menu.
+      - generic [ref=f19e68]:
+        - strong [ref=f19e69]: Explore
+        - link "Full menu" [ref=f19e70] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001/products
+        - link "Your cart" [ref=f19e71] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001/cart
+        - link "Contact" [ref=f19e72] [cursor=pointer]:
+          - /url: http://127.0.0.1:8001#contact-section
+      - generic [ref=f19e73]:
+        - strong [ref=f19e74]: Talk to us
+        - link "09026446100" [ref=f19e75] [cursor=pointer]:
+          - /url: tel:+2349026446100
+          - generic [aria-hidden] [ref=f19e76]: 
+          - text: "09026446100"
+        - link "faithflnesssemilore@gmai.com" [ref=f19e77] [cursor=pointer]:
+          - /url: mailto:faithflnesssemilore@gmai.com
+          - generic [aria-hidden] [ref=f19e78]: 
+          - text: faithflnesssemilore@gmai.com
+    - generic [ref=f19e79]: © 2026 Chop Chop Naija
+  - button "" [ref=f19e80] [cursor=pointer]

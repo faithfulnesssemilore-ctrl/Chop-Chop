@@ -18,10 +18,7 @@ final class PageController extends Controller
         abort_if($product === null, 404);
         $defaultVariant = $product->variants->firstWhere('is_default', true) ?? $product->variants->first();
 
-        $cart = Cart::query()
-            ->where('session_id', $request->session()->getId())
-            ->with('items')
-            ->first();
+        $cart = $this->cartFor($request);
 
         $recommendations = Product::query()
             ->where('status', 'active')
@@ -66,10 +63,7 @@ final class PageController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:48'],
         ]);
 
-        $cart = Cart::query()
-            ->where('session_id', $request->session()->getId())
-            ->with('items')
-            ->first();
+        $cart = $this->cartFor($request);
 
         $categoryOptions = Product::query()
             ->where('status', 'active')
@@ -97,10 +91,7 @@ final class PageController extends Controller
             'search' => ['nullable', 'string', 'max:100'],
         ]);
         $search = trim($validated['search'] ?? '');
-        $cart = Cart::query()
-            ->where('session_id', $request->session()->getId())
-            ->with('items')
-            ->first();
+        $cart = $this->cartFor($request);
 
         $products = Product::query()
             ->where('status', 'active')
@@ -114,13 +105,37 @@ final class PageController extends Controller
             });
         }
 
+        $products = $products
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
+        $categories = $products
+            ->groupBy('category')
+            ->map(function ($categoryProducts, string $categoryName): array {
+                return [
+                    'name' => $categoryName,
+                    'slug' => str($categoryName)->slug()->toString(),
+                    'image_url' => $categoryProducts->first()->imageUrl(),
+                    'product_count' => $categoryProducts->count(),
+                ];
+            })
+            ->values();
+
         return view('pages.home', [
-            'products' => $products
-                ->orderBy('category')
-                ->orderBy('name')
-                ->get(),
+            'products' => $products,
+            'categories' => $categories,
             'cartItemCount' => $cart?->items->sum('quantity') ?? 0,
             'searchQuery' => $search,
         ]);
+    }
+
+    private function cartFor(Request $request): ?Cart
+    {
+        return Cart::query()
+            ->when($request->user(), fn ($query) => $query->where('user_id', $request->user()->id))
+            ->when(! $request->user(), fn ($query) => $query->where('session_id', $request->session()->getId()))
+            ->with('items')
+            ->latest('id')
+            ->first();
     }
 }

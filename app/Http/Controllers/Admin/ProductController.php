@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\Audit\AuditLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -18,6 +20,7 @@ class ProductController extends Controller
     public function index(Request $request): View
     {
         $products = Product::query()
+            ->with(['variants' => fn ($query) => $query->where('is_active', true)->with('inventory')])
             ->when($request->filled('search'), function ($query) use ($request): void {
                 $search = $request->string('search')->trim()->toString();
                 $query->where(function ($query) use ($search): void {
@@ -39,7 +42,7 @@ class ProductController extends Controller
         return view('admin.products.create');
     }
 
-    public function store(SaveProductRequest $request): RedirectResponse
+    public function store(SaveProductRequest $request, AuditLogService $audit): RedirectResponse
     {
         $data = $request->validated();
         $image = $data['image'] ?? null;
@@ -55,24 +58,47 @@ class ProductController extends Controller
             $data['image_path'] = $image->store('products', 'public');
         }
 
-        $product = Product::query()->create($data);
-        $this->syncCategory($product, $request->string('category')->trim()->toString());
+        DB::transaction(function () use ($data, $request, $audit): void {
+            $product = Product::query()->create($data);
+            $this->syncCategory($product, $request->string('category')->trim()->toString());
+            $audit->record(
+                $request->user(),
+                'product.created',
+                $product,
+                null,
+                [],
+                [
+                    'name' => $product->name,
+                    'category' => $product->category,
+                    'status' => $product->status,
+                    'is_active' => $product->is_active,
+                    'price_cents' => $product->price_cents,
+                ],
+                $request,
+            );
+        });
 
         return to_route('admin.products.index')->with('status', 'Product added to the catalog.');
     }
 
     public function edit(Product $product): View
     {
+        $product->load(['variants.inventory', 'images']);
+
         return view('admin.products.edit', compact('product'));
     }
 
-    public function update(SaveProductRequest $request, Product $product): RedirectResponse
+    public function update(SaveProductRequest $request, Product $product, AuditLogService $audit): RedirectResponse
     {
         $data = $request->validated();
         $image = $data['image'] ?? null;
         unset($data['image']);
 
-        $data['price_cents'] = $this->moneyToMinorUnits((string) $data['price']);
+        if (isset($data['price'])) {
+            $data['price_cents'] = $this->moneyToMinorUnits((string) $data['price']);
+        } else {
+            unset($data['price']);
+        }
         $data['is_active'] = (bool) ($data['is_active'] ?? false);
         $data['status'] = $data['is_active'] ? 'active' : 'draft';
         unset($data['price']);
@@ -82,8 +108,34 @@ class ProductController extends Controller
             $data['image_path'] = $image->store('products', 'public');
         }
 
-        $product->update($data);
-        $this->syncCategory($product, $request->string('category')->trim()->toString());
+        $beforeValues = [
+            'name' => $product->name,
+            'category' => $product->category,
+            'status' => $product->status,
+            'is_active' => $product->is_active,
+            'price_cents' => $product->price_cents,
+        ];
+
+        DB::transaction(function () use ($data, $product, $request, $audit, $beforeValues): void {
+            $product->update($data);
+            $this->syncCategory($product, $request->string('category')->trim()->toString());
+            $product->refresh();
+            $audit->record(
+                $request->user(),
+                'product.updated',
+                $product,
+                null,
+                $beforeValues,
+                [
+                    'name' => $product->name,
+                    'category' => $product->category,
+                    'status' => $product->status,
+                    'is_active' => $product->is_active,
+                    'price_cents' => $product->price_cents,
+                ],
+                $request,
+            );
+        });
 
         return to_route('admin.products.index')->with('status', 'Product changes saved.');
     }

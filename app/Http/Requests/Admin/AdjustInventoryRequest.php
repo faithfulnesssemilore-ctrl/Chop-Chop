@@ -15,7 +15,7 @@ class AdjustInventoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'quantity_delta' => ['required', 'integer', 'not_in:0'],
+            'quantity_delta' => ['required', 'integer', 'between:-4294967295,4294967295', 'not_in:0'],
             'reason' => ['required', 'string', 'max:255'],
         ];
     }

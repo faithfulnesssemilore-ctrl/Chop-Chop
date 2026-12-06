@@ -38,9 +38,18 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
         Fortify::authenticateUsing(function (Request $request): ?User {
             $user = User::query()->where('email', $request->input(Fortify::username()))->first();
+            $isAdminLogin = $request->hasSession()
+                && $request->session()->get('auth.login_context') === 'admin';
 
-            if (! $user || ! $user->isActiveAccount() || ! Hash::check($request->input('password'), $user->password)) {
+            if (! $user
+                || ! $user->isActiveAccount()
+                || ($isAdminLogin && ! $user->hasAnyRole(['admin', 'super_admin']))
+                || ! Hash::check($request->input('password'), $user->password)) {
                 return null;
+            }
+
+            if ($request->hasSession()) {
+                $request->session()->put('pending_guest_cart_session_id', $request->session()->getId());
             }
 
             return $user;
@@ -51,6 +60,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::requestPasswordResetLinkView('auth.forgot-password');
         Fortify::resetPasswordView('auth.reset-password');
         Fortify::verifyEmailView('auth.verify-email');
+        Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());

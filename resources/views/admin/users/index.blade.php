@@ -63,7 +63,7 @@
                                                 <option value="{{ $status }}" @selected($account->status === $status)>{{ ucfirst($status) }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="text" name="reason" class="form-control form-control-sm mt-2" maxlength="500" placeholder="Reason (required for audit)">
+                                        <input type="text" name="reason" class="form-control form-control-sm mt-2" maxlength="500" placeholder="Reason (required)" required>
                                         <button class="admin-button secondary mt-2" type="submit">Update status</button>
                                     </form>
 
@@ -75,7 +75,7 @@
                                                 <option value="{{ $role }}" @selected($account->hasRole($role))>{{ str($role)->replace('_', ' ')->title() }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="text" name="reason" class="form-control form-control-sm mt-2" maxlength="500" placeholder="Reason (optional)">
+                                        <input type="text" name="reason" class="form-control form-control-sm mt-2" maxlength="500" placeholder="Reason (required)" required>
                                         <button class="admin-button secondary mt-2" type="submit">Update role</button>
                                     </form>
                                 @else

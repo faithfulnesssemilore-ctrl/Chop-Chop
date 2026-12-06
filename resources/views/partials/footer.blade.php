@@ -1,89 +1,22 @@
-      <section id="newsletter">
-         <div class="nlbg"></div>
-         <div class="container">
-            <div class="nlw text-center" data-aos="zoom-in">
-               <span class="slbl" style="color:rgba(255,255,255,.7);">Stay Connected</span>
-               <h2 class="mb-3" style="color:#fff;">Subscribe &amp; Get Exclusive <span style="color:var(--secondary);">Deals</span></h2>
-               <p class="mb-4" style="color:rgba(255,255,255,.78);">Get 15% off your first order plus early access to new menu items</p>
-               <form method="POST" action="{{ route('newsletter.store') }}">
-                  @csrf
-               <div class="nl-form-wrap">
-                  <input class="nlinput" name="email" type="email" id="nlEmail" value="{{ old('email') }}" placeholder="Enter your email address..." required/>
-                  <button class="nlbtn" id="nlBtn" type="submit"><i class="fas fa-paper-plane me-1"></i>Subscribe</button>
-               </div>
-               @error('email')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-               </form>
-               <p style="color:rgba(255,255,255,.45);font-size:.76rem;margin-top:11px;"><i class="fas fa-lock me-1"></i>No spam, unsubscribe anytime.</p>
+      <footer class="site-footer">
+         <div class="container site-footer-inner">
+            <div class="site-footer-brand">
+               <a class="site-brand" href="{{ route('home') }}"><span class="site-brand-mark"><i class="fas fa-utensils" aria-hidden="true"></i></span><span class="site-brand-copy"><strong>Chop Chop <em>Naija</em></strong><small>Good food, your way</small></span></a>
+               <p>Nigerian favourites and familiar global plates, all in one menu.</p>
             </div>
+            <nav class="site-footer-links" aria-label="Footer navigation">
+               <h2 class="site-footer-heading">Explore</h2>
+               <a href="{{ route('products.index') }}">Full menu</a>
+               <a href="{{ route('cart.show') }}">Your cart</a>
+               <a href="{{ route('home') }}#contact-section">Contact</a>
+            </nav>
+            <address class="site-footer-contact">
+               <h2 class="site-footer-heading">Talk to us</h2>
+               <a href="tel:+2349026446100"><i class="fas fa-phone" aria-hidden="true"></i> 09026446100</a>
+               <a href="mailto:faithflnesssemilore@gmai.com"><i class="fas fa-envelope" aria-hidden="true"></i> faithflnesssemilore@gmai.com</a>
+            </address>
          </div>
-      </section>
-      <footer>
-         <div class="container">
-            <div class="row g-4">
-               <div class="col-lg-4">
-                  <div class="fnm">Chop <span>Chop Naija</span></div>
-                  <p class="fdesc">We bring the world's finest flavors together in a fast, friendly, and affordable experience. Every meal crafted with love.</p>
-                  <div class="fsoc">
-                     <a href="#"><i class="fab fa-facebook-f"></i></a>
-                     <a href="#"><i class="fab fa-instagram"></i></a>
-                     <a href="#"><i class="fab fa-twitter"></i></a>
-                     <a href="#"><i class="fab fa-youtube"></i></a>
-                     <a href="#"><i class="fab fa-tiktok"></i></a>
-                  </div>
-               </div>
-               <div class="col-sm-6 col-lg-2">
-                  <div class="ftit">Quick Links</div>
-                  <ul class="flinks ps-0">
-                     <li><a href="#hero"><i class="fas fa-chevron-right"></i>Home</a></li>
-                     <li><a href="#about"><i class="fas fa-chevron-right"></i>About Us</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Our Menu</a></li>
-                     <li><a href="#reservation"><i class="fas fa-chevron-right"></i>Reservation</a></li>
-                     <li><a href="#blog"><i class="fas fa-chevron-right"></i>Blog</a></li>
-                     <li><a href="#contact-section"><i class="fas fa-chevron-right"></i>Contact</a></li>
-                  </ul>
-               </div>
-               <div class="col-sm-6 col-lg-2">
-                  <div class="ftit">Our Menu</div>
-                  <ul class="flinks ps-0">
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Burgers</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Pizza</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Fried Chicken</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Wraps &amp; Rolls</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Pasta</a></li>
-                     <li><a href="#menu"><i class="fas fa-chevron-right"></i>Desserts</a></li>
-                  </ul>
-               </div>
-               <div class="col-lg-4">
-                  <div class="ftit">Get In Touch</div>
-                  <div class="fci">
-                     <div class="fciico"><i class="fas fa-map-marker-alt"></i></div>
-                     <div class="fciinfo"><strong>Address</strong>42 Flavor Street, Manhattan, NY 10001</div>
-                  </div>
-                  <div class="fci">
-                     <div class="fciico"><i class="fas fa-phone-alt"></i></div>
-                     <div class="fciinfo"><strong>Phone</strong>+1 (800) 123-4567</div>
-                  </div>
-                  <div class="fci">
-                     <div class="fciico"><i class="fas fa-envelope"></i></div>
-                     <div class="fciinfo"><strong>Email</strong>hello@chopchopnaija.com</div>
-                  </div>
-                  <div class="fci">
-                     <div class="fciico"><i class="fas fa-clock"></i></div>
-                     <div class="fciinfo"><strong>Hours</strong>Wed - Sun: 09 AM - 11 PM</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-         <div class="fbot">
-            <div class="container">
-               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                  <p>&copy; {{ date('Y') }} <span>Chop Chop Naija</span>. All Rights Reserved.</p>
-                  <div><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
-               </div>
-            </div>
-         </div>
+         <div class="container site-footer-bottom"><span>&copy; {{ date('Y') }} Chop Chop Naija</span></div>
       </footer>
-      <!-- Floating cart -->
-      <!-- <div class="cartfl"><i class="fas fa-shopping-cart"></i><span>My Cart</span><div class="ccount" id="cartCount">0</div></div> -->
       <!-- Back to top -->
-      <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+      <button id="btt" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Account\AddressController;
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\Account\WishlistController;
+use App\Http\Controllers\Admin\AdminAuditLogController;
 use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductImageController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\AdminProductVariantController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\SecurityEventController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -17,7 +19,10 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\Payments\PaystackController;
 use App\Http\Controllers\ReservationController;
+use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -35,7 +40,16 @@ Route::post('/checkout', [CheckoutController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('checkout.store');
 Route::get('/orders/{order:uuid}', [CheckoutController::class, 'show'])->name('orders.show');
-Route::get('/menu', [PageController::class, 'menu'])->name('menu');
+Route::post('/orders/{order:uuid}/pay', [PaystackController::class, 'retry'])
+    ->middleware('throttle:10,1')
+    ->name('orders.pay');
+Route::get('/payments/paystack/callback', [PaystackController::class, 'callback'])
+    ->middleware('throttle:20,1')
+    ->name('payments.paystack.callback');
+Route::post('/webhooks/paystack', [PaystackController::class, 'webhook'])
+    ->withoutMiddleware([ValidateCsrfToken::class])
+    ->name('payments.paystack.webhook');
+Route::redirect('/menu', '/products')->name('menu');
 Route::post('/email/verify-code', [EmailVerificationController::class, 'verify'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('email-verification.verify-code');
@@ -64,6 +78,15 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('newsletter.store');
 
+Route::get('/admin/login', function (): View {
+    session([
+        'url.intended' => route('admin.dashboard'),
+        'auth.login_context' => 'admin',
+    ]);
+
+    return view('auth.admin-login');
+})->middleware('guest')->name('admin.login');
+
 Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])
     ->middleware('guest')
     ->name('google.redirect');
@@ -90,9 +113,18 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
         Route::patch('/variants/{variant}', [AdminProductVariantController::class, 'update'])
             ->middleware('can:manage_products')
             ->name('variants.update');
+        Route::get('/inventory', [AdminInventoryController::class, 'index'])
+            ->middleware('can:manage_inventory')
+            ->name('inventory.index');
         Route::post('/inventory/{variant}/adjust', [AdminInventoryController::class, 'adjust'])
             ->middleware('can:manage_inventory')
             ->name('inventory.adjust');
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->middleware('can:manage_orders')
+            ->name('orders.index');
+        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+            ->middleware('can:manage_orders')
+            ->name('orders.show');
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->middleware('can:manage_orders')
             ->name('orders.status');
@@ -106,14 +138,20 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
         Route::get('/users', [AdminUserController::class, 'index'])
             ->middleware('can:manage_roles')
             ->name('users.index');
+        Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])
+            ->middleware(['can:view_audit_logs', 'password.confirm'])
+            ->name('audit-logs.index');
+        Route::get('/security-events', [SecurityEventController::class, 'index'])
+            ->middleware(['can:view_audit_logs', 'password.confirm'])
+            ->name('security-events.index');
         Route::patch('/users/{user}/status', [AdminUserController::class, 'updateStatus'])
-            ->middleware('can:suspend_users')
+            ->middleware(['can:suspend_users', 'password.confirm'])
             ->name('users.status');
         Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])
-            ->middleware('can:manage_roles')
+            ->middleware(['can:manage_roles', 'password.confirm'])
             ->name('users.role');
         Route::delete('/users/{user}/sessions', [AdminUserController::class, 'logoutSessions'])
-            ->middleware('can:suspend_users')
+            ->middleware(['can:suspend_users', 'password.confirm'])
             ->name('users.sessions');
     });
 

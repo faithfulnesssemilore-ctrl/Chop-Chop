@@ -89,9 +89,21 @@
         <nav class="admin-nav">
             <p class="admin-nav-label">Workspace</p>
             <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></a>
-            <a class="admin-nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box"></i><span>Products</span></a>
+            @can('manage_orders')
+                <a class="admin-nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+            @endcan
+            @can('manage_inventory')
+                <a class="admin-nav-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+            @endcan
+            @can('manage_products')
+                <a class="admin-nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box"></i><span>Products</span></a>
+            @endcan
             @can('manage_roles')
                 <a class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}"><i class="fa-solid fa-users-gear"></i><span>Accounts</span></a>
+            @endcan
+            @can('view_audit_logs')
+                <a class="admin-nav-link {{ request()->routeIs('admin.audit-logs.*') ? 'active' : '' }}" href="{{ route('admin.audit-logs.index') }}"><i class="fa-solid fa-shield-halved"></i><span>Audit logs</span></a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.security-events.*') ? 'active' : '' }}" href="{{ route('admin.security-events.index') }}"><i class="fa-solid fa-triangle-exclamation"></i><span>Security events</span></a>
             @endcan
         </nav>
         <div class="admin-sidebar-bottom">

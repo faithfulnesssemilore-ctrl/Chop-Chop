@@ -116,9 +116,11 @@ final class CheckoutService
 
                 $order->items()->createMany($orderItems);
 
-                if ($reservationItems !== []) {
-                    $this->inventoryService->reserve($reservationItems, $order->id);
-                }
+                $this->inventoryService->reserve(
+                    $reservationItems,
+                    $order->id,
+                    now()->addMinutes((int) config('services.paystack.reservation_minutes', 30)),
+                );
 
                 $order->payment()->create([
                     'idempotency_key' => hash('sha256', 'payment:'.$data['idempotency_key']),

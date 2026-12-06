@@ -3,7 +3,7 @@
 @section('title', 'My Orders | Chop Chop Naija')
 
 @section('content')
-<section class="py-5">
+<section class="py-5 store-account-page">
     <div class="container">
         <div class="d-flex align-items-end justify-content-between gap-3 mb-4">
             <div>
@@ -25,7 +25,7 @@
                                     <td><strong>#{{ $order->id }}</strong></td>
                                     <td>{{ $order->created_at->format('M j, Y') }}</td>
                                     <td><span class="badge text-bg-light border">{{ str($order->status)->replace('_', ' ')->title() }}</span></td>
-                                    <td>${{ number_format($order->total_cents / 100, 2) }}</td>
+                                    <td>₦{{ number_format($order->total_cents / 100, 2) }}</td>
                                     <td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{{ route('orders.show', $order) }}">View</a></td>
                                 </tr>
                             @empty

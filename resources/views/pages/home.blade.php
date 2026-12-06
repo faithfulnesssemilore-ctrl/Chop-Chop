@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Chop Chop Naija | Restaurant & Fast Food')
+@section('title', 'Chop Chop Naija | Nigerian Food, Made Easy')
 
 @section('content')
       <section id="hero">
@@ -9,47 +9,34 @@
          <div class="hbgtxt">FOOD</div>
          <div class="container">
             <div class="row align-items-center g-5" style="min-height:88vh;">
-               <div class="col-lg-6">
+               <div class="col-lg-6" data-aos="fade-up">
                   <div class="hbadge">
                      <div class="hbi"><i class="fas fa-star"></i></div>
-                     <span>#1 Rated Fast Food Restaurant in New York</span>
+                     <span>Naija heart. Nigerian favourites, all in one menu</span>
                   </div>
-                  <h1 class="htitle">Delicious <span class="hl">Fast Food</span><br/>for Every Moment</h1>
-                  <p class="hdesc">Experience bold flavors crafted from premium ingredients. From crispy burgers to gourmet pizzas - every bite is an adventure worth savoring.</p>
+                  <h1 class="htitle">Pick your next plate.</h1>
+                  <p class="hdesc">Explore Nigerian-inspired favourites, suya-seasoned bites, peppered chicken, shawarma and more. Browse the menu and order in naira.</p>
                   <div class="d-flex flex-wrap gap-3 mb-2">
-                     <a href="#menu" class="btn-red"><i class="fas fa-utensils"></i>Explore Menu</a>
-                     <!-- FIX 2: Magnific popup video trigger -->
-					 <a href="https://www.youtube.com/watch?v=RXv_uIN6e-Y" class="magnific_popup btn-play popup-youtube">
-						<div class="pico"><i class="fas fa-play"></i></div>
-						<span>Watch Our Story</span>
-					 </a>
-                  </div>
-                  <div class="hstats d-flex gap-3 flex-wrap mt-4">
-                     <div class="hstat"><span class="snum">850<em>+</em></span><small>Happy Customers</small></div>
-                     <div class="sdiv"></div>
-                     <div class="hstat"><span class="snum">120<em>+</em></span><small>Menu Items</small></div>
-                     <div class="sdiv"></div>
-                     <div class="hstat"><span class="snum">15<em>+</em></span><small>Expert Chefs</small></div>
-                     <div class="sdiv"></div>
-                     <div class="hstat"><span class="snum">12<em>yr</em></span><small>Experience</small></div>
+                     <a href="{{ route('products.index') }}" class="btn-red"><i class="fas fa-utensils"></i>Explore Menu</a>
+                     <a href="tel:+2349026446100" class="btn-play"><div class="pico"><i class="fas fa-phone"></i></div><span>Call Chop Chop</span></a>
                   </div>
                </div>
-               <div class="col-lg-6">
+               <div class="col-lg-6" data-aos="fade-left" data-aos-delay="140">
                   <div style="position:relative;text-align:center;">
                      <div class="hcircle">
-                        <img src="{{ asset('assets/images/banner-img.jpg') }}" alt="Burger"/>
+                        <img src="{{ asset('assets/images/banner-img.jpg') }}" alt="Burger" loading="eager" fetchpriority="high" decoding="async"/>
                      </div>
                      <div class="fcard fc1">
                         <div class="fcoi r"><i class="fas fa-fire"></i></div>
-                        <div><span class="fcnum">Hot Deal</span><span class="fcsm">30% off today</span></div>
+                        <div><span class="fcnum">Naija menu</span><span class="fcsm">Explore the dishes</span></div>
                      </div>
                      <div class="fcard fc2">
                         <div class="fcoi y"><i class="fas fa-star"></i></div>
-                        <div><span class="fcnum">4.9/5</span><span class="fcsm">2k+ reviews</span></div>
+                        <div><span class="fcnum">Naira prices</span><span class="fcsm">Shown before checkout</span></div>
                      </div>
                      <div class="fcard fc3">
                         <div class="fcoi g"><i class="fas fa-clock"></i></div>
-                        <div><span class="fcnum">20 min</span><span class="fcsm">Fast delivery</span></div>
+                        <div><span class="fcnum">Order online</span><span class="fcsm">Add a delivery address</span></div>
                      </div>
                   </div>
                </div>
@@ -58,6 +45,7 @@
       </section>
       <!-- MARQUEE -->
       <div class="mqsec">
+         <div class="mq-window">
          <div class="mqtrack">
             <div class="mqitem"><i class="fas fa-circle"></i>Crispy Fried Chicken</div>
             <div class="mqitem"><i class="fas fa-circle"></i>Gourmet Burgers</div>
@@ -74,6 +62,11 @@
             <div class="mqitem"><i class="fas fa-circle"></i>Ice Cream Shakes</div>
             <div class="mqitem"><i class="fas fa-circle"></i>Grilled Sandwiches</div>
          </div>
+         </div>
+         <button type="button" class="mq-toggle" id="marqueeToggle" aria-label="Pause moving menu highlights" aria-pressed="false" title="Pause moving menu highlights">
+            <i class="fas fa-pause" aria-hidden="true"></i>
+            <span class="visually-hidden">Pause moving menu highlights</span>
+         </button>
       </div>
       <!-- CATEGORY -->
       <section id="category">
@@ -86,47 +79,21 @@
             </div>
             <div class="row g-3 justify-content-center">
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="0">
-                  <div class="catcard active" data-filter="all">
-                     <img class="catimg" src="{{ asset('assets/images/category/1.jpg') }}" alt=""/>
-                     <div class="catnm">All Items</div>
-                     <div class="catct">99 items</div>
-                  </div>
+                  <button type="button" class="catcard active" data-filter="all" aria-pressed="true">
+                     <img class="catimg" src="{{ asset('assets/images/category/1.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                     <span class="catnm">All Items</span>
+                     <span class="catct">{{ $products->count() }} {{ \Illuminate\Support\Str::plural('item', $products->count()) }}</span>
+                  </button>
                </div>
-               <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="70">
-                  <div class="catcard" data-filter="burgers">
-                     <img class="catimg" src="{{ asset('assets/images/category/2.jpg') }}" alt=""/>
-                     <div class="catnm">Burgers</div>
-                     <div class="catct">24 items</div>
+               @foreach ($categories as $index => $category)
+                  <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="{{ ($index + 1) * 70 }}">
+                     <button type="button" class="catcard" data-filter="{{ $category['slug'] }}" aria-pressed="false">
+                        <img class="catimg" src="{{ $category['image_url'] }}" alt="" loading="lazy"/>
+                        <span class="catnm">{{ $category['name'] }}</span>
+                        <span class="catct">{{ $category['product_count'] }} {{ \Illuminate\Support\Str::plural('item', $category['product_count']) }}</span>
+                     </button>
                   </div>
-               </div>
-               <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="140">
-                  <div class="catcard" data-filter="pizza">
-                     <img class="catimg" src="{{ asset('assets/images/category/3.jpg') }}" alt=""/>
-                     <div class="catnm">Pizza</div>
-                     <div class="catct">18 items</div>
-                  </div>
-               </div>
-               <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="210">
-                  <div class="catcard" data-filter="chicken">
-                     <img class="catimg" src="{{ asset('assets/images/category/4.jpg') }}" alt=""/>
-                     <div class="catnm">Fried Chicken</div>
-                     <div class="catct">15 items</div>
-                  </div>
-               </div>
-               <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="280">
-                  <div class="catcard" data-filter="wraps">
-                     <img class="catimg" src="{{ asset('assets/images/category/5.jpg') }}" alt=""/>
-                     <div class="catnm">Wraps</div>
-                     <div class="catct">12 items</div>
-                  </div>
-               </div>
-               <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="350">
-                  <div class="catcard" data-filter="desserts">
-                     <img class="catimg" src="{{ asset('assets/images/category/6.jpg') }}" alt=""/>
-                     <div class="catnm">Desserts</div>
-                     <div class="catct">20 items</div>
-                  </div>
-               </div>
+               @endforeach
             </div>
          </div>
       </section>
@@ -136,36 +103,36 @@
             <div class="row align-items-center g-5">
                <div class="col-lg-5" data-aos="fade-right">
                   <div class="astack">
-                     <div class="aexp"><span class="anum">12+</span><small>Years of<br/>Excellence</small></div>
-                     <div class="amain"><img src="{{ asset('assets/images/about1.jpg') }}" alt="Restaurant"/></div>
-                     <div class="asm"><img src="{{ asset('assets/images/about2.jpg') }}" alt=""/></div>
+                     <div class="aexp"><span class="anum">Naija</span><small>Food for<br/>everyday</small></div>
+                     <div class="amain"><img src="{{ asset('assets/images/about1.jpg') }}" alt="Restaurant" loading="lazy" decoding="async"/></div>
+                     <div class="asm"><img src="{{ asset('assets/images/about2.jpg') }}" alt="" loading="lazy" decoding="async"/></div>
                   </div>
                </div>
                <div class="col-lg-7" data-aos="fade-left">
                   <span class="slbl">Our Story</span>
                   <h2 class="stitle text-start">We Invite You to Visit<br/>Our <span>Food Restaurant</span></h2>
                   <div class="sline lft"></div>
-                  <p class="sdesc mb-4">Founded in 2012, Chop Chop Naija began as a small corner joint with a big dream - to serve food that brings people together. Today we're proud to serve thousands of happy customers every week with the same passion that started it all.</p>
+                  <p class="sdesc mb-4">Chop Chop Naija brings Nigerian-inspired favourites and familiar quick bites together in one online menu. Choose what you like, add it to your order and enter your delivery details at checkout.</p>
                   <div class="mb-4">
                      <div class="fti">
                         <div class="ftico r"><i class="fas fa-leaf"></i></div>
                         <div>
-                           <h6>100% Fresh Ingredients</h6>
-                           <p>We source locally and sustainably. Every ingredient is hand-picked daily for maximum freshness.</p>
+                           <h6>Nigerian-inspired choices</h6>
+                           <p>Explore suya-seasoned bites, peppered chicken, jollof spaghetti and other favourites on the current menu.</p>
                         </div>
                      </div>
                      <div class="fti">
-                        <div class="ftico y"><i class="fas fa-award"></i></div>
+                        <div class="ftico y"><i class="fas fa-coins"></i></div>
                         <div>
-                           <h6>Award-Winning Recipes</h6>
-                           <p>Our signature recipes have won national culinary awards 5 years in a row.</p>
+                           <h6>Prices shown in naira</h6>
+                           <p>Check the price of each dish before adding it to your cart.</p>
                         </div>
                      </div>
                      <div class="fti">
                         <div class="ftico g"><i class="fas fa-shipping-fast"></i></div>
                         <div>
-                           <h6>Lightning-Fast Delivery</h6>
-                           <p>Order online and get hot, fresh food at your door in under 25 minutes, guaranteed.</p>
+                           <h6>Delivery details at checkout</h6>
+                           <p>Enter your Nigerian delivery address when you place an order.</p>
                         </div>
                      </div>
                   </div>
@@ -186,28 +153,25 @@
             </div>
             <!-- FIX 3 � filter buttons -->
             <div class="text-center mb-4" data-aos="fade-up">
-               <button class="filtbtn active" data-f="all">All</button>
-               <button class="filtbtn" data-f="burgers">Burgers</button>
-               <button class="filtbtn" data-f="pizza">Pizza</button>
-               <button class="filtbtn" data-f="chicken">Chicken</button>
-               <button class="filtbtn" data-f="wraps">Wraps</button>
-               <button class="filtbtn" data-f="desserts">Desserts</button>
-               <button class="filtbtn" data-f="pasta">Pasta</button>
+               <button class="filtbtn active" data-f="all" aria-pressed="true">All</button>
+               @foreach ($categories as $category)
+                  <button class="filtbtn" data-f="{{ $category['slug'] }}" aria-pressed="false">{{ $category['name'] }}</button>
+               @endforeach
             </div>
             <div class="row g-4" id="mgrid">
                @forelse ($products as $product)
                   <div class="col-sm-6 col-lg-4 mwrap" data-c="{{ str($product->category)->slug() }}" data-aos="fade-up">
                      <div class="mcard"
-                        data-url="{{ route('products.show', ['slug' => $product->slug]) }}"
                         data-slug="{{ $product->slug }}"
                         data-stock="{{ $product->stock_quantity }}"
                         data-img="{{ $product->imageUrl() }}"
                         data-title="{{ $product->name }}"
                         data-cat="{{ $product->category }}"
-                        data-price="${{ number_format($product->price_cents / 100, 2) }}"
+                        data-price="₦{{ number_format($product->price_cents / 100, 2) }}"
                         data-desc="{{ $product->description }}">
+                        <a class="mcard-link-overlay" href="{{ route('products.show', ['slug' => $product->slug]) }}" aria-label="View {{ $product->name }}"></a>
                         <div class="mimg">
-                           <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy"/>
+                           <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" decoding="async"/>
                            @if ($product->stock_quantity === 0)
                               <div class="mbdg">Sold out</div>
                            @endif
@@ -218,7 +182,7 @@
                            <div class="mdesc">{{ $product->description }}</div>
                            <div class="mfoot">
                               <div>
-                                 <div class="mprice">${{ number_format($product->price_cents / 100, 2) }}</div>
+                                 <div class="mprice">₦{{ number_format($product->price_cents / 100, 2) }}</div>
                                  <div class="mstars">{{ $product->stock_quantity }} available</div>
                               </div>
                             
@@ -245,10 +209,10 @@
       <!-- ============================================================
          FIX 4 � MENU DETAIL POPUP MODAL
          ============================================================ -->
-      <div id="menuPop">
+      <div id="menuPop" role="dialog" aria-modal="true" aria-labelledby="mpTitle" aria-hidden="true">
          <div class="mpbox">
-            <button class="mpclose" id="mpClose"><i class="fas fa-times"></i></button>
-            <div class="mpimg"><img id="mpImg" src="" alt=""/></div>
+         <button class="mpclose" id="mpClose" type="button" aria-label="Close product details"><i class="fas fa-times" aria-hidden="true"></i></button>
+         <div class="mpimg"><img id="mpImg" alt="" decoding="async"/></div>
             <div class="mpbody">
                <div id="mpCat"></div>
                <div id="mpTitle"></div>
@@ -257,9 +221,9 @@
                <div id="mpPrice"></div>
                <div class="mpmeta" id="mpMeta"></div>
                <div class="mpqty">
-                  <button class="mpqbtn" id="mpMinus">-</button>
+                  <button class="mpqbtn" id="mpMinus" type="button" aria-label="Decrease quantity">-</button>
                   <span class="mpqnum" id="mpQnum">1</span>
-                  <button class="mpqbtn" id="mpPlus">+</button>
+                  <button class="mpqbtn" id="mpPlus" type="button" aria-label="Increase quantity">+</button>
                   <span style="font-size:.82rem;color:#aaa;margin-left:9px;">portion</span>
                </div>
                <div class="mptags" id="mpTags"></div>
@@ -274,21 +238,15 @@
          <div class="container" style="position:relative;z-index:2;">
             <div class="row align-items-center g-5">
                <div class="col-lg-6" data-aos="fade-right">
-                  <div class="sptag"><i class="fas fa-bolt me-1"></i>Limited Time Offer</div>
-                  <h2 class="sptitle">Get 30% Off<br/>Our Signature<br/><span>Burger</span> Meal</h2>
-                  <p class="spdesc">Don't miss our weekend special - grab our award-winning signature burger combo with loaded fries and a premium shake at an unbeatable price.</p>
-                  <div class="cdwrap">
-                     <div class="cditem"><span class="cdnum" id="cdH">08</span><span class="cdlbl">Hours</span></div>
-                     <div class="cditem"><span class="cdnum" id="cdM">45</span><span class="cdlbl">Minutes</span></div>
-                     <div class="cditem"><span class="cdnum" id="cdS">30</span><span class="cdlbl">Seconds</span></div>
-                  </div>
-                  <a href="#menu" class="btn-red"><i class="fas fa-shopping-cart"></i>Grab the Deal</a>
+                  <div class="sptag"><i class="fas fa-utensils me-1"></i>From our menu</div>
+                  <h2 class="sptitle">Find something<br/>good to <span>eat</span></h2>
+                  <p class="spdesc">Browse the current selection of Nigerian-inspired dishes and familiar favourites. Prices and availability are shown in the menu.</p>
+                  <a href="{{ route('products.index') }}" class="btn-red"><i class="fas fa-shopping-bag"></i>Browse the menu</a>
                </div>
                <div class="col-lg-6" data-aos="fade-left">
                   <div class="spimgw">
                      <div class="spglow"></div>
-                     <div class="sppbdg"><span class="old">$24.99</span><span class="np">$17.49</span></div>
-                     <img src="{{ asset('assets/images/off-img.jpg') }}" alt="Special Burger"/>
+                     <img src="{{ asset('assets/images/off-img.jpg') }}" alt="Dish from the Chop Chop Naija menu" loading="lazy" decoding="async"/>
                   </div>
                </div>
             </div>
@@ -307,61 +265,66 @@
                <div class="sline"></div>
             </div>
             <div class="ggrid" data-aos="fade-up">
-               <div class="gitem"
+               <button type="button" class="gitem"
                   data-gi="0"
                   data-gimg="{{ asset('assets/images/portfolio/work1.jpg') }}"
                   data-gtitle="Gourmet Burgers"
-                  data-gdesc="Our award-winning smash burgers, hand-crafted with 100% premium beef, aged cheddar and house-made sauces.">
-                  <img src="{{ asset('assets/images/portfolio/work1.jpg') }}" alt="Burgers"/>
-                  <div class="gover"><span><i class="fas fa-expand-alt"></i> Gourmet Burgers</span></div>
-               </div>
-               <div class="gitem"
+                  data-gdesc="Browse the dishes currently listed on the Chop Chop Naija menu."
+                  aria-label="View Gourmet Burgers gallery image">
+                  <img src="{{ asset('assets/images/portfolio/work1-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Gourmet Burgers</span></div>
+               </button>
+               <button type="button" class="gitem"
                   data-gi="1"
                   data-gimg="{{ asset('assets/images/portfolio/work2.jpg') }}"
                   data-gtitle="Wood-Fired Pizza"
-                  data-gdesc="Authentic Neapolitan-style pizzas fired at 900deg F in our wood-burning stone oven for the perfect char.">
-                  <img src="{{ asset('assets/images/portfolio/work2.jpg') }}" alt="Pizza"/>
-                  <div class="gover"><span><i class="fas fa-expand-alt"></i> Wood-Fired Pizza</span></div>
-               </div>
-               <div class="gitem"
+                  data-gdesc="A pizza option from the current menu."
+                  aria-label="View Wood-Fired Pizza gallery image">
+                  <img src="{{ asset('assets/images/portfolio/work2-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Wood-Fired Pizza</span></div>
+               </button>
+               <button type="button" class="gitem"
                   data-gi="2"
                   data-gimg="{{ asset('assets/images/portfolio/work3.jpg') }}"
                   data-gtitle="Crispy Fried Chicken"
-                  data-gdesc="Double-brined, hand-battered chicken fried to golden perfection using our 15-spice secret blend.">
-                  <img src="{{ asset('assets/images/portfolio/work3.jpg') }}" alt="Chicken"/>
-                  <div class="gover"><span><i class="fas fa-expand-alt"></i> Crispy Fried Chicken</span></div>
-               </div>
-               <div class="gitem"
+                  data-gdesc="Peppered chicken options are listed in the current menu."
+                  aria-label="View Crispy Fried Chicken gallery image">
+                  <img src="{{ asset('assets/images/portfolio/work3-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Crispy Fried Chicken</span></div>
+               </button>
+               <button type="button" class="gitem"
                   data-gi="3"
                   data-gimg="{{ asset('assets/images/portfolio/work4.jpg') }}"
                   data-gtitle="Sweet Desserts"
-                  data-gdesc="Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries.">
-                  <img src="{{ asset('assets/images/portfolio/work4.jpg') }}" alt="Desserts"/>
-                  <div class="gover"><span><i class="fas fa-expand-alt"></i> Sweet Desserts</span></div>
-               </div>
-               <div class="gitem"
+                  data-gdesc="Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries."
+                  aria-label="View Sweet Desserts gallery image">
+                  <img src="{{ asset('assets/images/portfolio/work4-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Sweet Desserts</span></div>
+               </button>
+               <button type="button" class="gitem"
                   data-gi="4"
                   data-gimg="{{ asset('assets/images/portfolio/work5.jpg') }}"
                   data-gtitle="Fresh Wraps &amp; Rolls"
-                  data-gdesc="Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces.">
-                  <img src="{{ asset('assets/images/portfolio/work5.jpg') }}" alt="Wraps"/>
-                  <div class="gover"><span><i class="fas fa-expand-alt"></i> Fresh Wraps &amp; Rolls</span></div>
-               </div>
+                  data-gdesc="Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces."
+                  aria-label="View Fresh Wraps and Rolls gallery image">
+                  <img src="{{ asset('assets/images/portfolio/work5-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
+                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Fresh Wraps &amp; Rolls</span></div>
+               </button>
             </div>
          </div>
       </section>
       <!-- FIX 7 � GALLERY POPUP -->
-      <div id="galPop">
+      <div id="galPop" role="dialog" aria-modal="true" aria-labelledby="gpTitle" aria-hidden="true">
          <div class="gpbox">
-            <button class="gpclose" id="gpClose"><i class="fas fa-times"></i></button>
-            <img id="gpImg" src="" alt=""/>
+         <button class="gpclose" id="gpClose" type="button" aria-label="Close gallery"><i class="fas fa-times" aria-hidden="true"></i></button>
+         <img id="gpImg" alt="" decoding="async"/>
             <div class="gpcap">
                <h5 id="gpTitle"></h5>
                <p id="gpDesc"></p>
             </div>
             <div class="gpnav">
-               <button id="gpPrev"><i class="fas fa-chevron-left me-1"></i>Prev</button>
-               <button id="gpNext">Next <i class="fas fa-chevron-right ms-1"></i></button>
+               <button id="gpPrev" type="button" aria-label="Previous gallery image"><i class="fas fa-chevron-left me-1" aria-hidden="true"></i>Prev</button>
+               <button id="gpNext" type="button" aria-label="Next gallery image">Next <i class="fas fa-chevron-right ms-1" aria-hidden="true"></i></button>
             </div>
          </div>
       </div>
@@ -376,71 +339,71 @@
                <span class="slbl">Our Journey</span>
                <h2 class="stitle">A History of <span>Restaurant</span></h2>
                <div class="sline"></div>
-               <p class="sdesc mx-auto" style="max-width:480px;">From humble beginnings to the city's most beloved restaurant - every chapter written with passion.</p>
+               <p class="sdesc mx-auto" style="max-width:480px;">Browse the menu, choose your dishes and share your delivery details when you place an order.</p>
             </div>
             <div class="timeline" data-aos="fade-up">
                <!-- ODD ? text on LEFT -->
                <div class="tli">
                   <div class="tl-left">
-                     <div class="tlyear">2012</div>
-                     <h5>Evolution of Restaurants</h5>
-                     <p>Chop Chop Naija opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.</p>
+                     <div class="tlyear">01</div>
+                     <h5>Browse the menu</h5>
+                     <p>Explore the current selection of Nigerian-inspired dishes and familiar favourites.</p>
                   </div>
                   <div class="tl-center">
                      <div class="tldot"></div>
                   </div>
                   <div class="tl-right">
-                     <div class="tlyear">2012</div>
-                     <h5>Evolution of Restaurants</h5>
-                     <p>Chop Chop Naija opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.</p>
+                     <div class="tlyear">01</div>
+                     <h5>Browse the menu</h5>
+                     <p>Explore the current selection of Nigerian-inspired dishes and familiar favourites.</p>
                   </div>
                </div>
                <!-- EVEN ? text on RIGHT -->
                <div class="tli">
                   <div class="tl-left">
-                     <div class="tlyear">2015</div>
-                     <h5>Fine Dining &amp; The Concept</h5>
-                     <p>Expanding the vision - we introduced our signature tasting menu and hired our first Michelin-trained chef, elevating our craft to remarkable new heights.</p>
+                     <div class="tlyear">02</div>
+                     <h5>Choose your dishes</h5>
+                     <p>Check each dish's description, current price and availability before adding it to your cart.</p>
                   </div>
                   <div class="tl-center">
                      <div class="tldot"></div>
                   </div>
                   <div class="tl-right">
-                     <div class="tlyear">2015</div>
-                     <h5>Fine Dining &amp; The Concept</h5>
-                     <p>Expanding the vision - we introduced our signature tasting menu and hired our first Michelin-trained chef, elevating our craft to remarkable new heights.</p>
+                     <div class="tlyear">02</div>
+                     <h5>Choose your dishes</h5>
+                     <p>Check each dish's description, current price and availability before adding it to your cart.</p>
                   </div>
                </div>
                <!-- ODD ? text on LEFT -->
                <div class="tli">
                   <div class="tl-left">
-                     <div class="tlyear">2019</div>
-                     <h5>Modern Fast Food Origins</h5>
-                     <p>Launched our signature fast-food line, merging gourmet quality with speed and convenience. Within 6 months we won 3 prestigious culinary awards nationally.</p>
+                     <div class="tlyear">03</div>
+                     <h5>Review your cart</h5>
+                     <p>Update quantities and add any special instructions before checkout.</p>
                   </div>
                   <div class="tl-center">
                      <div class="tldot"></div>
                   </div>
                   <div class="tl-right">
-                     <div class="tlyear">2019</div>
-                     <h5>Modern Fast Food Origins</h5>
-                     <p>Launched our signature fast-food line, merging gourmet quality with speed and convenience. Within 6 months we won 3 prestigious culinary awards nationally.</p>
+                     <div class="tlyear">03</div>
+                     <h5>Review your cart</h5>
+                     <p>Update quantities and add any special instructions before checkout.</p>
                   </div>
                </div>
                <!-- EVEN ? text on RIGHT -->
                <div class="tli">
                   <div class="tl-left">
-                     <div class="tlyear">2026</div>
-                     <h5>National Expansion</h5>
-                     <p>Now operating in 8 cities across the US with an online delivery platform handling 10,000+ orders weekly - and growing every single day.</p>
+                     <div class="tlyear">04</div>
+                     <h5>Enter delivery details</h5>
+                     <p>Provide your contact details and Nigerian delivery address when placing your order.</p>
                   </div>
                   <div class="tl-center">
                      <div class="tldot"></div>
                   </div>
                   <div class="tl-right">
-                     <div class="tlyear">2026</div>
-                     <h5>National Expansion</h5>
-                     <p>Now operating in 8 cities across the US with an online delivery platform handling 10,000+ orders weekly - and growing every single day.</p>
+                     <div class="tlyear">04</div>
+                     <h5>Enter delivery details</h5>
+                     <p>Provide your contact details and Nigerian delivery address when placing your order.</p>
                   </div>
                </div>
             </div>
@@ -452,64 +415,11 @@
       <section id="chefs">
          <div class="container">
             <div class="text-center mb-5" data-aos="fade-up">
-               <span class="slbl">The Culinary Team</span>
-               <h2 class="stitle">Meet Our Expert <span>Chefs</span></h2>
+               <span class="slbl">Our Kitchen</span>
+               <h2 class="stitle">Nigerian-inspired <span>favourites</span></h2>
                <div class="sline"></div>
             </div>
-            <div class="row g-4">
-               <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
-                  <div class="chcard">
-                     <div class="chimg">
-                        <img src="{{ asset('assets/images/chefs/1.jpg') }}" alt=""/>
-                        <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
-                     </div>
-                     <div class="chbody">
-                        <div class="chnm">Alice Mortal</div>
-                        <div class="chrole">Head Chef</div>
-                        <div class="chexp">12 years experience</div>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
-                  <div class="chcard">
-                     <div class="chimg">
-                        <img src="{{ asset('assets/images/chefs/2.jpg') }}" alt=""/>
-                        <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
-                     </div>
-                     <div class="chbody">
-                        <div class="chnm">Michael Corn</div>
-                        <div class="chrole">Grill Master</div>
-                        <div class="chexp">8 years experience</div>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
-                  <div class="chcard">
-                     <div class="chimg">
-                        <img src="{{ asset('assets/images/chefs/3.jpg') }}" alt=""/>
-                        <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
-                     </div>
-                     <div class="chbody">
-                        <div class="chnm">Faz Chowdel</div>
-                        <div class="chrole">Pastry Chef</div>
-                        <div class="chexp">10 years experience</div>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-                  <div class="chcard">
-                     <div class="chimg">
-                        <img src="{{ asset('assets/images/chefs/4.jpg') }}" alt=""/>
-                        <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
-                     </div>
-                     <div class="chbody">
-                        <div class="chnm">William Latnum</div>
-                        <div class="chrole">Pizza Artisan</div>
-                        <div class="chexp">9 years experience</div>
-                     </div>
-                  </div>
-               </div>
-            </div>
+            <p class="sdesc mx-auto text-center" style="max-width:560px;">Explore the current menu for dishes inspired by Nigerian flavours, including suya-seasoned bites, peppered chicken and jollof spaghetti.</p>
          </div>
       </section>
 	  
@@ -519,47 +429,16 @@
          <div class="hrsbg"></div>
          <div class="container" style="position:relative;z-index:2;">
             <div class="text-center mb-5" data-aos="fade-up">
-               <span class="slbl" style="color:#a5d6bc;">Opening Hours</span>
-               <h2 class="stitle" style="color:#fff;">We're Open <span style="color:var(--secondary);">For You</span></h2>
+               <span class="slbl" style="color:#a5d6bc;">Before you order</span>
+               <h2 class="stitle" style="color:#fff;">Check delivery <span style="color:var(--secondary);">availability</span></h2>
                <div class="sline"></div>
             </div>
             <div class="row g-4 align-items-start">
                <div class="col-lg-5" data-aos="fade-right">
                   <div class="hrscard">
                      <div class="hrsrow">
-                        <span class="hrsday"><i class="fas fa-calendar-day me-2" style="color:var(--secondary);"></i>Monday - Tuesday</span>
-                        <div class="d-flex align-items-center gap-2">
-                           <div class="hdot off"></div>
-                           <span class="hrstime" style="color:#ff6b6b;">Closed</span>
-                        </div>
-                     </div>
-                     <div class="hrsrow">
-                        <span class="hrsday"><i class="fas fa-calendar-day me-2" style="color:var(--secondary);"></i>Wednesday - Thursday</span>
-                        <div class="d-flex align-items-center gap-2">
-                           <div class="hdot on"></div>
-                           <span class="hrstime">09:00 AM - 10:00 PM</span>
-                        </div>
-                     </div>
-                     <div class="hrsrow">
-                        <span class="hrsday"><i class="fas fa-calendar-day me-2" style="color:var(--secondary);"></i>Friday</span>
-                        <div class="d-flex align-items-center gap-2">
-                           <div class="hdot on"></div>
-                           <span class="hrstime">09:00 AM - 11:00 PM</span>
-                        </div>
-                     </div>
-                     <div class="hrsrow">
-                        <span class="hrsday"><i class="fas fa-calendar-day me-2" style="color:var(--secondary);"></i>Saturday</span>
-                        <div class="d-flex align-items-center gap-2">
-                           <div class="hdot on"></div>
-                           <span class="hrstime">10:00 AM - 11:30 PM</span>
-                        </div>
-                     </div>
-                     <div class="hrsrow">
-                        <span class="hrsday"><i class="fas fa-calendar-day me-2" style="color:var(--secondary);"></i>Sunday</span>
-                        <div class="d-flex align-items-center gap-2">
-                           <div class="hdot on"></div>
-                           <span class="hrstime">11:00 AM - 09:00 PM</span>
-                        </div>
+                        <span class="hrsday"><i class="fas fa-clock me-2" style="color:var(--secondary);"></i>Current hours</span>
+                        <span class="hrstime">Call to confirm today's hours.</span>
                      </div>
                   </div>
                </div>
@@ -567,16 +446,16 @@
                   <div class="hrscta">
                      <i class="fas fa-truck-fast fa-2x mb-3" style="color:rgba(255,255,255,.8);"></i>
                      <h4>Order Online</h4>
-                     <p>Get hot food delivered in 25 minutes</p>
-                     <a href="#menu" class="btnw">Order Now ?</a>
+                     <p>Confirm delivery availability for your area before ordering.</p>
+                     <a href="{{ route('products.index') }}" class="btnw">Browse menu</a>
                   </div>
                </div>
                <div class="col-lg-4" data-aos="fade-left">
                   <div class="hrscard">
                      <h5 style="color:#fff;margin-bottom:18px;font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;"><i class="fas fa-map-marker-alt me-2" style="color:var(--secondary);"></i>Find Us</h5>
-                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-location-dot me-2" style="color:var(--secondary);"></i>Address</span><span class="hrstime" style="font-size:.8rem;">42 Flavor Street, NY</span></div>
-                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-phone me-2" style="color:var(--secondary);"></i>Phone</span><span class="hrstime" style="font-size:.8rem;">+1 (800) 123-4567</span></div>
-                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-envelope me-2" style="color:var(--secondary);"></i>Email</span><span class="hrstime" style="font-size:.8rem;">hello@chopchopnaija.com</span></div>
+                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-location-dot me-2" style="color:var(--secondary);"></i>Delivery area</span><span class="hrstime" style="font-size:.8rem;">Call to confirm</span></div>
+                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-phone me-2" style="color:var(--secondary);"></i>Phone</span><a class="hrstime" href="tel:+2349026446100" style="font-size:.8rem;">09026446100</a></div>
+                     <div class="hrsrow"><span class="hrsday"><i class="fas fa-envelope me-2" style="color:var(--secondary);"></i>Email</span><a class="hrstime" href="mailto:faithflnesssemilore@gmai.com" style="font-size:.8rem;">faithflnesssemilore@gmai.com</a></div>
                   </div>
                </div>
             </div>
@@ -584,74 +463,48 @@
       </section>
 	  
 	  
-      <!-- TESTIMONIALS -->
+      <!-- CUSTOMER FEEDBACK TEMPLATE -->
       <section id="testimonials">
          <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-               <span class="slbl">What People Say</span>
-               <h2 class="stitle">Our Customers <span>Feedback</span></h2>
+            <div class="feedback-heading text-center" data-aos="fade-up">
+               <span class="slbl">Customer feedback</span>
+               <h2 class="stitle">A space for <span>real voices</span></h2>
                <div class="sline"></div>
+               <p class="sdesc mx-auto">Sample layout only. These placeholders are not published customer reviews.</p>
             </div>
-            <div class="swiper tesSwiper" data-aos="fade-up">
-               <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                     <div class="tescard">
-                        <div class="tesq">"</div>
-                        <div class="tess"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="testxt">Honestly the best burgers I've ever had. The smash burger is incredible - perfectly crispy edges, juicy inside, and those pickles! We come every Friday now.</p>
-                        <div class="tesauth">
-                           <img src="{{ asset('assets/images/testimonial/1.jpg') }}" alt=""/>
-                           <div>
-                              <div class="tesnm">Monica Wilber</div>
-                              <div class="tesrl">Regular Customer</div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="swiper-slide">
-                     <div class="tescard">
-                        <div class="tesq">"</div>
-                        <div class="tess"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="testxt">Ordered delivery and the food arrived hot and fresh in 22 minutes. Portions are generous. Chop Chop Naija has become my go-to comfort food spot without question.</p>
-                        <div class="tesauth">
-                           <img src="{{ asset('assets/images/testimonial/2.jpg') }}" alt=""/>
-                           <div>
-                              <div class="tesnm">Cameron Fox</div>
-                              <div class="tesrl">Food Blogger</div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="swiper-slide">
-                     <div class="tescard">
-                        <div class="tesq">"</div>
-                        <div class="tess"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="testxt">The truffle pasta blew my mind. I didn't expect that quality from a fast food place. Great ambiance, super friendly staff. Highly recommended!</p>
-                        <div class="tesauth">
-                           <img src="{{ asset('assets/images/testimonial/3.jpg') }}" alt=""/>
-                           <div>
-                              <div class="tesnm">Priya Sharma</div>
-                              <div class="tesrl">Food Enthusiast</div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="swiper-slide">
-                     <div class="tescard">
-                        <div class="tesq">"</div>
-                        <div class="tess"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <p class="testxt">Catered our office party of 50 people and everything was flawless. Fresh, delicious, on time and well presented. Nashville chicken was the absolute star!</p>
-                        <div class="tesauth">
-                           <img src="{{ asset('assets/images/testimonial/4.jpg') }}" alt=""/>
-                           <div>
-                              <div class="tesnm">David Park</div>
-                              <div class="tesrl">Corporate Client</div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
+               <div class="feedback-carousel-toolbar">
+                  <button type="button" class="feedback-motion-toggle" id="feedbackMotionToggle" aria-label="Pause customer feedback carousel" aria-pressed="false" title="Pause customer feedback carousel">
+                     <i class="fas fa-pause" aria-hidden="true"></i>
+                     <span class="visually-hidden">Pause customer feedback carousel</span>
+                  </button>
                </div>
-               <div class="swiper-pagination mt-4" style="position:static;"></div>
+            <div class="swiper tesSwiper" role="region" aria-label="Customer feedback sample templates" data-aos="fade-up">
+               <div class="swiper-wrapper">
+                  <x-customer-feedback-card
+                     prompt="How was the food?"
+                     quote="[Customer's own words about flavour, portion and presentation.]"
+                     detail="[Dish name]"
+                  />
+                  <x-customer-feedback-card
+                     prompt="How did delivery feel?"
+                     quote="[Customer's own words about timing, packaging and warmth.]"
+                     detail="[Delivery experience]"
+                  />
+                  <x-customer-feedback-card
+                     prompt="Would you order again?"
+                     quote="[Customer's own words about the overall experience.]"
+                     detail="[Order reference]"
+                  />
+                  <x-customer-feedback-card
+                     prompt="What made it memorable?"
+                     quote="[Customer's own words about the detail they appreciated most.]"
+                     detail="[Favourite detail]"
+                  />
+               </div>
+               <div class="swiper-pagination feedback-pagination" aria-label="Feedback template slides"></div>
+            </div>
+            <div class="text-center feedback-cta">
+               <a href="#contact-section" class="btn-red"><i class="fas fa-comment-dots" aria-hidden="true"></i>Share your feedback</a>
             </div>
          </div>
       </section>
@@ -673,11 +526,11 @@
                      <div class="d-flex flex-column gap-3">
                         <div class="d-flex align-items-center gap-3">
                            <div style="width:46px;height:46px;border-radius:11px;background:rgba(232,40,26,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0;"><i class="fas fa-clock"></i></div>
-                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Opening Hours</strong><span style="color:#fff;font-size:.87rem;">Wed - Sun, 9 AM - 11 PM</span></div>
+                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Opening Hours</strong><span style="color:#fff;font-size:.87rem;">Call to confirm today's hours</span></div>
                         </div>
                         <div class="d-flex align-items-center gap-3">
                            <div style="width:46px;height:46px;border-radius:11px;background:rgba(232,40,26,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0;"><i class="fas fa-phone-alt"></i></div>
-                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Call for Booking</strong><span style="color:#fff;font-size:.87rem;">+1 (800) 123-4567</span></div>
+                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Call for Booking</strong><a href="tel:+2349026446100" style="color:#fff;font-size:.87rem;">09026446100</a></div>
                         </div>
                         <div class="d-flex align-items-center gap-3">
                            <div style="width:46px;height:46px;border-radius:11px;background:rgba(232,40,26,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0;"><i class="fas fa-users"></i></div>
@@ -685,7 +538,7 @@
                         </div>
                         <div class="d-flex align-items-center gap-3">
                            <div style="width:46px;height:46px;border-radius:11px;background:rgba(232,40,26,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0;"><i class="fas fa-map-marker-alt"></i></div>
-                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Location</strong><span style="color:#fff;font-size:.87rem;">42 Flavor Street, NY</span></div>
+                           <div><strong style="display:block;color:#ccc;font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;">Delivery area</strong><span style="color:#fff;font-size:.87rem;">Call to confirm availability</span></div>
                         </div>
                      </div>
                   </div>
@@ -738,61 +591,6 @@
          </div>
       </section>
 	  
-      <!-- BLOG -->
-      <section id="blog">
-         <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-               <span class="slbl">News &amp; Updates</span>
-               <h2 class="stitle">Our Latest <span>Blog</span> Posts</h2>
-               <div class="sline"></div>
-            </div>
-            <div class="row g-4">
-               <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-                  <div class="blcard">
-                     <div class="blimg">
-                        <img src="{{ asset('assets/images/blog/1.jpg') }}" alt=""/>
-                        <div class="bldatebdg"><span class="bd">14</span><span class="bm">Mar</span></div>
-                     </div>
-                     <div class="blbody">
-                        <div class="bltag">Food &amp; Health</div>
-                        <div class="bltit"><a href="#">Healthy Fast Food: A Myth or Beautiful Reality</a></div>
-                        <div class="blmeta"><span><i class="fas fa-user"></i>James Writer</span><span><i class="fas fa-comment"></i>24 Comments</span></div>
-                        <a href="#" class="blmore">Read More <i class="fas fa-arrow-right"></i></a>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-                  <div class="blcard">
-                     <div class="blimg">
-                        <img src="{{ asset('assets/images/blog/2.jpg') }}" alt=""/>
-                        <div class="bldatebdg"><span class="bd">28</span><span class="bm">Feb</span></div>
-                     </div>
-                     <div class="blbody">
-                        <div class="bltag">Food Science</div>
-                        <div class="bltit"><a href="#">Is Fast Food Getting Healthier? Here's What We Found</a></div>
-                        <div class="blmeta"><span><i class="fas fa-user"></i>Sarah Grain</span><span><i class="fas fa-comment"></i>18 Comments</span></div>
-                        <a href="#" class="blmore">Read More <i class="fas fa-arrow-right"></i></a>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-                  <div class="blcard">
-                     <div class="blimg">
-                        <img src="{{ asset('assets/images/blog/3.jpg') }}" alt=""/>
-                        <div class="bldatebdg"><span class="bd">05</span><span class="bm">Jan</span></div>
-                     </div>
-                     <div class="blbody">
-                        <div class="bltag">Recipes</div>
-                        <div class="bltit"><a href="#">Innovative Hot Chickpeas Flake Crackin' Recipe at Home</a></div>
-                        <div class="blmeta"><span><i class="fas fa-user"></i>Chef Marcus</span><span><i class="fas fa-comment"></i>32 Comments</span></div>
-                        <a href="#" class="blmore">Read More <i class="fas fa-arrow-right"></i></a>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-	  
       <!-- NEWSLETTER -->
       <section id="contact-section">
          <div class="container">
@@ -809,25 +607,19 @@
                      <p class="ctsub">We typically respond within 2 hours during business hours.</p>
                      <div class="ctitem">
                         <div class="cticon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="ctinfo"><strong>Address</strong><span>42 Flavor Street, Manhattan,<br/>New York, NY 10001</span></div>
+                        <div class="ctinfo"><strong>Delivery area</strong><span>Contact us to confirm delivery availability for your location.</span></div>
                      </div>
                      <div class="ctitem">
                         <div class="cticon"><i class="fas fa-phone-alt"></i></div>
-                        <div class="ctinfo"><strong>Phone</strong><span>+1 (800) 123-4567</span></div>
+                        <div class="ctinfo"><strong>Phone</strong><a href="tel:+2349026446100">09026446100</a></div>
                      </div>
                      <div class="ctitem">
                         <div class="cticon"><i class="fas fa-envelope"></i></div>
-                        <div class="ctinfo"><strong>Email</strong><span>hello@chopchopnaija.com</span></div>
+                        <div class="ctinfo"><strong>Email</strong><a href="mailto:faithflnesssemilore@gmai.com">faithflnesssemilore@gmai.com</a></div>
                      </div>
                      <div class="ctitem">
                         <div class="cticon"><i class="fas fa-clock"></i></div>
-                        <div class="ctinfo"><strong>Working Hours</strong><span>Wed - Sun: 9 AM - 11 PM</span></div>
-                     </div>
-                     <div class="ctsocrow">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <div class="ctinfo"><strong>Working Hours</strong><span>Call to confirm today's hours</span></div>
                      </div>
                   </div>
                </div>

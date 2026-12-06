@@ -48,6 +48,10 @@ class AuthApiController extends Controller
             ]);
         }
 
+        if ($request->hasSession()) {
+            $request->session()->put('pending_guest_cart_session_id', $request->session()->getId());
+        }
+
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 

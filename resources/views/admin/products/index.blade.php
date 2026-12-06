@@ -34,8 +34,13 @@
                     <tr>
                         <td><span class="d-inline-flex align-items-center gap-2"><img class="admin-product-thumb" src="{{ $product->imageUrl() }}" alt=""><strong>{{ $product->name }}</strong></span></td>
                         <td>{{ $product->category }}</td>
-                        <td>₦{{ number_format($product->price_cents / 100, 2) }}</td>
-                        <td>{{ number_format($product->stock_quantity) }}</td>
+                        @if ($product->variants->isNotEmpty())
+                            <td>From ₦{{ number_format($product->variants->min('price_minor') / 100, 2) }}</td>
+                            <td>{{ number_format($product->variants->sum(fn ($variant) => $variant->inventory?->available_quantity ?? 0)) }} units across {{ $product->variants->count() }} variants</td>
+                        @else
+                            <td>₦{{ number_format($product->price_cents / 100, 2) }}</td>
+                            <td>{{ number_format($product->stock_quantity) }} units</td>
+                        @endif
                         <td><span class="admin-status {{ $product->is_active ? '' : 'draft' }}">{{ $product->is_active ? 'Active' : 'Draft' }}</span></td>
                         <td><a class="admin-button secondary" href="{{ route('admin.products.edit', $product) }}" aria-label="Edit {{ $product->name }}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit</a></td>
                     </tr>

@@ -1,0 +1,324 @@
+- generic [active] [ref=f29e1]:
+  - link "Skip to main content" [ref=f29e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f29e4]:
+    - generic [ref=f29e5]: Chop Chop Naija · Nigerian favourites, familiar global plates
+    - link "09026446100" [ref=f29e6] [cursor=pointer]:
+      - /url: tel:+2349026446100
+      - generic [aria-hidden] [ref=f29e7]: 
+      - text: "09026446100"
+  - navigation "Main navigation" [ref=f29e8]:
+    - generic [ref=f29e9]:
+      - link "Chop Chop Naija home" [ref=f29e10] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000
+        - generic [aria-hidden] [ref=f29e12]: 
+        - generic [ref=f29e13]:
+          - strong [ref=f29e14]:
+            - text: Chop Chop
+            - emphasis [ref=f29e15]: Naija
+          - generic [ref=f29e16]: Good food, your way
+      - button "Toggle navigation" [ref=f29e17] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f29e18]: 
+      - text:   
+  - text:  
+  - navigation "Quick navigation" [ref=f29e19]:
+    - link "Home" [ref=f29e20] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000
+      - generic [aria-hidden] [ref=f29e21]: 
+    - link "Menu" [ref=f29e23] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/products
+      - generic [aria-hidden] [ref=f29e24]: 
+    - button "Search menu" [ref=f29e26] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f29e27]: 
+      - generic [ref=f29e28]: Search
+    - link "Cart 0" [ref=f29e29] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/cart
+      - generic [aria-hidden] [ref=f29e30]: 
+      - generic [ref=f29e31]: Cart
+      - generic [ref=f29e32]: "0"
+    - link "Account" [ref=f29e33] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/login
+      - generic [aria-hidden] [ref=f29e34]: 
+  - main [ref=f29e36]:
+    - generic [ref=f29e38]:
+      - generic [ref=f29e39]:
+        - generic [ref=f29e40]:
+          - paragraph [ref=f29e41]: THE CHOP CHOP NAIJA MENU
+          - heading "Come hungry. Leave happy." [level=1] [ref=f29e42]: Come hungry.Leave happy.
+          - paragraph [ref=f29e43]: Find Nigerian-inspired favourites, familiar classics and something new to enjoy.
+          - generic [ref=f29e44]:
+            - generic [ref=f29e45]:
+              - generic [aria-hidden] [ref=f29e46]: 
+              - text: 11 dishes to explore
+            - button "Search dishes" [ref=f29e47] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f29e48]: 
+        - generic [ref=f29e51]: Made for your cravings
+      - search [ref=f29e52]:
+        - generic [ref=f29e53]:
+          - generic [ref=f29e54]:
+            - paragraph [ref=f29e55]: MAKE IT YOURS
+            - heading "Find your next plate" [level=2] [ref=f29e56]
+          - generic [ref=f29e57]: Filter the menu
+        - generic [ref=f29e58]:
+          - generic [ref=f29e59]:
+            - generic [ref=f29e60]: Search menu
+            - searchbox "Search menu" [ref=f29e61]
+          - generic [ref=f29e62]:
+            - generic [ref=f29e63]: Category
+            - combobox "Category" [ref=f29e64]:
+              - option "All categories" [selected]
+              - option "Breakfast"
+              - option "Burgers"
+              - option "Chicken"
+              - option "Desserts"
+              - option "Pizza"
+              - option "Rice & Pasta"
+              - option "Shawarma"
+              - option "Snacks"
+              - option "Soups"
+              - option "Street Food"
+          - generic [ref=f29e65]:
+            - generic [ref=f29e66]: Min ₦
+            - spinbutton "Minimum price in naira" [ref=f29e67]
+          - generic [ref=f29e68]:
+            - generic [ref=f29e69]: Max ₦
+            - spinbutton "Maximum price in naira" [ref=f29e70]
+          - generic [ref=f29e71]:
+            - generic [ref=f29e72]: Sort by
+            - combobox "Sort by" [ref=f29e73]:
+              - option "Newest" [selected]
+              - 'option "Price: low to high"'
+              - 'option "Price: high to low"'
+              - option "Top rated"
+          - generic [ref=f29e74]:
+            - generic [ref=f29e75]: Per page
+            - combobox "Per page" [ref=f29e76]:
+              - option "12 items" [selected]
+              - option "24 items"
+              - option "48 items"
+          - generic [ref=f29e77]:
+            - button "Apply filters" [ref=f29e78] [cursor=pointer]
+            - link "Clear" [ref=f29e79] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/products
+      - generic [ref=f29e80]:
+        - heading "On the menu" [level=2] [ref=f29e81]
+        - generic [ref=f29e82]: 11 dishes
+      - generic [ref=f29e83]:
+        - article [ref=f29e84]:
+          - link "Akara Breakfast Akara Golden deep-fried bean cakes served with pap or bread." [ref=f29e85] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/akara
+            - img "Akara" [ref=f29e87]
+            - generic [ref=f29e88]:
+              - generic [ref=f29e89]: Breakfast
+              - heading "Akara" [level=3] [ref=f29e90]
+              - paragraph [ref=f29e91]: Golden deep-fried bean cakes served with pap or bread.
+          - generic [ref=f29e92]:
+            - strong [ref=f29e93]: ₦1,500.00
+            - generic [ref=f29e94]:
+              - generic [aria-hidden] [ref=f29e95]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e96] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/akara
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e97]: 
+        - article [ref=f29e98]:
+          - link "Puff-Puff Desserts Puff-Puff Deep-fried sweet dough balls, soft and fluffy." [ref=f29e99] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/puff-puff
+            - img "Puff-Puff" [ref=f29e101]
+            - generic [ref=f29e102]:
+              - generic [ref=f29e103]: Desserts
+              - heading "Puff-Puff" [level=3] [ref=f29e104]
+              - paragraph [ref=f29e105]: Deep-fried sweet dough balls, soft and fluffy.
+          - generic [ref=f29e106]:
+            - strong [ref=f29e107]: ₦1,000.00
+            - generic [ref=f29e108]:
+              - generic [aria-hidden] [ref=f29e109]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e110] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/puff-puff
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e111]: 
+        - article [ref=f29e112]:
+          - link "Moi Moi Snacks Moi Moi Steamed bean pudding with egg, fish or pepper garnish." [ref=f29e113] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/moi-moi
+            - img "Moi Moi" [ref=f29e115]
+            - generic [ref=f29e116]:
+              - generic [ref=f29e117]: Snacks
+              - heading "Moi Moi" [level=3] [ref=f29e118]
+              - paragraph [ref=f29e119]: Steamed bean pudding with egg, fish or pepper garnish.
+          - generic [ref=f29e120]:
+            - strong [ref=f29e121]: ₦1,200.00
+            - generic [ref=f29e122]:
+              - generic [aria-hidden] [ref=f29e123]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e124] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/moi-moi
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e125]: 
+        - article [ref=f29e126]:
+          - link "Suya Street Food Suya Spicy grilled beef skewers coated with traditional yaji spice." [ref=f29e127] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/suya
+            - img "Suya" [ref=f29e129]
+            - generic [ref=f29e130]:
+              - generic [ref=f29e131]: Street Food
+              - heading "Suya" [level=3] [ref=f29e132]
+              - paragraph [ref=f29e133]: Spicy grilled beef skewers coated with traditional yaji spice.
+          - generic [ref=f29e134]:
+            - strong [ref=f29e135]: ₦2,800.00
+            - generic [ref=f29e136]:
+              - generic [aria-hidden] [ref=f29e137]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e138] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/suya
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e139]: 
+        - article [ref=f29e140]:
+          - link "Pounded Yam and Egusi Soup Soups Pounded Yam and Egusi Soup Pounded yam served with melon seed soup, assorted meat and vegetables." [ref=f29e141] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/pounded-yam-egusi
+            - img "Pounded Yam and Egusi Soup" [ref=f29e143]
+            - generic [ref=f29e144]:
+              - generic [ref=f29e145]: Soups
+              - heading "Pounded Yam and Egusi Soup" [level=3] [ref=f29e146]
+              - paragraph [ref=f29e147]: Pounded yam served with melon seed soup, assorted meat and vegetables.
+          - generic [ref=f29e148]:
+            - strong [ref=f29e149]: ₦3,500.00
+            - generic [ref=f29e150]:
+              - generic [aria-hidden] [ref=f29e151]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e152] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/pounded-yam-egusi
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e153]: 
+        - article [ref=f29e154]:
+          - link "Jollof Spaghetti Rice & Pasta Jollof Spaghetti Spaghetti tossed in a tomato and pepper sauce with sweet peppers and herbs." [ref=f29e155] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/truffle-mushroom-pasta
+            - img "Jollof Spaghetti" [ref=f29e157]
+            - generic [ref=f29e158]:
+              - generic [ref=f29e159]: Rice & Pasta
+              - heading "Jollof Spaghetti" [level=3] [ref=f29e160]
+              - paragraph [ref=f29e161]: Spaghetti tossed in a tomato and pepper sauce with sweet peppers and herbs.
+          - generic [ref=f29e162]:
+            - strong [ref=f29e163]: ₦4,800.00
+            - generic [ref=f29e164]:
+              - generic [aria-hidden] [ref=f29e165]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e166] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/truffle-mushroom-pasta
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e167]: 
+        - article [ref=f29e168]:
+          - link "Chin Chin Chocolate Sundae Desserts Chin Chin Chocolate Sundae Warm chocolate cake with crunchy chin chin pieces and vanilla ice cream." [ref=f29e169] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/nutella-lava-cake
+            - img "Chin Chin Chocolate Sundae" [ref=f29e171]
+            - generic [ref=f29e172]:
+              - generic [ref=f29e173]: Desserts
+              - heading "Chin Chin Chocolate Sundae" [level=3] [ref=f29e174]
+              - paragraph [ref=f29e175]: Warm chocolate cake with crunchy chin chin pieces and vanilla ice cream.
+          - generic [ref=f29e176]:
+            - strong [ref=f29e177]: ₦2,500.00
+            - generic [ref=f29e178]:
+              - generic [aria-hidden] [ref=f29e179]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e180] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/nutella-lava-cake
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e181]: 
+        - article [ref=f29e182]:
+          - link "Chicken Shawarma Wrap Shawarma Chicken Shawarma Wrap Chicken, cabbage, tomato and pepper sauce wrapped in soft flatbread." [ref=f29e183] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/loaded-fajita-wrap
+            - img "Chicken Shawarma Wrap" [ref=f29e185]
+            - generic [ref=f29e186]:
+              - generic [ref=f29e187]: Shawarma
+              - heading "Chicken Shawarma Wrap" [level=3] [ref=f29e188]
+              - paragraph [ref=f29e189]: Chicken, cabbage, tomato and pepper sauce wrapped in soft flatbread.
+          - generic [ref=f29e190]:
+            - strong [ref=f29e191]: ₦3,800.00
+            - generic [ref=f29e192]:
+              - generic [aria-hidden] [ref=f29e193]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e194] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/loaded-fajita-wrap
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e195]: 
+        - article [ref=f29e196]:
+          - link "Pepper Grilled Chicken Chicken Pepper Grilled Chicken Grilled chicken with a Nigerian pepper marinade, served with a bright, savoury finish." [ref=f29e197] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/nashville-hot-chicken
+            - img "Pepper Grilled Chicken" [ref=f29e199]
+            - generic [ref=f29e200]:
+              - generic [ref=f29e201]: Chicken
+              - heading "Pepper Grilled Chicken" [level=3] [ref=f29e202]
+              - paragraph [ref=f29e203]: Grilled chicken with a Nigerian pepper marinade, served with a bright, savoury finish.
+          - generic [ref=f29e204]:
+            - strong [ref=f29e205]: ₦4,200.00
+            - generic [ref=f29e206]:
+              - generic [aria-hidden] [ref=f29e207]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e208] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/nashville-hot-chicken
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e209]: 
+        - article [ref=f29e210]:
+          - link "Naija Garden Pizza Pizza Naija Garden Pizza Mozzarella, tomato, sweet peppers and red onion with a light yaji finish on a crisp base." [ref=f29e211] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/margherita-royale
+            - img "Naija Garden Pizza" [ref=f29e213]
+            - generic [ref=f29e214]:
+              - generic [ref=f29e215]: Pizza
+              - heading "Naija Garden Pizza" [level=3] [ref=f29e216]
+              - paragraph [ref=f29e217]: Mozzarella, tomato, sweet peppers and red onion with a light yaji finish on a crisp base.
+          - generic [ref=f29e218]:
+            - strong [ref=f29e219]: ₦5,200.00
+            - generic [ref=f29e220]:
+              - generic [aria-hidden] [ref=f29e221]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e222] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/margherita-royale
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e223]: 
+        - article [ref=f29e224]:
+          - link "Suya Smash Burger Burgers Suya Smash Burger Beef patty with suya spice, lettuce, tomato, onions and mild pepper mayo on a soft bun." [ref=f29e225] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/classic-smash-burger
+            - img "Suya Smash Burger" [ref=f29e227]
+            - generic [ref=f29e228]:
+              - generic [ref=f29e229]: Burgers
+              - heading "Suya Smash Burger" [level=3] [ref=f29e230]
+              - paragraph [ref=f29e231]: Beef patty with suya spice, lettuce, tomato, onions and mild pepper mayo on a soft bun.
+          - generic [ref=f29e232]:
+            - strong [ref=f29e233]: ₦6,490.00
+            - generic [ref=f29e234]:
+              - generic [aria-hidden] [ref=f29e235]: 
+              - text: 25 available
+          - link "View dish" [ref=f29e236] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/products/classic-smash-burger
+            - text: View dish
+            - generic [aria-hidden] [ref=f29e237]: 
+  - contentinfo [ref=f29e238]:
+    - generic [ref=f29e239]:
+      - generic [ref=f29e240]:
+        - link "Chop Chop Naija Good food, your way" [ref=f29e241] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+          - generic [aria-hidden] [ref=f29e243]: 
+          - generic [ref=f29e244]:
+            - strong [ref=f29e245]:
+              - text: Chop Chop
+              - emphasis [ref=f29e246]: Naija
+            - generic [ref=f29e247]: Good food, your way
+        - paragraph [ref=f29e248]: Nigerian favourites and familiar global plates, all in one menu.
+      - generic [ref=f29e249]:
+        - strong [ref=f29e250]: Explore
+        - link "Full menu" [ref=f29e251] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/products
+        - link "Your cart" [ref=f29e252] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/cart
+        - link "Contact" [ref=f29e253] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000#contact-section
+      - generic [ref=f29e254]:
+        - strong [ref=f29e255]: Talk to us
+        - link "09026446100" [ref=f29e256] [cursor=pointer]:
+          - /url: tel:+2349026446100
+          - generic [aria-hidden] [ref=f29e257]: 
+          - text: "09026446100"
+        - link "faithflnesssemilore@gmai.com" [ref=f29e258] [cursor=pointer]:
+          - /url: mailto:faithflnesssemilore@gmai.com
+          - generic [aria-hidden] [ref=f29e259]: 
+          - text: faithflnesssemilore@gmai.com
+    - generic [ref=f29e260]: © 2026 Chop Chop Naija

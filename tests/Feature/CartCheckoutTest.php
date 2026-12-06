@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Cart;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -67,7 +70,7 @@ class CartCheckoutTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('navSearchBtn', false)
-            ->assertSee('Our Delicious')
+            ->assertSee('Pick your next plate.')
             ->assertSee('Marketplace Special')
             ->assertDontSee('Hidden Marketplace Item')
             ->assertSee(route('cart.show'));
@@ -85,7 +88,7 @@ class CartCheckoutTest extends TestCase
         $this->get(route('cart.show'))
             ->assertOk()
             ->assertSee($product->name)
-            ->assertSee('$25.98');
+            ->assertSee('₦25.98');
     }
 
     public function test_add_to_cart_rejects_quantity_above_current_stock(): void
@@ -111,19 +114,43 @@ class CartCheckoutTest extends TestCase
             'quantity' => 2,
         ])->assertOk();
         $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
 
         $response = $this->post(route('checkout.store'), $this->checkoutData());
 
-        $response->assertRedirect();
-        $this->get($response->headers->get('Location'))
-            ->assertOk()
-            ->assertSee('Payment processing is not configured.')
-            ->assertSee($product->name);
+        $response->assertRedirect('https://checkout.paystack.com/test-authorization');
         $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 1]);
         $this->assertDatabaseHas('orders', ['total_cents' => 2598, 'status' => 'payment_pending']);
         $this->assertDatabaseHas('payments', ['amount_cents' => 2598, 'status' => 'pending']);
         $this->assertDatabaseCount('order_items', 1);
         $this->assertDatabaseCount('cart_items', 0);
+    }
+
+    public function test_guest_can_reopen_order_reference_without_exposing_contact_details(): void
+    {
+        $order = Order::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'idempotency_key' => (string) Str::uuid(),
+            'cart_session_id' => (string) Str::uuid(),
+            'customer_name' => 'Private Guest Name',
+            'customer_email' => 'private@example.test',
+            'customer_phone' => '+2348000000000',
+            'delivery_address' => 'Private Delivery Address',
+            'status' => 'payment_pending',
+            'total_cents' => 1299,
+        ]);
+        $order->payment()->create([
+            'idempotency_key' => (string) Str::uuid(),
+            'amount_cents' => 1299,
+            'status' => 'pending',
+        ]);
+
+        $this->get(route('orders.show', ['order' => $order->uuid]))
+            ->assertOk()
+            ->assertSee('Order received')
+            ->assertDontSee('Private Guest Name')
+            ->assertDontSee('private@example.test')
+            ->assertDontSee('Private Delivery Address');
     }
 
     public function test_checkout_uses_saved_address_and_preserves_cart_instructions(): void
@@ -151,6 +178,7 @@ class CartCheckoutTest extends TestCase
             ])
             ->assertOk();
 
+        $this->enablePaystack();
         $this->post(route('checkout.store'), $this->checkoutData() + [
             'address_id' => $address->id,
             'customer_name' => 'Forged Recipient',
@@ -190,6 +218,7 @@ class CartCheckoutTest extends TestCase
             ])
             ->assertOk();
 
+        $this->enablePaystack();
         $this->post(route('checkout.store'), $this->checkoutData() + [
             'address_id' => $address->id,
         ])->assertNotFound();
@@ -206,6 +235,7 @@ class CartCheckoutTest extends TestCase
             'quantity' => 1,
         ])->assertOk();
         $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
         $checkoutData = $this->checkoutData();
 
         $firstResponse = $this->post(route('checkout.store'), $checkoutData);
@@ -225,6 +255,7 @@ class CartCheckoutTest extends TestCase
             'quantity' => 2,
         ])->assertOk();
         $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
         $product->update(['stock_quantity' => 1]);
 
         $this->from(route('cart.show'))
@@ -248,7 +279,8 @@ class CartCheckoutTest extends TestCase
         $this->get(route('products.show', $product))
             ->assertOk()
             ->assertSee('Truffle Pepperoni Pizza')
-            ->assertSee('Still Not Sure?')
+            ->assertSee('ABOUT THIS DISH')
+            ->assertSee('Add to Order')
             ->assertSee(route('cart.items.store'));
     }
 
@@ -259,7 +291,7 @@ class CartCheckoutTest extends TestCase
         $this->get(route('products.show', $product))->assertNotFound();
     }
 
-    public function test_product_variant_uses_server_resolved_price_and_label(): void
+    public function test_unconfigured_size_and_crust_inputs_do_not_change_product_price(): void
     {
         $product = Product::factory()->create(['price_cents' => 2299, 'stock_quantity' => 3]);
 
@@ -274,8 +306,9 @@ class CartCheckoutTest extends TestCase
 
         $this->assertDatabaseHas('cart_items', [
             'product_id' => $product->id,
-            'variant_label' => '14-inch Large • Stuffed Cheese Crust',
-            'unit_price_cents' => 3049,
+            'variant_id' => null,
+            'variant_label' => null,
+            'unit_price_cents' => 2299,
             'quantity' => 1,
         ]);
     }
@@ -302,8 +335,9 @@ class CartCheckoutTest extends TestCase
 
         $this->get(route('cart.show'))
             ->assertOk()
-            ->assertSee('$31.99');
+            ->assertSee('₦31.99');
 
+        $this->enablePaystack();
         $this->post(route('checkout.store'), $this->checkoutData())->assertRedirect();
 
         $this->assertDatabaseHas('orders', ['total_cents' => 3199]);
@@ -332,6 +366,7 @@ class CartCheckoutTest extends TestCase
             'quantity' => 1,
         ])->assertOk();
         $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
         $variant->update(['is_active' => false]);
 
         $this->from(route('cart.show'))
@@ -353,5 +388,26 @@ class CartCheckoutTest extends TestCase
             'customer_phone' => '+2348000000000',
             'delivery_address' => '42 Flavor Street, New York',
         ];
+    }
+
+    private function enablePaystack(): void
+    {
+        config([
+            'services.paystack.secret_key' => 'sk_test_for_tests_only',
+            'services.paystack.webhook_secret' => 'whsec_test_for_tests_only',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://api.paystack.co/transaction/initialize' => function (HttpRequest $request) {
+                return Http::response([
+                    'status' => true,
+                    'data' => [
+                        'authorization_url' => 'https://checkout.paystack.com/test-authorization',
+                        'access_code' => 'test-access-code',
+                        'reference' => $request['reference'],
+                    ],
+                ]);
+            },
+        ]);
     }
 }

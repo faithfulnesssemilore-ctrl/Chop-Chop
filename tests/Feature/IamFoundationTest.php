@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class IamFoundationTest extends TestCase
@@ -41,6 +44,57 @@ class IamFoundationTest extends TestCase
         $response->assertRedirect();
     }
 
+    public function test_admin_login_page_is_separate_and_has_no_registration_or_google_login(): void
+    {
+        $this->get(route('admin.login'))
+            ->assertOk()
+            ->assertSee('Staff sign in')
+            ->assertSee('Multi-factor authentication is required')
+            ->assertDontSee('Create an account')
+            ->assertDontSee('Continue with Google');
+    }
+
+    public function test_guest_visiting_admin_dashboard_is_redirected_to_staff_login(): void
+    {
+        $this->get(route('admin.dashboard'))
+            ->assertRedirect(route('admin.login'));
+    }
+
+    public function test_customer_credentials_are_rejected_from_admin_login(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['password' => 'Password123!']);
+        $customer->assignRole('customer');
+        $this->get(route('admin.login'));
+
+        $this->post(route('login'), [
+            'email' => $customer->email,
+            'password' => 'Password123!',
+        ])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_privileged_users_signing_in_from_admin_login_are_redirected_to_the_dashboard(): void
+    {
+        $this->seed(RoleSeeder::class);
+
+        foreach (['admin', 'super_admin'] as $roleName) {
+            $user = User::factory()->create(['password' => 'Password123!']);
+            $user->assignRole($roleName);
+            $this->get(route('admin.login'));
+
+            $this->post(route('login'), [
+                'email' => $user->email,
+                'password' => 'Password123!',
+            ])->assertRedirect(route('admin.dashboard'));
+
+            $this->assertAuthenticatedAs($user);
+            auth()->logout();
+        }
+    }
+
     public function test_admin_without_confirmed_mfa_is_redirected_to_security_setup(): void
     {
         $this->artisan('db:seed', ['--class' => RoleSeeder::class])->assertOk();
@@ -54,7 +108,7 @@ class IamFoundationTest extends TestCase
             ->assertSessionHasErrors('two_factor');
     }
 
-    public function test_admin_with_confirmed_mfa_can_access_the_admin_panel(): void
+    public function test_admin_with_confirmation_timestamp_but_no_mfa_secret_is_rejected(): void
     {
         $this->artisan('db:seed', ['--class' => RoleSeeder::class])->assertOk();
 
@@ -64,7 +118,50 @@ class IamFoundationTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
+            ->assertRedirect(route('account.security'))
+            ->assertSessionHasErrors('two_factor');
+    }
+
+    public function test_admin_with_confirmed_mfa_can_access_the_admin_panel(): void
+    {
+        $this->artisan('db:seed', ['--class' => RoleSeeder::class])->assertOk();
+
+        $admin = User::factory()->create();
+        $admin->forceFill([
+            'two_factor_secret' => Crypt::encryptString('test-two-factor-secret'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+        $admin->assignRole('admin');
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
             ->assertOk();
+    }
+
+    public function test_authenticated_user_can_open_password_confirmation_view(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('password.confirm'))
+            ->assertOk()
+            ->assertSee('Confirm your password');
+    }
+
+    public function test_user_can_enable_mfa_and_load_the_authenticator_qr_code(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
+            ->post(route('two-factor.enable'))
+            ->assertRedirect();
+
+        $this->assertNotNull($user->fresh()->two_factor_secret);
+
+        $this->get(route('two-factor.qr-code'))
+            ->assertOk()
+            ->assertJsonStructure(['svg']);
     }
 
     public function test_trusted_admin_provisioning_requires_confirmed_mfa(): void
@@ -73,6 +170,7 @@ class IamFoundationTest extends TestCase
 
         $user = User::factory()->create([
             'email_verified_at' => now(),
+            'two_factor_confirmed_at' => now(),
         ]);
 
         $this->artisan('app:provision-admin', ['email' => $user->email])
@@ -137,5 +235,39 @@ class IamFoundationTest extends TestCase
 
         $this->assertNotNull($user->fresh()->email_verified_at);
         $this->assertFalse(Cache::has('email-verification-otp:'.$user->id));
+    }
+
+    public function test_local_demo_users_receive_only_the_permissions_of_their_role(): void
+    {
+        $this->app->detectEnvironment(static fn () => 'local');
+        config(['app.demo_account_password' => 'local-demo-password-123']);
+        $this->seed(RoleSeeder::class);
+
+        $this->seed(DemoUserSeeder::class);
+
+        foreach (['super_admin', 'admin', 'agent', 'customer'] as $roleName) {
+            $demoUser = User::query()->where('email', 'demo.'.$roleName.'@example.test')->firstOrFail();
+            $rolePermissions = Role::findByName($roleName, 'web')->permissions->pluck('name')->sort()->values()->all();
+            $userPermissions = $demoUser->getAllPermissions()->pluck('name')->sort()->values()->all();
+
+            $this->assertSame([$roleName], $demoUser->getRoleNames()->all());
+            $this->assertSame($rolePermissions, $userPermissions);
+            $this->assertNotNull($demoUser->email_verified_at);
+        }
+
+        $this->seed(DemoUserSeeder::class);
+
+        $this->assertDatabaseCount('users', 4);
+    }
+
+    public function test_demo_users_are_not_seeded_outside_local_environment(): void
+    {
+        $this->app->detectEnvironment(static fn () => 'production');
+        config(['app.demo_account_password' => 'local-demo-password-123']);
+        $this->seed(RoleSeeder::class);
+
+        $this->seed(DemoUserSeeder::class);
+
+        $this->assertDatabaseCount('users', 0);
     }
 }

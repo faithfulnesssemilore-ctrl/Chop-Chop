@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Services\Audit\AuditLogService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -16,7 +17,7 @@ class ProvisionSuperAdmin extends Command
     /**
      * Execute the console command.
      */
-    public function handle(): int
+    public function handle(AuditLogService $audit): int
     {
         $user = User::query()->where('email', $this->argument('email'))->first();
 
@@ -32,7 +33,7 @@ class ProvisionSuperAdmin extends Command
             return self::FAILURE;
         }
 
-        if ($user->two_factor_confirmed_at === null) {
+        if (! $user->hasEnabledTwoFactorAuthentication()) {
             $this->components->error('The account must enable and confirm MFA before it can be provisioned as super_admin.');
 
             return self::FAILURE;
@@ -44,21 +45,25 @@ class ProvisionSuperAdmin extends Command
             return self::FAILURE;
         }
 
-        $user->syncRoles('super_admin');
-
-        DB::table('audit_logs')->insert([
-            'user_id' => null,
-            'action' => 'super_admin.provisioned',
-            'subject_type' => $user::class,
-            'subject_id' => $user->id,
-            'changes' => json_encode([
-                'actor_source' => 'cli',
-                'actor_identifier' => $this->option('actor') ?: (getenv('SUDO_USER') ?: getenv('USER') ?: 'unknown'),
-                'role' => 'super_admin',
-            ]),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        $actorIdentifier = $this->option('actor') ?: (getenv('SUDO_USER') ?: getenv('USER') ?: 'unknown');
+        DB::transaction(function () use ($user, $audit, $actorIdentifier): void {
+            $beforeRoles = $user->getRoleNames()->sort()->values()->all();
+            $user->syncRoles('super_admin');
+            $audit->record(
+                null,
+                'super_admin.provisioned',
+                $user,
+                'Provisioned through the approved CLI workflow.',
+                ['roles' => $beforeRoles],
+                ['roles' => ['super_admin']],
+                null,
+                [
+                    'actor_source' => 'cli',
+                    'actor_identifier' => $actorIdentifier,
+                    'role' => 'super_admin',
+                ],
+            );
+        });
 
         $this->components->info('The account has been provisioned as super_admin.');
 

@@ -3,7 +3,7 @@
 @section('title', 'Your Cart | Chop Chop Naija')
 
 @section('content')
-<section class="py-5">
+<section class="py-5 store-cart-page">
     <div class="container">
         <div class="mb-4">
             <span class="slbl">Your Order</span>
@@ -19,7 +19,7 @@
             <div class="row g-5">
                 <div class="col-lg-7">
                     @foreach ($cartItems as $item)
-                        <article class="d-flex flex-column flex-sm-row gap-3 border-bottom py-4">
+                            <article class="store-cart-item d-flex flex-column flex-sm-row gap-3 border-bottom py-4">
                             <img src="{{ $item->product->imageUrl() }}" alt="{{ $item->product->name }}" width="132" height="112" class="object-fit-cover rounded">
                             <div class="flex-grow-1">
                                 <div class="d-flex justify-content-between gap-3">
@@ -30,7 +30,7 @@
                                             <p class="small text-secondary mb-1">{{ $item->variant_label }}</p>
                                         @endif
                                     </div>
-                                    <strong>${{ number_format($item->display_unit_price_cents * $item->quantity / 100, 2) }}</strong>
+                                    <strong>₦{{ number_format($item->display_unit_price_cents * $item->quantity / 100, 2) }}</strong>
                                 </div>
                                 <p class="sdesc mb-3">{{ $item->product->description }}</p>
                                 <div class="d-flex align-items-center gap-2">
@@ -58,13 +58,17 @@
                 </div>
 
                 <div class="col-lg-5">
-                    <div class="border p-4">
+                    <div class="store-checkout-panel">
                         <h2 class="h4 mb-3">Checkout</h2>
                         <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
                             <span>Subtotal</span>
-                            <strong>${{ number_format($cartTotalCents / 100, 2) }}</strong>
+                            <strong>₦{{ number_format($cartTotalCents / 100, 2) }}</strong>
                         </div>
-                        <p class="small text-secondary">Payment is not connected yet. Your order will be saved as payment pending.</p>
+                        @if ($paystackConfigured)
+                            <p class="small text-secondary">Secure payment is processed by Paystack. Your order is confirmed after payment verification.</p>
+                        @else
+                            <p class="small text-danger" role="alert">Online payment setup is not complete yet. Checkout is temporarily unavailable.</p>
+                        @endif
                         <form action="{{ route('checkout.store') }}" method="POST" class="vstack gap-3">
                             @csrf
                             <input type="hidden" name="idempotency_key" value="{{ $checkoutKey }}">
@@ -92,7 +96,7 @@
                                 @endif
                                 <textarea class="form-control" id="delivery-address" name="delivery_address" rows="3" autocomplete="street-address" required maxlength="2000">{{ old('delivery_address') }}</textarea>
                             </div>
-                            <button class="btn-red w-100 justify-content-center" type="submit">Place order · ${{ number_format($cartTotalCents / 100, 2) }}</button>
+                            <button class="btn-red w-100 justify-content-center" type="submit" @disabled(! $paystackConfigured)>Continue to Paystack · ₦{{ number_format($cartTotalCents / 100, 2) }}</button>
                         </form>
                     </div>
                 </div>

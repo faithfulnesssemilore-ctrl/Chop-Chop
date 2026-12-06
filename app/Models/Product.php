@@ -78,6 +78,10 @@ final class Product extends Model
             return Storage::disk('public')->url($this->image_path);
         }
 
-        return asset($this->image_path ?? 'assets/images/menu/1.jpg');
+        $imagePath = $this->image_path ?? 'assets/images/menu/1.jpg';
+
+        return is_file(public_path($imagePath))
+            ? asset($imagePath)
+            : asset('assets/images/menu/1.jpg');
     }
 }

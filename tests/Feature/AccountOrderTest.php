@@ -9,6 +9,8 @@ use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -39,6 +41,23 @@ class AccountOrderTest extends TestCase
             'quantity' => 2,
         ]);
         $this->withCookie(config('session.cookie'), $sessionId);
+        config([
+            'services.paystack.secret_key' => 'sk_test_for_tests_only',
+            'services.paystack.webhook_secret' => 'whsec_test_for_tests_only',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://api.paystack.co/transaction/initialize' => function (HttpRequest $request) {
+                return Http::response([
+                    'status' => true,
+                    'data' => [
+                        'authorization_url' => 'https://checkout.paystack.com/test-authorization',
+                        'access_code' => 'test-access-code',
+                        'reference' => $request['reference'],
+                    ],
+                ]);
+            },
+        ]);
 
         $this->actingAs($customer)
             ->post(route('checkout.store'), [
@@ -117,7 +136,7 @@ class AccountOrderTest extends TestCase
             ->get(route('account.orders.index'))
             ->assertOk()
             ->assertSee('#'.$customer->orders()->firstOrFail()->id)
-            ->assertSee('$25.00')
+            ->assertSee('₦25.00')
             ->assertDontSee('#'.$otherCustomer->orders()->firstOrFail()->id);
     }
 }

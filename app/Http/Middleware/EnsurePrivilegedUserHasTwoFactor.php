@@ -12,7 +12,7 @@ class EnsurePrivilegedUserHasTwoFactor
     {
         $user = $request->user();
 
-        if ($user && $user->hasAnyRole(['admin', 'super_admin']) && $user->two_factor_confirmed_at === null) {
+        if ($user && $user->hasAnyRole(['admin', 'super_admin']) && ! $user->hasEnabledTwoFactorAuthentication()) {
             return to_route('account.security')->withErrors([
                 'two_factor' => 'Multi-factor authentication must be enabled before accessing privileged features.',
             ]);

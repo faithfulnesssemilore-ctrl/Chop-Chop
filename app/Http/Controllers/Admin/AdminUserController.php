@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Audit\AuditLogService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,7 +34,7 @@ class AdminUserController extends Controller
         return view('admin.users.index', compact('users'));
     }
 
-    public function updateStatus(Request $request, User $user): RedirectResponse|JsonResponse
+    public function updateStatus(Request $request, User $user, AuditLogService $audit): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'status' => ['required', 'string', Rule::in([
@@ -42,28 +43,29 @@ class AdminUserController extends Controller
                 User::STATUS_BLOCKED,
                 User::STATUS_DISABLED,
             ])],
-            'reason' => ['nullable', 'string', 'max:500'],
+            'reason' => ['required', 'string', 'max:500'],
         ]);
 
-        $this->guardFinalSuperAdminStatusChange($user, $validated['status']);
+        DB::transaction(function () use ($request, $user, $validated, $audit): void {
+            $lockedUser = User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $this->guardFinalSuperAdminStatusChange($lockedUser, $validated['status']);
+            $previousStatus = $lockedUser->status;
+            $lockedUser->update(['status' => $validated['status']]);
 
-        $previousStatus = $user->status;
-        $user->update(['status' => $validated['status']]);
+            if ($validated['status'] !== User::STATUS_ACTIVE) {
+                $this->invalidateSessions($lockedUser);
+            }
 
-        if ($validated['status'] !== User::STATUS_ACTIVE) {
-            $this->invalidateSessions($user);
-        }
-
-        $this->writeAuditLog(
-            $request,
-            'user.status_changed',
-            $user,
-            [
-                'previous_status' => $previousStatus,
-                'status' => $validated['status'],
-                'reason' => $validated['reason'] ?? null,
-            ]
-        );
+            $audit->record(
+                $request->user(),
+                'user.status_changed',
+                $lockedUser,
+                $validated['reason'],
+                ['status' => $previousStatus],
+                ['status' => $validated['status']],
+                $request,
+            );
+        }, attempts: 3);
 
         $message = 'Account status changed to '.$validated['status'].'.';
 
@@ -74,48 +76,64 @@ class AdminUserController extends Controller
         return back()->with('status', $message);
     }
 
-    public function updateRole(Request $request, User $user): RedirectResponse
+    public function updateRole(Request $request, User $user, AuditLogService $audit): RedirectResponse
     {
         $validated = $request->validate([
             'role' => ['required', 'string', Rule::in(['customer', 'admin', 'super_admin'])],
-            'reason' => ['nullable', 'string', 'max:500'],
+            'reason' => ['required', 'string', 'max:500'],
         ]);
 
-        if ($request->user()->is($user)) {
-            throw ValidationException::withMessages(['role' => 'You cannot change your own role.']);
-        }
-
-        if ($user->hasRole('super_admin') && $validated['role'] !== 'super_admin') {
-            $superAdminCount = User::role('super_admin')->count();
-            if ($superAdminCount <= 1) {
-                throw ValidationException::withMessages(['role' => 'The final active superadmin cannot be demoted.']);
+        DB::transaction(function () use ($request, $user, $validated, $audit): void {
+            $lockedUser = User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            if ($lockedUser->is($request->user())) {
+                throw ValidationException::withMessages(['role' => 'You cannot change your own role.']);
             }
-        }
 
-        $previousRoles = $user->getRoleNames()->sort()->values()->all();
-        $user->syncRoles([$validated['role']]);
+            if ($lockedUser->hasRole('super_admin') && $validated['role'] !== 'super_admin') {
+                $activeSuperAdminCount = User::role('super_admin')
+                    ->where('status', User::STATUS_ACTIVE)
+                    ->lockForUpdate()
+                    ->count();
+                if ($lockedUser->status === User::STATUS_ACTIVE && $activeSuperAdminCount <= 1) {
+                    throw ValidationException::withMessages(['role' => 'The final active superadmin cannot be demoted.']);
+                }
+            }
 
-        $this->writeAuditLog(
-            $request,
-            'user.role_changed',
-            $user,
-            [
-                'previous_roles' => $previousRoles,
-                'role' => $validated['role'],
-                'reason' => $validated['reason'] ?? null,
-            ]
-        );
+            $previousRoles = $lockedUser->getRoleNames()->sort()->values()->all();
+            $lockedUser->syncRoles([$validated['role']]);
+            $audit->record(
+                $request->user(),
+                'user.role_changed',
+                $lockedUser,
+                $validated['reason'],
+                ['roles' => $previousRoles],
+                ['roles' => [$validated['role']]],
+                $request,
+            );
+        }, attempts: 3);
 
         return back()->with('status', 'Account role changed to '.$validated['role'].'.');
     }
 
-    public function logoutSessions(Request $request, User $user): RedirectResponse|JsonResponse
+    public function logoutSessions(Request $request, User $user, AuditLogService $audit): RedirectResponse|JsonResponse
     {
-        $this->invalidateSessions($user);
-
-        $this->writeAuditLog($request, 'user.sessions_logged_out', $user, [
-            'reason' => $request->input('reason'),
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'max:500'],
         ]);
+
+        DB::transaction(function () use ($request, $user, $validated, $audit): void {
+            $lockedUser = User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $this->invalidateSessions($lockedUser);
+            $audit->record(
+                $request->user(),
+                'user.sessions_logged_out',
+                $lockedUser,
+                $validated['reason'],
+                [],
+                ['sessions_revoked' => true],
+                $request,
+            );
+        }, attempts: 3);
 
         $message = 'All sessions for '.$user->email.' were logged out.';
 
@@ -139,18 +157,5 @@ class AdminUserController extends Controller
     {
         DB::table('sessions')->where('user_id', $user->id)->delete();
         $user->forceFill(['remember_token' => null])->saveQuietly();
-    }
-
-    private function writeAuditLog(Request $request, string $action, User $subject, array $changes): void
-    {
-        DB::table('audit_logs')->insert([
-            'user_id' => $request->user()?->id,
-            'action' => $action,
-            'subject_type' => $subject::class,
-            'subject_id' => $subject->id,
-            'changes' => json_encode($changes, JSON_UNESCAPED_SLASHES),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
     }
 }

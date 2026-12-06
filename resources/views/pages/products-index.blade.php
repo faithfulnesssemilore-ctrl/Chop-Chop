@@ -3,18 +3,36 @@
 @section('title', 'Menu | Chop Chop Naija')
 
 @section('content')
-<section class="py-5">
+<section class="store-catalog catalog-page">
     <div class="container">
-        <div class="mb-4">
-            <p class="text-uppercase text-danger fw-bold small mb-1">Our menu</p>
-            <h1 class="h2 mb-1">Find your next favorite</h1>
-            <p class="text-secondary mb-0">{{ number_format($products->total()) }} available products</p>
-        </div>
+        <header class="catalog-hero">
+            <div class="catalog-hero-copy" data-aos="fade-up">
+                <p class="store-eyebrow">THE CHOP CHOP NAIJA MENU</p>
+                <h1>Come hungry.<br><span>Leave happy.</span></h1>
+                <p>Find Nigerian-inspired favourites, familiar classics and something new to enjoy.</p>
+                <div class="catalog-hero-actions">
+                    <span class="catalog-count"><i class="fas fa-utensils" aria-hidden="true"></i>{{ number_format($products->total()) }} dishes to explore</span>
+                    <button type="button" class="catalog-search-trigger" id="catalogSearchBtn"><i class="fas fa-search" aria-hidden="true"></i><span>Search dishes</span></button>
+                </div>
+            </div>
+            <div class="catalog-hero-visual" aria-hidden="true">
+                <img src="{{ asset('assets/images/banner-img.jpg') }}" alt="" fetchpriority="high">
+                <span>Made for your cravings</span>
+            </div>
+        </header>
 
-        <form method="GET" action="{{ route('products.index') }}" class="row g-3 align-items-end border-bottom pb-4 mb-4">
+        <form id="catalog-filter-form" method="GET" action="{{ route('products.index') }}" class="catalog-filter-panel" role="search" data-aos="fade-up">
+            <div class="catalog-filter-heading">
+                <div>
+                    <p class="store-eyebrow">MAKE IT YOURS</p>
+                    <h2>Find your next plate</h2>
+                </div>
+                <span>Filter the menu</span>
+            </div>
+            <div class="row g-3 align-items-end catalog-filters">
             <div class="col-12 col-md-4">
                 <label for="catalog-search" class="form-label">Search menu</label>
-                <input id="catalog-search" class="form-control" type="search" name="q" value="{{ $catalogFilters['q'] ?? '' }}" maxlength="100" placeholder="Name, description or SKU">
+                <input id="catalog-search" class="form-control" type="search" name="q" value="{{ $catalogFilters['q'] ?? '' }}" maxlength="100" placeholder="Dish, ingredient or category">
             </div>
             <div class="col-12 col-sm-6 col-md-2">
                 <label for="catalog-category" class="form-label">Category</label>
@@ -26,12 +44,14 @@
                 </select>
             </div>
             <div class="col-6 col-sm-3 col-md-1">
-                <label for="catalog-min" class="form-label">Min</label>
-                <input id="catalog-min" class="form-control" type="number" name="min_price_minor" min="0" value="{{ $catalogFilters['min_price_minor'] ?? '' }}" aria-label="Minimum price in minor units">
+                <label for="catalog-min" class="form-label">Min ₦</label>
+                <input id="catalog-min" class="form-control" type="number" min="0" step="0.01" value="{{ isset($catalogFilters['min_price_minor']) ? number_format($catalogFilters['min_price_minor'] / 100, 2, '.', '') : '' }}" aria-label="Minimum price in naira">
+                <input id="catalog-min-minor" type="hidden" name="min_price_minor" value="{{ $catalogFilters['min_price_minor'] ?? '' }}">
             </div>
             <div class="col-6 col-sm-3 col-md-1">
-                <label for="catalog-max" class="form-label">Max</label>
-                <input id="catalog-max" class="form-control" type="number" name="max_price_minor" min="0" value="{{ $catalogFilters['max_price_minor'] ?? '' }}" aria-label="Maximum price in minor units">
+                <label for="catalog-max" class="form-label">Max ₦</label>
+                <input id="catalog-max" class="form-control" type="number" min="0" step="0.01" value="{{ isset($catalogFilters['max_price_minor']) ? number_format($catalogFilters['max_price_minor'] / 100, 2, '.', '') : '' }}" aria-label="Maximum price in naira">
+                <input id="catalog-max-minor" type="hidden" name="max_price_minor" value="{{ $catalogFilters['max_price_minor'] ?? '' }}">
             </div>
             <div class="col-12 col-sm-6 col-md-2">
                 <label for="catalog-sort" class="form-label">Sort by</label>
@@ -50,13 +70,19 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-12 d-flex gap-2">
-                <button class="btn btn-dark" type="submit">Apply filters</button>
-                <a class="btn btn-outline-secondary" href="{{ route('products.index') }}">Clear</a>
+            <div class="col-12 d-flex gap-2 catalog-filter-actions">
+                <button class="store-button store-button-primary" type="submit">Apply filters</button>
+                <a class="store-button store-button-quiet" href="{{ route('products.index') }}">Clear</a>
+            </div>
             </div>
         </form>
 
-        <div class="row g-4">
+        <div class="catalog-results-heading" aria-live="polite">
+            <h2>{{ ($catalogFilters['q'] ?? '') !== '' ? 'Search results' : 'On the menu' }}</h2>
+            <span>{{ number_format($products->total()) }} {{ \Illuminate\Support\Str::plural('dish', $products->total()) }}</span>
+        </div>
+
+        <div class="store-product-grid catalog-product-grid">
             @forelse ($products as $product)
                 @php
                     $minimumVariant = $product->variants->first();
@@ -65,29 +91,33 @@
                         ? $product->variants->sum(fn ($variant) => $variant->inventory?->available_quantity ?? 0)
                         : $product->stock_quantity;
                 @endphp
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article class="h-100 border p-3">
-                        <a href="{{ route('products.show', ['slug' => $product->slug]) }}" class="text-decoration-none text-dark">
-                            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-100 object-fit-cover rounded" style="height: 230px">
-                            <p class="text-uppercase small text-danger fw-bold mt-3 mb-1">{{ $product->category }}</p>
-                            <h2 class="h5">{{ $product->name }}</h2>
-                        </a>
-                        <p class="text-secondary">{{ $product->description }}</p>
-                        <div class="d-flex justify-content-between align-items-center gap-3">
-                            <strong>${{ number_format($priceMinor / 100, 2) }}</strong>
-                            <span class="small text-secondary">{{ $availableQuantity }} available</span>
+                <article class="store-product-card catalog-product-card" data-aos="fade-up" data-aos-delay="{{ min($loop->index * 45, 270) }}">
+                    <a href="{{ route('products.show', ['slug' => $product->slug]) }}" class="catalog-product-link">
+                        <span class="store-product-image"><img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" decoding="async"></span>
+                        <div class="catalog-product-copy">
+                            <span class="catalog-product-category">{{ $product->category }}</span>
+                            <h3>{{ $product->name }}</h3>
+                            <p>{{ $product->description }}</p>
                         </div>
-                    </article>
-                </div>
+                    </a>
+                    <div class="store-product-meta">
+                        <strong>₦{{ number_format($priceMinor / 100, 2) }}</strong>
+                        <span class="catalog-stock"><i class="fas fa-circle" aria-hidden="true"></i>{{ $availableQuantity }} available</span>
+                    </div>
+                    <a href="{{ route('products.show', ['slug' => $product->slug]) }}" class="catalog-product-cta">View dish <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
             @empty
-                <div class="col-12">
-                    <p class="border p-4 text-secondary">No products match these filters.</p>
+                <div class="catalog-empty">
+                    <span class="catalog-empty-icon"><i class="fas fa-bowl-food" aria-hidden="true"></i></span>
+                    <h3>No dishes found</h3>
+                    <p>Try a different search or clear the filters to see the full menu.</p>
+                    <a class="store-button store-button-primary" href="{{ route('products.index') }}">Show all dishes</a>
                 </div>
             @endforelse
         </div>
 
         @if ($products->hasPages())
-            <nav class="mt-4" aria-label="Product pages">{{ $products->links('pagination::bootstrap-5') }}</nav>
+            <nav class="catalog-pagination" aria-label="Product pages">{{ $products->links('pagination::bootstrap-5') }}</nav>
         @endif
     </div>
 </section>

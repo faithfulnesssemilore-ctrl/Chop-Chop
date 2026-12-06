@@ -1,0 +1,154 @@
+- generic [ref=f24e2]:
+  - generic [ref=f24e4]:
+    - generic [ref=f24e5]: Internal Server Error
+    - button "Copy as Markdown" [ref=f24e11] [cursor=pointer]
+  - generic [ref=f24e18]:
+    - generic [ref=f24e19]:
+      - heading "Illuminate\\Contracts\\Container\\BindingResolutionException" [level=1] [ref=f24e20]
+      - generic [ref=f24e21]: vendor/laravel/framework/src/Illuminate/Container/Container.php:1444
+      - paragraph [ref=f24e23]: Target [Laravel\Fortify\Contracts\ConfirmPasswordViewResponse] is not instantiable.
+    - generic [ref=f24e24]:
+      - generic [ref=f24e25]:
+        - generic [ref=f24e26]:
+          - generic [ref=f24e27]: LARAVEL
+          - generic [ref=f24e28]: 13.45.0
+        - generic [ref=f24e29]:
+          - generic [ref=f24e30]: PHP
+          - generic [ref=f24e31]: 8.4.27
+      - generic [ref=f24e32]: UNHANDLED
+      - generic [ref=f24e36]: CODE 0
+    - generic [ref=f24e38]:
+      - generic [ref=f24e39]: "500"
+      - generic [ref=f24e43]: GET
+      - generic [ref=f24e47]: http://127.0.0.1:8001/user/confirm-password
+      - button [ref=f24e48] [cursor=pointer]
+  - generic [ref=f24e53]:
+    - generic [ref=f24e54]:
+      - heading "Exception trace" [level=3] [ref=f24e60]
+      - generic [ref=f24e61]:
+        - generic [ref=f24e63] [cursor=pointer]:
+          - generic [ref=f24e68]: 42 vendor frames
+          - button [ref=f24e69]
+        - generic [ref=f24e74]:
+          - generic [ref=f24e75] [cursor=pointer]:
+            - generic [ref=f24e78]:
+              - code [ref=f24e82]:
+                - generic [ref=f24e83]: "Illuminate\\Pipeline\\Pipeline->{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}(object(Illuminate\\Http\\Request))"
+              - generic [ref=f24e84]: app/Http/Middleware/SecurityHeaders.php:15
+            - button [ref=f24e87]
+          - code [ref=f24e96]:
+            - generic [ref=f24e97]: "10"
+            - generic [ref=f24e98]: 11final class SecurityHeaders
+            - generic [ref=f24e99]: "12{"
+            - generic [ref=f24e100]: "13 public function handle(Request $request, Closure $next): Response"
+            - generic [ref=f24e101]: "14 {"
+            - generic [ref=f24e102]: 15 $response = $next($request);
+            - generic [ref=f24e103]: 16 $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+            - generic [ref=f24e104]: 17 $response->headers->set('X-Content-Type-Options', 'nosniff');
+            - generic [ref=f24e105]: 18 $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+            - generic [ref=f24e106]: "19"
+            - generic [ref=f24e107]: 20 return $response;
+            - generic [ref=f24e108]: "21 }"
+            - generic [ref=f24e109]: "22}"
+        - generic [ref=f24e111] [cursor=pointer]:
+          - generic [ref=f24e116]: 23 vendor frames
+          - button [ref=f24e117]
+        - generic [ref=f24e123] [cursor=pointer]:
+          - generic [ref=f24e126]:
+            - code [ref=f24e130]:
+              - generic [ref=f24e131]: Illuminate\Foundation\Application->handleRequest(object(Illuminate\Http\Request))
+            - generic [ref=f24e132]: public/index.php:20
+          - button [ref=f24e135]
+        - generic [ref=f24e141] [cursor=pointer]:
+          - generic [ref=f24e146]: 1 vendor frame
+          - button [ref=f24e147]
+    - generic [ref=f24e152]:
+      - generic [ref=f24e153]:
+        - heading "Queries" [level=3] [ref=f24e158]
+        - generic [ref=f24e159]: 1-2 of 2
+      - generic [ref=f24e161]:
+        - generic [ref=f24e162]:
+          - generic [ref=f24e163]:
+            - generic [ref=f24e164]: mysql
+            - code [ref=f24e171]:
+              - generic [ref=f24e172]: "select * from `sessions` where `id` = 'PNGPBwO9hOoHaI0aVLPuV7LcQ74XFDEsiEsom8cy' limit 1"
+          - generic [ref=f24e173]: 9.46ms
+        - generic [ref=f24e174]:
+          - generic [ref=f24e175]:
+            - generic [ref=f24e176]: mysql
+            - code [ref=f24e183]:
+              - generic [ref=f24e184]: "select * from `users` where `id` = 3 limit 1"
+          - generic [ref=f24e185]: 0.9ms
+  - generic [ref=f24e187]:
+    - generic [ref=f24e188]:
+      - heading "Headers" [level=2] [ref=f24e189]
+      - generic [ref=f24e190]:
+        - generic [ref=f24e191]:
+          - generic [ref=f24e192]: host
+          - generic [ref=f24e194]: 127.0.0.1:8001
+        - generic [ref=f24e195]:
+          - generic [ref=f24e196]: connection
+          - generic [ref=f24e198]: keep-alive
+        - generic [ref=f24e199]:
+          - generic [ref=f24e200]: cache-control
+          - generic [ref=f24e202]: max-age=0
+        - generic [ref=f24e203]:
+          - generic [ref=f24e204]: upgrade-insecure-requests
+          - generic [ref=f24e206]: "1"
+        - generic [ref=f24e207]:
+          - generic [ref=f24e208]: user-agent
+          - generic [ref=f24e210]: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+        - generic [ref=f24e211]:
+          - generic [ref=f24e212]: accept
+          - generic [ref=f24e214]: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+        - generic [ref=f24e215]:
+          - generic [ref=f24e216]: sec-fetch-site
+          - generic [ref=f24e218]: same-origin
+        - generic [ref=f24e219]:
+          - generic [ref=f24e220]: sec-fetch-mode
+          - generic [ref=f24e222]: navigate
+        - generic [ref=f24e223]:
+          - generic [ref=f24e224]: sec-fetch-user
+          - generic [ref=f24e226]: "?1"
+        - generic [ref=f24e227]:
+          - generic [ref=f24e228]: sec-fetch-dest
+          - generic [ref=f24e230]: document
+        - generic [ref=f24e231]:
+          - generic [ref=f24e232]: sec-ch-ua
+          - generic [ref=f24e234]: "\"Not;A=Brand\";v=\"8\", \"Chromium\";v=\"150\", \"Google Chrome\";v=\"150\""
+        - generic [ref=f24e235]:
+          - generic [ref=f24e236]: sec-ch-ua-mobile
+          - generic [ref=f24e238]: "?0"
+        - generic [ref=f24e239]:
+          - generic [ref=f24e240]: sec-ch-ua-platform
+          - generic [ref=f24e242]: "\"macOS\""
+        - generic [ref=f24e243]:
+          - generic [ref=f24e244]: referer
+          - generic [ref=f24e246]: http://127.0.0.1:8001/account/security
+        - generic [ref=f24e247]:
+          - generic [ref=f24e248]: accept-encoding
+          - generic [ref=f24e250]: gzip, deflate, br, zstd
+        - generic [ref=f24e251]:
+          - generic [ref=f24e252]: accept-language
+          - generic [ref=f24e254]: en-US,en;q=0.9
+        - generic [ref=f24e255]:
+          - generic [ref=f24e256]: cookie
+          - generic [ref=f24e258]: XSRF-TOKEN=eyJpdiI6InAyNEF5Z0F5ZlNjNVR1NUllbWN2WVE9PSIsInZhbHVlIjoidGIvejZmd1BTVTVxMENzSkh3c2F6b0ZQT1MyVVJjeUVVckNiWDhJY3hlSTQ0dXFtdU0zTWNwU2dKekJhdk5oUlM4Y3FOSUtzek9jM0VmTVQxaExRZGN1OTM0M0NVY2ZnL2xFcURiMFo5VjgvVS9mMGJDeFlBcUxQVFl1bTJyZG0iLCJtYWMiOiJmNTkyY2VjY2JmNzE5MjkzMTdmMWZhN2JhMDIyNWQ4NzFmMmViNDA0MTg2ZjczODIzNzcwZDJiYTA1NmY3NDM1IiwidGFnIjoiIn0%3D; chop-chop-naija-session=eyJpdiI6ImQvdDA3aTJ3aWpnUExRWmlIZzB0TXc9PSIsInZhbHVlIjoiU0h0bk85M0k4akgybFd1Z0RRZUpqd2dmUmNkVGtqWVJwZGFjUXVjV2tvZml6dUE2V3RWY0tWZlJuN3lxRGRrTDZ3c2o5Um41YjJTT015aTFGcXFIc0xsUTR2N1hPSno5cG95ZGFra09jZjM1TlNOK1JIWm5sVDJSalNDUEtIYWUiLCJtYWMiOiJkM2E1NDUwNGNjZDZjZTI2Zjc4NDMzNjU3ZmQwNWJmZWY4NTNlMzRlZTE3ZmRlOTA5ZDgyYzEyNTQyNTdhMWEwIiwidGFnIjoiIn0%3D
+    - generic [ref=f24e259]:
+      - heading "Body" [level=2] [ref=f24e260]
+      - generic [ref=f24e261]: // No request body
+    - generic [ref=f24e262]:
+      - heading "Routing" [level=2] [ref=f24e263]
+      - generic [ref=f24e264]:
+        - generic [ref=f24e265]:
+          - generic [ref=f24e266]: controller
+          - generic [ref=f24e268]: Laravel\Fortify\Http\Controllers\ConfirmablePasswordController@show
+        - generic [ref=f24e269]:
+          - generic [ref=f24e270]: route name
+          - generic [ref=f24e272]: password.confirm
+        - generic [ref=f24e273]:
+          - generic [ref=f24e274]: middleware
+          - generic [ref=f24e276]: web, auth:web
+    - generic [ref=f24e277]:
+      - heading "Routing parameters" [level=2] [ref=f24e278]
+      - generic [ref=f24e279]: // No routing parameters

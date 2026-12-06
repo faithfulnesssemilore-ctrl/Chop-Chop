@@ -1,6 +1,9 @@
 <section class="admin-panel">
     <div class="admin-panel-header"><h2>Product details</h2></div>
     <div class="admin-panel-body">
+        @if ($product?->variants?->isNotEmpty())
+            <div class="admin-alert" role="status">Active variants determine the storefront price and stock. Edit variant prices below and adjust variant stock in Inventory.</div>
+        @endif
         @if ($errors->any())
             <div class="alert alert-danger" role="alert">
                 <ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
@@ -20,16 +23,18 @@
                     <input id="category" name="category" value="{{ old('category', $product?->category) }}" required maxlength="120">
                     @error('category')<span class="admin-field-error">{{ $message }}</span>@enderror
                 </div>
-                <div class="admin-field">
-                    <label for="price">Price (NGN)</label>
-                    <input id="price" name="price" type="number" min="0.01" max="42949672.95" step="0.01" value="{{ old('price', $product ? number_format($product->price_cents / 100, 2, '.', '') : '') }}" required>
-                    @error('price')<span class="admin-field-error">{{ $message }}</span>@enderror
-                </div>
-                <div class="admin-field">
-                    <label for="stock_quantity">Stock quantity</label>
-                    <input id="stock_quantity" name="stock_quantity" type="number" min="0" step="1" value="{{ old('stock_quantity', $product?->stock_quantity ?? 0) }}" required>
-                    @error('stock_quantity')<span class="admin-field-error">{{ $message }}</span>@enderror
-                </div>
+                @if ($product === null || $product->variants->isEmpty())
+                    <div class="admin-field">
+                        <label for="price">Price (NGN)</label>
+                        <input id="price" name="price" type="number" min="0.01" max="42949672.95" step="0.01" value="{{ old('price', $product ? number_format($product->price_cents / 100, 2, '.', '') : '') }}" required>
+                        @error('price')<span class="admin-field-error">{{ $message }}</span>@enderror
+                    </div>
+                    <div class="admin-field">
+                        <label for="stock_quantity">Stock quantity</label>
+                        <input id="stock_quantity" name="stock_quantity" type="number" min="0" step="1" value="{{ old('stock_quantity', $product?->stock_quantity ?? 0) }}" required>
+                        @error('stock_quantity')<span class="admin-field-error">{{ $message }}</span>@enderror
+                    </div>
+                @endif
                 <div class="admin-field full">
                     <label for="description">Description</label>
                     <textarea id="description" name="description" required maxlength="5000">{{ old('description', $product?->description) }}</textarea>
