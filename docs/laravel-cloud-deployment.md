@@ -191,6 +191,24 @@ Required production groups:
 
 Do not commit `.env.production` or secret values.
 
+## Brevo email
+
+Brevo mail delivery uses the Symfony Brevo API bridge.
+
+Required packages:
+
+- `symfony/brevo-mailer`
+- `symfony/http-client`
+
+Laravel configuration:
+
+- `config/services.php`: `brevo.key` reads `BREVO_API_KEY`
+- `config/mail.php`: the `brevo` mailer uses transport `brevo`
+- `app/Providers/AppServiceProvider.php`: registers the Brevo API transport
+- `.env.production.example`: sets `MAIL_MAILER=brevo` and includes `BREVO_API_KEY`
+
+The local `.env.example` keeps `MAIL_MAILER=log`. Production should switch to Brevo only after `BREVO_API_KEY` is configured in Laravel Cloud and the Brevo sender domain is verified.
+
 ## 2026-12-06: GitHub Actions unit-suite failure
 
 GitHub Actions reported:
