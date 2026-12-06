@@ -268,3 +268,25 @@ For the initial test setup, use Paystack test keys. If no separate webhook signi
 - Payment settlement uses database row locks and inventory confirmation.
 - The webhook route bypasses CSRF but enforces Paystack signature verification.
 - Use test keys until callback and webhook flows are verified locally and on staging.
+
+## Brevo status
+
+- `BREVO_API_KEY` is stored as a Laravel Cloud Secret.
+- Production uses `MAIL_MAILER=brevo`.
+- Sender address: `kellyakinyemi@gmail.com`.
+- Sender name: `Chop Chop Naija`.
+- A real local test call was accepted by Brevo.
+- Production redeployed successfully; `/up` returned HTTP 200.
+- The API key is not stored in Git or this deployment record.
+
+## Cloudflare verdict
+
+Cloudflare is not required while the application is served through the Laravel Cloud vanity domain. Laravel Cloud already provides HTTPS, security headers, HSTS, path blocking, browser integrity checks, and managed edge protection.
+
+Use staged Cloudflare adoption:
+
+- Launch stage: keep the Laravel Cloud domain and the application's MFA, account-status, role/permission, CSRF, webhook-signature, and security-header controls.
+- Custom-domain stage: use Cloudflare DNS for a domain with Cloudflare proxying enabled for the storefront.
+- Admin stage: prefer the Laravel admin controls first. Add Cloudflare Access only if the organization needs a separate identity gate or private admin hostname.
+
+Do not pay for a higher Cloudflare tier initially. Enable paid features only if traffic, attacks, or operational logs show a measurable need.
