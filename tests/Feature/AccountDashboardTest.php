@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AccountDashboardTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_verified_customer_can_open_account_overview_with_standard_account_links(): void
     {
         $user = User::factory()->create([
