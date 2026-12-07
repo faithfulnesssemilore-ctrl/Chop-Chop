@@ -63,8 +63,6 @@
                     <a href="{{ route('google.redirect') }}" class="auth-google-button">Continue with Google</a>
 
                     <p class="auth-switch">New to Chop Chop? <a href="{{ route('register') }}">Create an account</a></p>
-
-                    <a href="{{ route('admin.login') }}" class="auth-staff-link">Staff sign in</a>
                 </div>
             </section>
         </div>
