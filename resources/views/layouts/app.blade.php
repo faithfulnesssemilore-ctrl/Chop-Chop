@@ -16,7 +16,7 @@
     <link href="{{ asset('assets/css/swiper-bundle.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/all.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/storefront.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/storefront.css') }}?v={{ md5_file(public_path('assets/css/storefront.css')) }}" rel="stylesheet">
     @stack('styles')
 </head>
 <body class="app-shell">
