@@ -48,4 +48,5 @@ jobs:
       - name: Run tests
         env:
           APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+          DB_DATABASE: ':memory:'
         run: php artisan test --compact
