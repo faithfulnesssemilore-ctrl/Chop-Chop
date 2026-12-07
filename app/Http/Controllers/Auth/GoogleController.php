@@ -18,6 +18,98 @@ class GoogleController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
+    public function linkRedirect(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        if ($user->userIdentities()->where('provider', 'google')->exists()) {
+            return redirect()->route('account.security')->with('status', 'A Google account is already linked.');
+        }
+
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function linkCallback(Request $request): RedirectResponse
+    {
+        if ($request->filled('error')) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'Google account linking was cancelled or unavailable.',
+            ]);
+        }
+
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $exception) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'Unable to validate your Google account right now.',
+            ]);
+        }
+
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        $providerEmail = $googleUser->getEmail();
+        $providerSubject = $googleUser->getId();
+        $emailVerified = (bool) ($googleUser->user['email_verified'] ?? false);
+
+        if (! $providerEmail || ! $providerSubject || ! $emailVerified || Str::lower(trim($providerEmail)) !== Str::lower($user->email)) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'Use the verified Google account that matches your Chop Chop account email.',
+            ]);
+        }
+
+        $existingIdentity = UserIdentity::query()
+            ->where('provider', 'google')
+            ->where('provider_subject', $providerSubject)
+            ->first();
+
+        if ($existingIdentity && $existingIdentity->user_id !== $user->id) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'This Google account is already linked to another account.',
+            ]);
+        }
+
+        $currentIdentity = $user->userIdentities()->where('provider', 'google')->first();
+
+        if ($currentIdentity && $currentIdentity->provider_subject !== $providerSubject) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'A different Google account is already linked.',
+            ]);
+        }
+
+        $identity = UserIdentity::query()->firstOrCreate(
+            [
+                'provider' => 'google',
+                'provider_subject' => $providerSubject,
+            ],
+            [
+                'user_id' => $user->id,
+                'provider_email' => $providerEmail,
+                'provider_email_verified' => true,
+            ],
+        );
+
+        if ($identity->user_id !== $user->id) {
+            return redirect()->route('account.security')->withErrors([
+                'google' => 'This Google account is already linked to another account.',
+            ]);
+        }
+
+        $identity->forceFill([
+            'provider_email' => $providerEmail,
+            'provider_email_verified' => true,
+        ])->save();
+
+        return redirect()->route('account.security')->with('status', 'Google account linked successfully.');
+    }
+
     public function callback(Request $request): RedirectResponse
     {
         if ($request->filled('error')) {

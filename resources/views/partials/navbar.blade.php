@@ -28,7 +28,7 @@
                      @if (auth()->user()->hasRole('super_admin') || auth()->user()->hasRole('admin'))
                         <a href="{{ route('admin.dashboard') }}" class="site-account-link"><i class="fas fa-gauge-high" aria-hidden="true"></i><span>Admin</span></a>
                      @else
-                        <a href="{{ route('account.orders.index') }}" class="site-account-link"><i class="fas fa-user" aria-hidden="true"></i><span>Account</span></a>
+                        <a href="{{ route('account.index') }}" class="site-account-link"><i class="fas fa-user" aria-hidden="true"></i><span>Account</span></a>
                      @endif
                   @else
                      <a href="{{ route('login') }}" class="site-account-link"><i class="fas fa-user" aria-hidden="true"></i><span>Sign in</span></a>
@@ -58,7 +58,11 @@
          <button id="mobileSearchBtn" type="button" aria-label="Search menu"><i class="fas fa-search" aria-hidden="true"></i><span>Search</span></button>
          <a href="{{ route('cart.show') }}" class="{{ request()->routeIs('cart.*') ? 'active' : '' }}"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span>Cart</span><span class="cart-count mobile-cart-count">{{ $cartItemCount ?? 0 }}</span></a>
          @auth
-            <a href="{{ route('account.orders.index') }}"><i class="fas fa-user" aria-hidden="true"></i><span>Account</span></a>
+            @if (auth()->user()->hasRole('super_admin') || auth()->user()->hasRole('admin'))
+               <a href="{{ route('admin.dashboard') }}"><i class="fas fa-gauge-high" aria-hidden="true"></i><span>Admin</span></a>
+            @else
+               <a href="{{ route('account.index') }}" class="{{ request()->routeIs('account.*') ? 'active' : '' }}"><i class="fas fa-user" aria-hidden="true"></i><span>Account</span></a>
+            @endif
          @else
             <a href="{{ route('login') }}"><i class="fas fa-user" aria-hidden="true"></i><span>Account</span></a>
          @endauth

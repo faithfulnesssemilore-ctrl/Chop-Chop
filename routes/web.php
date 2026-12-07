@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Account\AccountController;
 use App\Http\Controllers\Account\AddressController;
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\Account\WishlistController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Payments\PaystackController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -58,6 +60,8 @@ Route::middleware(['auth', 'verified', 'account.active'])
     ->prefix('account')
     ->name('account.')
     ->group(function (): void {
+        Route::get('/', [AccountController::class, 'index'])->name('index');
+        Route::get('/settings', [AccountController::class, 'settings'])->name('settings');
         Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
         Route::get('/addresses', [AddressController::class, 'index'])->name('addresses.index');
         Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
@@ -66,7 +70,17 @@ Route::middleware(['auth', 'verified', 'account.active'])
         Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
         Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
         Route::delete('/wishlist/{product}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
-        Route::get('/security', fn () => view('pages.account-security'))->name('security');
+        Route::get('/security', function (Request $request): View {
+            return view('pages.account-security', [
+                'googleIdentity' => $request->user()->userIdentities()->where('provider', 'google')->first(),
+            ]);
+        })->name('security');
+        Route::get('/security/google/redirect', [GoogleController::class, 'linkRedirect'])
+            ->middleware('password.confirm')
+            ->name('security.google.redirect');
+        Route::get('/security/google/callback', [GoogleController::class, 'linkCallback'])
+            ->middleware('password.confirm')
+            ->name('security.google.callback');
     });
 Route::post('/reservations', [ReservationController::class, 'store'])
     ->middleware('throttle:10,1')

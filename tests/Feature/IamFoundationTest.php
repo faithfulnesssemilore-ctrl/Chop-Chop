@@ -271,3 +271,138 @@ class IamFoundationTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 }
+use Laravel\Socialite\Contracts\Provider as SocialiteProvider;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\User as GoogleOAuthUser;
+    public function test_google_sign_in_does_not_automatically_link_an_existing_password_account(): void
+    {
+        $user = User::factory()->create(['email' => 'customer@example.com']);
+        $googleUser = GoogleOAuthUser::fake([
+            'id' => 'google-subject-1',
+            'email' => $user->email,
+            'email_verified' => true,
+        ]);
+        $provider = \Mockery::mock(SocialiteProvider::class);
+        $provider->shouldReceive('user')->once()->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
+
+        $this->get(route('google.callback'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseMissing('user_identities', [
+            'provider' => 'google',
+            'provider_subject' => 'google-subject-1',
+        ]);
+    }
+
+    public function test_authenticated_user_can_link_a_verified_google_identity_for_their_email(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'customer@example.com',
+            'email_verified_at' => now(),
+        ]);
+        $googleUser = GoogleOAuthUser::fake([
+            'id' => 'google-subject-2',
+            'email' => $user->email,
+            'email_verified' => true,
+        ]);
+        $provider = \Mockery::mock(SocialiteProvider::class);
+        $provider->shouldReceive('user')->once()->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
+            ->get(route('account.security.google.callback'))
+            ->assertRedirect(route('account.security'))
+            ->assertSessionHas('status', 'Google account linked successfully.');
+
+        $this->assertDatabaseHas('user_identities', [
+            'user_id' => $user->id,
+            'provider' => 'google',
+            'provider_subject' => 'google-subject-2',
+            'provider_email' => $user->email,
+            'provider_email_verified' => true,
+        ]);
+    }
+
+    public function test_google_link_requires_recent_password_confirmation(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+
+        $this->actingAs($user)
+            ->get(route('account.security.google.redirect'))
+            ->assertRedirect(route('password.confirm'));
+    }
+
+    public function test_account_security_page_offers_google_link_for_an_unlinked_user(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+
+        $this->actingAs($user)
+            ->get(route('account.security'))
+            ->assertOk()
+            ->assertSee('Connected accounts')
+            ->assertSee('Link Google account')
+            ->assertSee(route('account.security.google.redirect'));
+    }
+
+    public function test_google_link_rejects_an_unmatching_provider_email(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'customer@example.com',
+            'email_verified_at' => now(),
+        ]);
+        $googleUser = GoogleOAuthUser::fake([
+            'id' => 'google-subject-3',
+            'email' => 'different@example.com',
+            'email_verified' => true,
+        ]);
+        $provider = \Mockery::mock(SocialiteProvider::class);
+        $provider->shouldReceive('user')->once()->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
+            ->get(route('account.security.google.callback'))
+            ->assertRedirect(route('account.security'))
+            ->assertSessionHasErrors('google');
+
+        $this->assertDatabaseCount('user_identities', 0);
+    }
+
+    public function test_google_link_rejects_an_identity_owned_by_another_user(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'customer@example.com',
+            'email_verified_at' => now(),
+        ]);
+        $identityOwner = User::factory()->create();
+        $identityOwner->userIdentities()->create([
+            'provider' => 'google',
+            'provider_subject' => 'google-subject-4',
+            'provider_email' => $user->email,
+            'provider_email_verified' => true,
+        ]);
+        $googleUser = GoogleOAuthUser::fake([
+            'id' => 'google-subject-4',
+            'email' => $user->email,
+            'email_verified' => true,
+        ]);
+        $provider = \Mockery::mock(SocialiteProvider::class);
+        $provider->shouldReceive('user')->once()->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
+            ->get(route('account.security.google.callback'))
+            ->assertRedirect(route('account.security'))
+            ->assertSessionHasErrors('google');
+
+        $this->assertDatabaseHas('user_identities', [
+            'user_id' => $identityOwner->id,
+            'provider' => 'google',
+            'provider_subject' => 'google-subject-4',
+        ]);
+    }
+
