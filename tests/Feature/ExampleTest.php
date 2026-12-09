@@ -7,6 +7,8 @@ namespace Tests\Feature;
 use App\Models\Contact;
 use App\Models\Newsletter;
 use App\Models\Reservation;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,18 +30,20 @@ class ExampleTest extends TestCase
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
 
-    public function test_reservation_validation_redirects_with_errors_and_old_input(): void
+    public function test_guest_cannot_create_a_reservation(): void
     {
         $this->from(route('home'))
             ->post(route('reservations.store'), ['name' => 'Ada', 'email' => 'invalid'])
-            ->assertRedirect(route('home'))
-            ->assertSessionHasErrors(['email', 'phone', 'guests', 'date', 'time'])
-            ->assertSessionHas('_old_input.name', 'Ada');
+            ->assertRedirect(route('login'));
     }
 
     public function test_valid_reservation_contact_and_newsletter_requests_flash_success(): void
     {
-        $this->post(route('reservations.store'), [
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+
+        $this->actingAs($customer)->post(route('reservations.store'), [
             'name' => 'Ada Okafor',
             'phone' => '+2348000000000',
             'email' => 'ada@example.com',
@@ -64,11 +68,15 @@ class ExampleTest extends TestCase
 
     public function test_valid_form_submissions_are_persisted(): void
     {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+
         $this->assertDatabaseCount('contacts', 0);
         $this->assertDatabaseCount('reservations', 0);
         $this->assertDatabaseCount('newsletters', 0);
 
-        $this->post(route('reservations.store'), [
+        $this->actingAs($customer)->post(route('reservations.store'), [
             'name' => 'Ada Okafor',
             'phone' => '+2348000000000',
             'email' => 'ada@example.com',
@@ -91,9 +99,11 @@ class ExampleTest extends TestCase
         ]);
 
         $this->assertDatabaseHas('reservations', [
-            'email' => 'ada@example.com',
-            'name' => 'Ada Okafor',
+            'email' => $customer->email,
+            'name' => $customer->name,
+            'user_id' => $customer->id,
             'guests' => 2,
+            'status' => 'pending',
         ]);
 
         $this->assertDatabaseHas('contacts', [

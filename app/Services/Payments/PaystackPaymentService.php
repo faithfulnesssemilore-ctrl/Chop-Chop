@@ -41,16 +41,35 @@ class PaystackPaymentService
             throw new RuntimeException('The payment reservation for this order has expired.');
         }
 
-        $latestAttempt = $payment->attempts()->latest('id')->first();
-        if ($latestAttempt?->status === 'pending' && $latestAttempt->authorization_url !== null) {
-            return $latestAttempt->authorization_url;
+        $attemptResult = DB::transaction(function () use ($payment): array {
+            $lockedPayment = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+            $latestAttempt = $lockedPayment->attempts()->latest('id')->first();
+
+            if ($latestAttempt?->status === 'pending' && $latestAttempt->authorization_url !== null) {
+                return ['authorization_url' => $latestAttempt->authorization_url, 'attempt' => null];
+            }
+
+            if ($latestAttempt?->status === 'initializing') {
+                throw new RuntimeException('A Paystack transaction is already being initialized. Please retry shortly.');
+            }
+
+            $attempt = $lockedPayment->attempts()->create([
+                'reference' => 'CC-'.Str::upper((string) Str::uuid()),
+                'status' => 'initializing',
+            ]);
+            $lockedPayment->update(['provider' => 'paystack', 'status' => 'pending']);
+
+            return ['authorization_url' => null, 'attempt' => $attempt];
+        }, attempts: 3);
+
+        if (is_string($attemptResult['authorization_url'])) {
+            return $attemptResult['authorization_url'];
         }
 
-        $attempt = $payment->attempts()->create([
-            'reference' => 'CC-'.Str::upper((string) Str::uuid()),
-            'status' => 'initializing',
-        ]);
-        $payment->update(['provider' => 'paystack', 'status' => 'pending']);
+        $attempt = $attemptResult['attempt'];
+        if (! $attempt instanceof PaymentAttempt) {
+            throw new RuntimeException('Paystack payment attempt could not be created.');
+        }
 
         try {
             $response = Http::baseUrl(rtrim((string) config('services.paystack.base_url'), '/'))

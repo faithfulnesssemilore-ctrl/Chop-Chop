@@ -40,6 +40,29 @@ class CartCheckoutTest extends TestCase
         ]);
     }
 
+    public function test_account_pages_show_the_authenticated_users_cart_quantity(): void
+    {
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+        $product = Product::factory()->create(['stock_quantity' => 5]);
+
+        $this->actingAs($customer)
+            ->postJson(route('cart.items.store'), [
+                'product_slug' => $product->slug,
+                'quantity' => 2,
+            ])
+            ->assertOk()
+            ->assertJsonPath('count', 2);
+
+        $this->get(route('account.addresses.index'))
+            ->assertOk()
+            ->assertSee('>2<', false);
+
+        $this->get(route('account.orders.index'))
+            ->assertOk()
+            ->assertSee('>2<', false);
+    }
+
     public function test_homepage_renders_active_products_from_the_database(): void
     {
         Product::factory()->create(['name' => 'Database Special']);

@@ -65,7 +65,7 @@
                             <strong>₦{{ number_format($cartTotalCents / 100, 2) }}</strong>
                         </div>
                         @if ($paystackConfigured)
-                            <p class="small text-secondary">Secure payment is processed by Paystack. Your order is confirmed after payment verification.</p>
+                            <p class="small text-secondary">Secure payment is processed by CHeckOut. Your order is confirmed after payment verification.</p>
                         @else
                             <p class="small text-danger" role="alert">Online payment setup is not complete yet. Checkout is temporarily unavailable.</p>
                         @endif

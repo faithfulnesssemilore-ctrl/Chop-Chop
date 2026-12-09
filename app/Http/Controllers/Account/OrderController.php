@@ -17,7 +17,6 @@ class OrderController extends Controller
 
         return view('pages.account-orders', [
             'orders' => $orders,
-            'cartItemCount' => 0,
         ]);
     }
 }

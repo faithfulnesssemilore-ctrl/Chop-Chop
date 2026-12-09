@@ -17,7 +17,6 @@ class AddressController extends Controller
 
         return view('pages.account-addresses', [
             'addresses' => $request->user()->addresses()->latest()->get(),
-            'cartItemCount' => 0,
         ]);
     }
 

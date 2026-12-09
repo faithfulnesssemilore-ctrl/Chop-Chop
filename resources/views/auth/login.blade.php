@@ -60,7 +60,10 @@
 
                     <div class="auth-divider"><span>or continue with</span></div>
 
-                    <a href="{{ route('google.redirect') }}" class="auth-google-button">Continue with Google</a>
+                    <a href="{{ route('google.redirect') }}" class="auth-google-button">
+                        <i class="fab fa-google" aria-hidden="true"></i>
+                        Continue with Google
+                    </a>
 
                     <p class="auth-switch">New to Chop Chop? <a href="{{ route('register') }}">Create an account</a></p>
                 </div>

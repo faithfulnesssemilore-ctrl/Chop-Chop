@@ -51,6 +51,7 @@ class ProductController extends Controller
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['price_cents'] = $this->moneyToMinorUnits((string) $data['price']);
         $data['is_active'] = (bool) ($data['is_active'] ?? false);
+        $data['show_on_showcase'] = (bool) ($data['show_on_showcase'] ?? false);
         $data['status'] = $data['is_active'] ? 'active' : 'draft';
         unset($data['price']);
 

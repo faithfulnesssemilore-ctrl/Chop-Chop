@@ -9,7 +9,9 @@ use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductImageController;
 use App\Http\Controllers\Admin\AdminProductVariantController;
+use App\Http\Controllers\Admin\AdminReservationController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\BulkProductImportController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\SecurityEventController;
@@ -83,7 +85,7 @@ Route::middleware(['auth', 'verified', 'account.active'])
             ->name('security.google.callback');
     });
 Route::post('/reservations', [ReservationController::class, 'store'])
-    ->middleware('throttle:10,1')
+    ->middleware(['auth', 'verified', 'account.active', 'throttle:10,1'])
     ->name('reservations.store');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:10,1')
@@ -121,12 +123,35 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
             ->only(['index', 'create', 'store', 'edit', 'update'])
             ->middleware('can:manage_products');
 
+        Route::get('/products/import', [BulkProductImportController::class, 'create'])
+            ->middleware('can:manage_products')
+            ->name('products.import');
+        Route::get('/products/import/products-template', [BulkProductImportController::class, 'productsTemplate'])
+            ->middleware('can:manage_products')
+            ->name('products.import.products-template');
+        Route::get('/products/import/images-template', [BulkProductImportController::class, 'imagesTemplate'])
+            ->middleware('can:manage_products')
+            ->name('products.import.images-template');
+        Route::post('/products/import/preview', [BulkProductImportController::class, 'preview'])
+            ->middleware(['can:manage_products', 'throttle:10,1'])
+            ->name('products.import.preview');
+        Route::post('/products/import', [BulkProductImportController::class, 'store'])
+            ->middleware(['can:manage_products', 'throttle:10,1'])
+            ->name('products.import.store');
+
         Route::post('/products/{product}/variants', [AdminProductVariantController::class, 'store'])
             ->middleware('can:manage_products')
             ->name('products.variants.store');
         Route::patch('/variants/{variant}', [AdminProductVariantController::class, 'update'])
             ->middleware('can:manage_products')
             ->name('variants.update');
+        Route::get('/reservations', [AdminReservationController::class, 'index'])
+            ->middleware('can:manage_reservations')
+            ->name('reservations.index');
+        Route::patch('/reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus'])
+            ->middleware('can:manage_reservations')
+            ->name('reservations.status');
+
         Route::get('/inventory', [AdminInventoryController::class, 'index'])
             ->middleware('can:manage_inventory')
             ->name('inventory.index');

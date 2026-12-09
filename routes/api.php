@@ -9,8 +9,10 @@ Route::get('/api/health', fn () => [
     'service' => 'chop-chop-storefront',
 ]);
 
-Route::post('/api/auth/register', [AuthApiController::class, 'register']);
-Route::post('/api/auth/login', [AuthApiController::class, 'login']);
+Route::post('/api/auth/register', [AuthApiController::class, 'register'])
+    ->middleware('throttle:10,1');
+Route::post('/api/auth/login', [AuthApiController::class, 'login'])
+    ->middleware('throttle:10,1');
 
 Route::middleware('auth')->group(function () {
     Route::get('/api/me', [AuthApiController::class, 'me']);

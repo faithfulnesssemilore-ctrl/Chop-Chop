@@ -47,6 +47,7 @@ class CreateNewUser implements CreatesNewUsers
             ]);
 
             $user->assignRole('customer');
+            $user->sendEmailVerificationNotification();
 
             if ($this->request->hasSession()) {
                 Cart::query()

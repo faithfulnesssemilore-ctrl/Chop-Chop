@@ -176,6 +176,10 @@ class GoogleController extends Controller
             ]);
         }
 
+        if ($request->hasSession()) {
+            $request->session()->put('pending_guest_cart_session_id', $request->session()->getId());
+        }
+
         Auth::login($user, true);
         $request->session()->regenerate();
 

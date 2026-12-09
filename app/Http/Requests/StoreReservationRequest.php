@@ -16,13 +16,13 @@ final class StoreReservationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:30'],
-            'email' => ['required', 'email', 'max:254'],
             'guests' => ['required', 'integer', 'between:1,12'],
             'date' => ['required', 'date', 'after_or_equal:today'],
             'time' => ['required', 'date_format:H:i'],
             'special_requests' => ['nullable', 'string', 'max:2000'],
+            'product_ids' => ['nullable', 'array', 'max:20'],
+            'product_ids.*' => ['integer', 'exists:products,id'],
         ];
     }
 }

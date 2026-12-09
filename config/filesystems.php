@@ -1,5 +1,7 @@
 <?php
 
+$publicDiskDriver = env('PUBLIC_DISK_DRIVER', 'local');
+
 return [
 
     /*
@@ -39,10 +41,18 @@ return [
         ],
 
         'public' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'driver' => $publicDiskDriver,
+            'root' => $publicDiskDriver === 'local' ? storage_path('app/public') : null,
+            'url' => $publicDiskDriver === 'local'
+                ? rtrim(env('APP_URL', 'http://localhost'), '/').'/storage'
+                : env('AWS_URL'),
             'visibility' => 'public',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION'),
+            'bucket' => env('AWS_BUCKET'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
         ],

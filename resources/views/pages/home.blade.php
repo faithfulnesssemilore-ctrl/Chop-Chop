@@ -264,53 +264,25 @@
                <h2 class="stitle">Let's See Our <span>Fast Food</span></h2>
                <div class="sline"></div>
             </div>
-            <div class="ggrid" data-aos="fade-up">
-               <button type="button" class="gitem"
-                  data-gi="0"
-                  data-gimg="{{ asset('assets/images/portfolio/work1.jpg') }}"
-                  data-gtitle="Gourmet Burgers"
-                  data-gdesc="Browse the dishes currently listed on the Chop Chop Naija menu."
-                  aria-label="View Gourmet Burgers gallery image">
-                  <img src="{{ asset('assets/images/portfolio/work1-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
-                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Gourmet Burgers</span></div>
-               </button>
-               <button type="button" class="gitem"
-                  data-gi="1"
-                  data-gimg="{{ asset('assets/images/portfolio/work2.jpg') }}"
-                  data-gtitle="Wood-Fired Pizza"
-                  data-gdesc="A pizza option from the current menu."
-                  aria-label="View Wood-Fired Pizza gallery image">
-                  <img src="{{ asset('assets/images/portfolio/work2-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
-                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Wood-Fired Pizza</span></div>
-               </button>
-               <button type="button" class="gitem"
-                  data-gi="2"
-                  data-gimg="{{ asset('assets/images/portfolio/work3.jpg') }}"
-                  data-gtitle="Crispy Fried Chicken"
-                  data-gdesc="Peppered chicken options are listed in the current menu."
-                  aria-label="View Crispy Fried Chicken gallery image">
-                  <img src="{{ asset('assets/images/portfolio/work3-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
-                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Crispy Fried Chicken</span></div>
-               </button>
-               <button type="button" class="gitem"
-                  data-gi="3"
-                  data-gimg="{{ asset('assets/images/portfolio/work4.jpg') }}"
-                  data-gtitle="Sweet Desserts"
-                  data-gdesc="Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries."
-                  aria-label="View Sweet Desserts gallery image">
-                  <img src="{{ asset('assets/images/portfolio/work4-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
-                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Sweet Desserts</span></div>
-               </button>
-               <button type="button" class="gitem"
-                  data-gi="4"
-                  data-gimg="{{ asset('assets/images/portfolio/work5.jpg') }}"
-                  data-gtitle="Fresh Wraps &amp; Rolls"
-                  data-gdesc="Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces."
-                  aria-label="View Fresh Wraps and Rolls gallery image">
-                  <img src="{{ asset('assets/images/portfolio/work5-thumb.jpg') }}" alt="" loading="lazy" decoding="async"/>
-                  <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> Fresh Wraps &amp; Rolls</span></div>
-               </button>
-            </div>
+            @if ($showcaseProducts->isNotEmpty())
+               <div class="ggrid" data-aos="fade-up">
+                  @foreach ($showcaseProducts as $index => $showcaseProduct)
+                     @php($showcaseTitle = $showcaseProduct->showcase_title ?: $showcaseProduct->name)
+                     @php($showcaseDescription = $showcaseProduct->showcase_description ?: $showcaseProduct->description)
+                     <button type="button" class="gitem"
+                        data-gi="{{ $index }}"
+                        data-gimg="{{ $showcaseProduct->imageUrl() }}"
+                        data-gtitle="{{ $showcaseTitle }}"
+                        data-gdesc="{{ $showcaseDescription }}"
+                        aria-label="View {{ $showcaseTitle }} in the food showcase">
+                        <img src="{{ $showcaseProduct->imageUrl() }}" alt="{{ $showcaseTitle }}" loading="lazy" decoding="async"/>
+                        <div class="gover" aria-hidden="true"><span><i class="fas fa-expand-alt"></i> {{ $showcaseTitle }}</span></div>
+                     </button>
+                  @endforeach
+               </div>
+            @else
+               <div class="text-center text-secondary py-4">Featured menu items will appear here once an admin selects them in Product management.</div>
+            @endif
          </div>
       </section>
       <!-- FIX 7 � GALLERY POPUP -->
@@ -548,9 +520,9 @@
                      <form method="POST" action="{{ route('reservations.store') }}">
                      @csrf
                      <div class="row g-3">
-                        <div class="col-sm-6"><label class="flbl" for="reservation-name">Full Name *</label><input id="reservation-name" name="name" type="text" class="fctrl" placeholder="John Doe" value="{{ old('name') }}" required/>@error('name')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror</div>
+                        <div class="col-sm-6"><label class="flbl" for="reservation-name">Full Name *</label><input id="reservation-name" name="name" type="text" class="fctrl" value="{{ old('name', auth()->user()?->name) }}" readonly required/></div>
                         <div class="col-sm-6"><label class="flbl" for="reservation-phone">Phone Number *</label><input id="reservation-phone" name="phone" type="tel" class="fctrl" placeholder="+234 800 000 0000" value="{{ old('phone') }}" required/>@error('phone')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror</div>
-                        <div class="col-sm-6"><label class="flbl" for="reservation-email">Email Address *</label><input id="reservation-email" name="email" type="email" class="fctrl" placeholder="you@email.com" value="{{ old('email') }}" required/>@error('email')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror</div>
+                        <div class="col-sm-6"><label class="flbl" for="reservation-email">Email Address *</label><input id="reservation-email" name="email" type="email" class="fctrl" value="{{ old('email', auth()->user()?->email) }}" readonly required/></div>
                         <div class="col-sm-6">
                            <label class="flbl" for="reservation-guests">Number of Guests *</label>
                            <select id="reservation-guests" name="guests" class="fctrl" required>
@@ -582,7 +554,23 @@
                            @error('time')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-12"><label class="flbl" for="reservation-requests">Special Requests</label><textarea id="reservation-requests" name="special_requests" class="fctrl" rows="3" placeholder="Allergies, dietary needs, special occasions...">{{ old('special_requests') }}</textarea>@error('special_requests')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror</div>
-                        <div class="col-12"><button type="submit" class="btn-red w-100 justify-content-center" id="resBtn"><i class="fas fa-calendar-check"></i>Confirm Reservation</button></div>
+                        @auth
+                           <div class="col-12">
+                              <p class="flbl mb-2">Optional menu selections</p>
+                              <div class="d-flex flex-wrap gap-2">
+                                 @foreach ($products->take(12) as $reservationProduct)
+                                    <label class="d-flex align-items-center gap-2" style="font-size:.82rem">
+                                       <input type="checkbox" name="product_ids[]" value="{{ $reservationProduct->id }}" @checked(in_array($reservationProduct->id, old('product_ids', [])))>
+                                       {{ $reservationProduct->name }}
+                                    </label>
+                                 @endforeach
+                              </div>
+                              @error('product_ids')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                           </div>
+                           <div class="col-12"><button type="submit" class="btn-red w-100 justify-content-center" id="resBtn"><i class="fas fa-calendar-check"></i>Confirm Reservation</button></div>
+                        @else
+                           <div class="col-12"><a href="{{ route('login') }}" class="btn-red w-100 justify-content-center"><i class="fas fa-user"></i>Sign in to make a reservation</a></div>
+                        @endauth
                      </div>
                      </form>
                   </div>

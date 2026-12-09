@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
+use App\Services\CartService;
 use App\Services\Payments\PaystackPaymentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -171,26 +172,6 @@ final class CartController extends Controller
 
     private function resolveCart(Request $request): Cart
     {
-        if ($request->user()) {
-            $cart = Cart::query()
-                ->where('user_id', $request->user()->id)
-                ->latest('id')
-                ->first();
-
-            if ($cart) {
-                return $cart;
-            }
-        }
-
-        $cart = Cart::firstOrCreate(
-            ['session_id' => $request->session()->getId()],
-            ['user_id' => $request->user()?->id],
-        );
-
-        if ($request->user() && $cart->user_id !== $request->user()->id) {
-            $cart->update(['user_id' => $request->user()->id]);
-        }
-
-        return $cart;
+        return app(CartService::class)->resolve($request);
     }
 }

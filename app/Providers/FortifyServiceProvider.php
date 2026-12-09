@@ -61,6 +61,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetPasswordView('auth.reset-password');
         Fortify::verifyEmailView('auth.verify-email');
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
+        Fortify::twoFactorChallengeView(fn () => view('auth.two-factor-challenge'));
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());

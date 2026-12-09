@@ -92,6 +92,9 @@
             @can('manage_orders')
                 <a class="admin-nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
             @endcan
+            @can('manage_reservations')
+                <a class="admin-nav-link {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}" href="{{ route('admin.reservations.index') }}"><i class="fa-solid fa-calendar-check"></i><span>Reservations</span></a>
+            @endcan
             @can('manage_inventory')
                 <a class="admin-nav-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
             @endcan

@@ -17,7 +17,6 @@ class WishlistController extends Controller
 
         return view('pages.account-wishlist', [
             'wishlistItems' => $request->user()->wishlistItems()->with('product')->latest('created_at')->paginate(12),
-            'cartItemCount' => 0,
         ]);
     }
 

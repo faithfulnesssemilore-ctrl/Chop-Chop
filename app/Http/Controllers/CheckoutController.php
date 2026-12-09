@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cart;
 use App\Models\InventoryReservation;
 use App\Models\Order;
+use App\Services\CartService;
 use App\Services\CheckoutService;
 use App\Services\Payments\PaystackPaymentService;
 use Illuminate\Http\RedirectResponse;
@@ -47,15 +47,7 @@ final class CheckoutController extends Controller
             ]));
         }
 
-        $cart = Cart::query()
-            ->when($request->user(), fn ($query) => $query->where('user_id', $request->user()->id))
-            ->when(! $request->user(), fn ($query) => $query->where('session_id', $request->session()->getId()))
-            ->latest('id')
-            ->first();
-
-        if (! $cart) {
-            $cart = Cart::query()->where('session_id', $request->session()->getId())->first();
-        }
+        $cart = app(CartService::class)->resolve($request);
 
         abort_if(! $cart, 404);
         $order = $checkout->handle($cart, $validated);
@@ -87,7 +79,6 @@ final class CheckoutController extends Controller
 
         return view('pages.order-confirmation', [
             'order' => $order->load(['items', 'payment.attempts']),
-            'cartItemCount' => 0,
             'showCustomerName' => $showCustomerName,
             'paystackConfigured' => $paystack->isConfigured(),
             'canRetryPayment' => $paystack->isConfigured()

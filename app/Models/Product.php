@@ -16,6 +16,7 @@ final class Product extends Model
     use HasFactory;
 
     protected $fillable = [
+        'product_code',
         'slug',
         'name',
         'category',
@@ -28,6 +29,10 @@ final class Product extends Model
         'prep_time_minutes',
         'average_rating',
         'review_count',
+        'show_on_showcase',
+        'showcase_priority',
+        'showcase_title',
+        'showcase_description',
     ];
 
     protected function casts(): array
@@ -39,6 +44,8 @@ final class Product extends Model
             'prep_time_minutes' => 'integer',
             'average_rating' => 'float',
             'review_count' => 'integer',
+            'show_on_showcase' => 'boolean',
+            'showcase_priority' => 'integer',
         ];
     }
 

@@ -158,11 +158,10 @@
                 return data;
             });
         }).then(function (data) {
-            var cartCount = document.getElementById('cartCount');
-            if (cartCount) {
+            document.querySelectorAll('.cart-count').forEach(function (cartCount) {
                 cartCount.textContent = data.count;
                 cartCount.closest('a')?.setAttribute('aria-label', 'Shopping cart, ' + data.count + ' ' + (data.count === 1 ? 'item' : 'items'));
-            }
+            });
             message.textContent = 'Added to your order.';
             button.disabled = false;
         }).catch(function (error) {

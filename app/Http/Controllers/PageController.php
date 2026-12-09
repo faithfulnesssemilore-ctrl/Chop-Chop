@@ -121,8 +121,15 @@ final class PageController extends Controller
             })
             ->values();
 
+        $showcaseProducts = $products
+            ->where('show_on_showcase', true)
+            ->sortBy('showcase_priority')
+            ->take(5)
+            ->values();
+
         return view('pages.home', [
             'products' => $products,
+            'showcaseProducts' => $showcaseProducts,
             'categories' => $categories,
             'cartItemCount' => $cart?->items->sum('quantity') ?? 0,
             'searchQuery' => $search,

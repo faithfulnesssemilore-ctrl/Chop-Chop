@@ -10,7 +10,10 @@
         <h1>Products</h1>
         <p class="admin-subtitle">Manage the products shown on your storefront.</p>
     </div>
-    <a class="admin-button" href="{{ route('admin.products.create') }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add product</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="admin-button secondary" href="{{ route('admin.products.import') }}"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Bulk import</a>
+        <a class="admin-button" href="{{ route('admin.products.create') }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add product</a>
+    </div>
 </section>
 
 <section class="admin-panel">
@@ -32,7 +35,9 @@
             <tbody>
                 @forelse ($products as $product)
                     <tr>
-                        <td><span class="d-inline-flex align-items-center gap-2"><img class="admin-product-thumb" src="{{ $product->imageUrl() }}" alt=""><strong>{{ $product->name }}</strong></span></td>
+                        <td>
+                            <span class="d-inline-flex align-items-center gap-2"><img class="admin-product-thumb" src="{{ $product->imageUrl() }}" alt=""><span><strong>{{ $product->name }}</strong>@if ($product->product_code)<small class="d-block text-secondary">{{ $product->product_code }}</small>@endif</span></span>
+                        </td>
                         <td>{{ $product->category }}</td>
                         @if ($product->variants->isNotEmpty())
                             <td>From ₦{{ number_format($product->variants->min('price_minor') / 100, 2) }}</td>

@@ -58,6 +58,13 @@
                         <button type="submit" class="store-button store-button-primary auth-submit">Create account <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                     </form>
 
+                    <div class="auth-divider"><span>or continue with</span></div>
+
+                    <a href="{{ route('google.redirect') }}" class="auth-google-button">
+                        <i class="fab fa-google" aria-hidden="true"></i>
+                        Sign up with Google
+                    </a>
+
                     <p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Sign in</a></p>
                 </div>
             </section>

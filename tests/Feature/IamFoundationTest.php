@@ -2,13 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\Cart;
+use App\Models\Product;
 use App\Models\User;
+use App\Notifications\EmailVerificationOtp;
 use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Laravel\Socialite\Contracts\Provider as SocialiteProvider;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as GoogleOAuthUser;
@@ -40,6 +44,24 @@ class IamFoundationTest extends TestCase
         $this->assertTrue($user->fresh()->hasRole('customer'));
     }
 
+    public function test_registration_sends_email_verification_otp_immediately(): void
+    {
+        Notification::fake();
+        $this->seed(RoleSeeder::class);
+
+        $this->post(route('register'), [
+            'name' => 'Ada Customer',
+            'email' => 'ada.registration@example.test',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+        ])
+            ->assertRedirect();
+
+        $user = User::query()->where('email', 'ada.registration@example.test')->firstOrFail();
+        Notification::assertSentTo($user, EmailVerificationOtp::class);
+        $this->assertTrue(Cache::has('email-verification-otp:'.$user->id));
+    }
+
     public function test_google_oauth_redirect_route_exists(): void
     {
         $response = $this->get('/auth/google/redirect');
@@ -66,6 +88,40 @@ class IamFoundationTest extends TestCase
         $this->assertDatabaseMissing('user_identities', [
             'provider' => 'google',
             'provider_subject' => 'google-subject-1',
+        ]);
+    }
+
+    public function test_google_sign_in_attaches_the_guest_cart_to_the_new_customer(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $product = Product::factory()->create();
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 2,
+        ])->assertOk();
+        $cart = Cart::query()->firstOrFail();
+
+        $googleUser = GoogleOAuthUser::fake([
+            'id' => 'google-subject-cart',
+            'email' => 'google.cart@example.test',
+            'name' => 'Google Cart Customer',
+            'email_verified' => true,
+        ]);
+        $provider = \Mockery::mock(SocialiteProvider::class);
+        $provider->shouldReceive('user')->once()->andReturn($googleUser);
+        Socialite::shouldReceive('driver')->once()->with('google')->andReturn($provider);
+
+        $this->withCookie(config('session.cookie'), $cart->session_id)
+            ->get(route('google.callback'))
+            ->assertRedirect('/');
+
+        $user = User::query()->where('email', 'google.cart@example.test')->firstOrFail();
+        $this->assertAuthenticatedAs($user);
+        $this->assertSame($user->id, $cart->fresh()->user_id);
+        $this->assertDatabaseHas('cart_items', [
+            'cart_id' => $cart->id,
+            'product_id' => $product->id,
+            'quantity' => 2,
         ]);
     }
 
@@ -197,6 +253,14 @@ class IamFoundationTest extends TestCase
             ->assertDontSee(route('admin.login'));
     }
 
+    public function test_register_page_offers_google_sign_up(): void
+    {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Sign up with Google')
+            ->assertSee(route('google.redirect'));
+    }
+
     public function test_guest_visiting_admin_dashboard_is_redirected_to_staff_login(): void
     {
         $this->get(route('admin.dashboard'))
@@ -236,6 +300,30 @@ class IamFoundationTest extends TestCase
             $this->assertAuthenticatedAs($user);
             auth()->logout();
         }
+    }
+
+    public function test_privileged_login_renders_the_two_factor_challenge(): void
+    {
+        $this->seed(RoleSeeder::class);
+
+        $superAdmin = User::factory()->create(['password' => 'Password123!']);
+        $superAdmin->forceFill([
+            'two_factor_secret' => Crypt::encryptString('JBSWY3DPEHPK3PXP'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+        $superAdmin->assignRole('super_admin');
+
+        $this->get(route('admin.login'));
+        $this->post(route('login'), [
+            'email' => $superAdmin->email,
+            'password' => 'Password123!',
+        ])->assertRedirect(route('two-factor.login'));
+
+        $this->get(route('two-factor.login'))
+            ->assertOk()
+            ->assertSee('Staff verification')
+            ->assertSee('name="code"', false)
+            ->assertSee('name="recovery_code"', false);
     }
 
     public function test_admin_without_confirmed_mfa_is_redirected_to_security_setup(): void
