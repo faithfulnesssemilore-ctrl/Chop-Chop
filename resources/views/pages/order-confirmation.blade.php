@@ -52,7 +52,10 @@
             <strong>₦{{ number_format($order->total_cents / 100, 2) }}</strong>
         </div>
 
-        <a class="btn-red mt-3" href="{{ route('home') }}"><i class="fas fa-utensils" aria-hidden="true"></i>Return to menu</a>
+        @if ($order->payment->status === 'paid')
+            <a class="btn-red mt-3" href="{{ route('orders.receipt.download', $order) }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>Download receipt</a>
+        @endif
+        <a class="btn-red mt-3 ms-2" href="{{ route('home') }}"><i class="fas fa-utensils" aria-hidden="true"></i>Return to menu</a>
     </div>
 </section>
 @endsection

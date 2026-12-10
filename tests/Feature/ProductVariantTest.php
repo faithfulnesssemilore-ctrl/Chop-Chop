@@ -157,6 +157,7 @@ class ProductVariantTest extends TestCase
             'is_active' => true,
             'is_default' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 5]);
 
         $this->actingAs($admin)
             ->get(route('admin.products.edit', $product))

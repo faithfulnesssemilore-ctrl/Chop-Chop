@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Promotion;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -126,7 +127,126 @@ class CartCheckoutTest extends TestCase
         $this->assertDatabaseCount('cart_items', 0);
     }
 
-    public function test_checkout_decrements_stock_and_creates_pending_order_and_payment(): void
+    public function test_checkout_applies_fixed_promotion_to_server_total_and_payment(): void
+    {
+        $promotion = Promotion::query()->create([
+            'code' => 'SAVE500',
+            'name' => 'Save 500',
+            'type' => 'fixed',
+            'value' => 500,
+            'minimum_order_cents' => 1000,
+            'is_active' => true,
+        ]);
+        $product = Product::factory()->create(['price_cents' => 1299, 'stock_quantity' => 3]);
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 1,
+        ])->assertOk();
+        $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
+
+        $this->post(route('checkout.store'), $this->checkoutData() + [
+            'promotion_code' => 'SAVE500',
+        ])->assertRedirect('https://checkout.paystack.com/test-authorization');
+
+        $this->assertDatabaseHas('orders', [
+            'promotion_id' => $promotion->id,
+            'promotion_code' => 'SAVE500',
+            'subtotal_cents' => 1299,
+            'discount_cents' => 500,
+            'total_cents' => 799,
+        ]);
+        $this->assertDatabaseHas('payments', ['amount_cents' => 799]);
+        $this->assertDatabaseHas('promotion_redemptions', [
+            'promotion_id' => $promotion->id,
+            'discount_cents' => 500,
+        ]);
+        $this->assertSame(1, $promotion->fresh()->used_count);
+    }
+
+    public function test_guest_can_apply_and_remove_a_promotion_from_the_cart(): void
+    {
+        Promotion::query()->create([
+            'code' => 'CARTSAVE',
+            'name' => 'Cart discount',
+            'type' => 'fixed',
+            'value' => 500,
+            'minimum_order_cents' => 0,
+            'is_active' => true,
+        ]);
+        $product = Product::factory()->create(['price_cents' => 2500, 'stock_quantity' => 3]);
+
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 1,
+        ])->assertOk();
+        $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+
+        $this->post(route('cart.promotion.apply'), ['promotion_code' => 'CARTSAVE'])
+            ->assertRedirect(route('cart.show'));
+
+        $this->get(route('cart.show'))
+            ->assertOk()
+            ->assertSee('CARTSAVE')
+            ->assertSee('₦20.00');
+
+        $this->delete(route('cart.promotion.remove'))
+            ->assertRedirect(route('cart.show'));
+
+        $this->get(route('cart.show'))
+            ->assertOk()
+            ->assertDontSee('CARTSAVE');
+    }
+
+    public function test_percentage_promotion_applies_maximum_discount_cap(): void
+    {
+        Promotion::query()->create([
+            'code' => 'SALE20',
+            'name' => 'Twenty percent',
+            'type' => 'percentage',
+            'value' => 20,
+            'maximum_discount_cents' => 200,
+            'is_active' => true,
+        ]);
+        $product = Product::factory()->create(['price_cents' => 1299, 'stock_quantity' => 3]);
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 1,
+        ])->assertOk();
+        $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
+
+        $this->post(route('checkout.store'), $this->checkoutData() + [
+            'promotion_code' => 'SALE20',
+        ])->assertRedirect('https://checkout.paystack.com/test-authorization');
+
+        $this->assertDatabaseHas('orders', [
+            'subtotal_cents' => 1299,
+            'discount_cents' => 200,
+            'total_cents' => 1099,
+        ]);
+    }
+
+    public function test_checkout_rejects_invalid_promotion_without_changing_cart_or_stock(): void
+    {
+        $product = Product::factory()->create(['price_cents' => 1299, 'stock_quantity' => 3]);
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 1,
+        ])->assertOk();
+        $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
+
+        $this->post(route('checkout.store'), $this->checkoutData() + [
+            'promotion_code' => 'NOTREAL',
+        ])->assertSessionHasErrors('promotion_code');
+
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('cart_items', 1);
+        $this->assertSame(3, $product->fresh()->stock_quantity);
+    }
+
+    public function test_checkout_keeps_on_hand_stock_unchanged_before_payment_confirmation(): void
     {
         $product = Product::factory()->create([
             'price_cents' => 1299,
@@ -142,11 +262,40 @@ class CartCheckoutTest extends TestCase
         $response = $this->post(route('checkout.store'), $this->checkoutData());
 
         $response->assertRedirect('https://checkout.paystack.com/test-authorization');
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 1]);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 3]);
         $this->assertDatabaseHas('orders', ['total_cents' => 2598, 'status' => 'payment_pending']);
         $this->assertDatabaseHas('payments', ['amount_cents' => 2598, 'status' => 'pending']);
-        $this->assertDatabaseCount('order_items', 1);
+        $this->assertDatabaseHas('order_items', [
+            'product_id' => $product->id,
+            'stock_deducted' => false,
+        ]);
         $this->assertDatabaseCount('cart_items', 0);
+    }
+
+    public function test_pending_legacy_order_holds_checkout_capacity_without_decrementing_stock(): void
+    {
+        $product = Product::factory()->create(['stock_quantity' => 3]);
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 2,
+        ])->assertOk();
+        $this->withCookie(config('session.cookie'), Cart::query()->firstOrFail()->session_id);
+        $this->enablePaystack();
+
+        $this->post(route('checkout.store'), $this->checkoutData())->assertRedirect();
+
+        $this->postJson(route('cart.items.store'), [
+            'product_slug' => $product->slug,
+            'quantity' => 2,
+        ])->assertOk();
+
+        $this->from(route('cart.show'))
+            ->post(route('checkout.store'), $this->checkoutData())
+            ->assertRedirect(route('cart.show'))
+            ->assertSessionHasErrors('cart');
+
+        $this->assertSame(3, $product->fresh()->stock_quantity);
+        $this->assertDatabaseCount('orders', 1);
     }
 
     public function test_guest_can_reopen_order_reference_without_exposing_contact_details(): void
@@ -267,7 +416,7 @@ class CartCheckoutTest extends TestCase
         $secondResponse->assertRedirect($firstResponse->headers->get('Location'));
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseCount('payments', 1);
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 2]);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 3]);
     }
 
     public function test_checkout_keeps_cart_and_stock_when_inventory_is_no_longer_sufficient(): void
@@ -347,6 +496,7 @@ class CartCheckoutTest extends TestCase
             'is_active' => true,
             'is_default' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 3]);
 
         $this->postJson(route('cart.items.store'), [
             'product_slug' => $product->slug,
@@ -382,6 +532,7 @@ class CartCheckoutTest extends TestCase
             'is_active' => true,
             'is_default' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 3]);
 
         $this->postJson(route('cart.items.store'), [
             'product_slug' => $product->slug,

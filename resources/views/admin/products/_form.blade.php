@@ -56,24 +56,6 @@
                     @error('image')<span class="admin-field-error">{{ $message }}</span>@enderror
                 </div>
                 <div class="admin-field full">
-                    <label class="d-flex align-items-center gap-2" for="show_on_showcase">
-                        <input id="show_on_showcase" name="show_on_showcase" type="checkbox" value="1" @checked(old('show_on_showcase', $product?->show_on_showcase ?? false)) style="width:auto;min-height:auto">
-                        Feature this product in the Food Showcase
-                    </label>
-                </div>
-                <div class="admin-field">
-                    <label for="showcase_priority">Showcase priority</label>
-                    <input id="showcase_priority" name="showcase_priority" type="number" min="1" max="9999" value="{{ old('showcase_priority', $product?->showcase_priority ?? 100) }}">
-                </div>
-                <div class="admin-field">
-                    <label for="showcase_title">Showcase title</label>
-                    <input id="showcase_title" name="showcase_title" maxlength="255" value="{{ old('showcase_title', $product?->showcase_title) }}" placeholder="Defaults to the product name">
-                </div>
-                <div class="admin-field full">
-                    <label for="showcase_description">Showcase description</label>
-                    <textarea id="showcase_description" name="showcase_description" maxlength="1000" rows="3">{{ old('showcase_description', $product?->showcase_description) }}</textarea>
-                </div>
-                <div class="admin-field full">
                     <label class="d-flex align-items-center gap-2" for="is_active">
                         <input id="is_active" name="is_active" type="checkbox" value="1" @checked(old('is_active', $product?->is_active ?? true)) style="width:auto;min-height:auto">
                         Show this product on the storefront

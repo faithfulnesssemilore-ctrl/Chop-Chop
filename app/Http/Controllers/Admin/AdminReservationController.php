@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
+use App\Notifications\ReservationStatusChanged;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -47,6 +48,10 @@ class AdminReservationController extends Controller
             'cancelled_at' => in_array($validated['status'], ['cancelled', 'rejected'], true) ? now() : $reservation->cancelled_at,
             'rejection_reason' => trim((string) ($validated['rejection_reason'] ?? '')) ?: null,
         ]);
+
+        if ($reservation->user_id !== null) {
+            $reservation->user()->first()?->notify(new ReservationStatusChanged($reservation->refresh()));
+        }
 
         return back()->with('status', 'Reservation status updated.');
     }

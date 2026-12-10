@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Notifications\EmailVerificationOtp;
+use App\Notifications\PasswordResetNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -72,6 +73,11 @@ class User extends Authenticatable implements MustVerifyEmail
         ], now()->addMinutes(10));
 
         $this->notify(new EmailVerificationOtp($code));
+    }
+
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        $this->notify(new PasswordResetNotification((string) $token));
     }
 
     public function orders(): HasMany

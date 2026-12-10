@@ -46,10 +46,6 @@ class SaveProductRequest extends FormRequest
             'stock_quantity' => [$priceRequirement, 'integer', 'min:0', 'max:4294967295'],
             'is_active' => ['nullable', 'boolean'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'show_on_showcase' => ['nullable', 'boolean'],
-            'showcase_priority' => ['nullable', 'integer', 'min:1', 'max:9999'],
-            'showcase_title' => ['nullable', 'string', 'max:255'],
-            'showcase_description' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

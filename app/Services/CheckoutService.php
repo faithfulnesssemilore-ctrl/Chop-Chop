@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Cart;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Services\Inventory\InventoryService;
 use Illuminate\Database\QueryException;
@@ -13,7 +14,10 @@ use Illuminate\Validation\ValidationException;
 
 final class CheckoutService
 {
-    public function __construct(private readonly InventoryService $inventoryService) {}
+    public function __construct(
+        private readonly InventoryService $inventoryService,
+        private readonly PromotionService $promotionService,
+    ) {}
 
     /** @param array{ idempotency_key: string, customer_name: string, customer_email: string, customer_phone: string, delivery_address: string } $data */
     public function handle(Cart $cart, array $data): Order
@@ -54,13 +58,15 @@ final class CheckoutService
                             ]);
                         }
 
-                        $decremented = Product::query()
-                            ->whereKey($product->id)
-                            ->where('is_active', true)
-                            ->where('stock_quantity', '>=', $item->quantity)
-                            ->decrement('stock_quantity', $item->quantity);
+                        $lockedProduct = Product::query()->whereKey($product->id)->lockForUpdate()->firstOrFail();
+                        $pendingQuantity = OrderItem::query()
+                            ->where('product_id', $product->id)
+                            ->whereNull('variant_id')
+                            ->where('stock_deducted', false)
+                            ->whereHas('order', fn ($query) => $query->where('status', 'payment_pending'))
+                            ->sum('quantity');
 
-                        if ($decremented !== 1) {
+                        if ($lockedProduct->stock_quantity - $pendingQuantity < $item->quantity) {
                             throw ValidationException::withMessages([
                                 'cart' => "{$product->name} no longer has enough stock. Please review your cart.",
                             ]);
@@ -98,8 +104,14 @@ final class CheckoutService
                         'quantity' => $item->quantity,
                         'unit_price_cents' => $unitPriceCents,
                         'line_total_cents' => $lineTotal,
+                        'stock_deducted' => $item->variant_id !== null,
                     ];
                 }
+
+                $promotionResult = $this->promotionService->calculate(
+                    $lockedCart,
+                    isset($data['promotion_code']) ? (string) $data['promotion_code'] : null,
+                );
 
                 $order = Order::query()->create([
                     'user_id' => auth()->id(),
@@ -111,10 +123,22 @@ final class CheckoutService
                     'customer_phone' => $data['customer_phone'],
                     'delivery_address' => $data['delivery_address'],
                     'status' => 'payment_pending',
-                    'total_cents' => $totalCents,
+                    'promotion_id' => $promotionResult['promotion']?->id,
+                    'promotion_code' => $promotionResult['promotion']?->code,
+                    'subtotal_cents' => $promotionResult['subtotal_cents'],
+                    'discount_cents' => $promotionResult['discount_cents'],
+                    'total_cents' => $promotionResult['total_cents'],
                 ]);
 
                 $order->items()->createMany($orderItems);
+
+                if ($promotionResult['promotion'] !== null) {
+                    $this->promotionService->redeem(
+                        $promotionResult['promotion'],
+                        $order->id,
+                        $promotionResult['discount_cents'],
+                    );
+                }
 
                 $this->inventoryService->reserve(
                     $reservationItems,
@@ -124,7 +148,7 @@ final class CheckoutService
 
                 $order->payment()->create([
                     'idempotency_key' => hash('sha256', 'payment:'.$data['idempotency_key']),
-                    'amount_cents' => $totalCents,
+                    'amount_cents' => $promotionResult['total_cents'],
                     'status' => 'pending',
                 ]);
 

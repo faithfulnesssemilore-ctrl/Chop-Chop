@@ -142,6 +142,7 @@ class InventoryReservationTest extends TestCase
             'is_active' => true,
             'is_default' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 2]);
 
         $this->postJson(route('cart.items.store'), [
             'product_slug' => $product->slug,
@@ -232,13 +233,16 @@ class InventoryReservationTest extends TestCase
     {
         $product = Product::factory()->create(['stock_quantity' => $stock]);
 
-        return $product->variants()->create([
+        $variant = $product->variants()->create([
             'sku' => 'INV-'.fake()->unique()->numerify('####'),
             'title' => 'Inventory variant',
             'attributes' => ['size' => 'Medium'],
             'price_minor' => 1000,
             'is_active' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => $stock]);
+
+        return $variant;
     }
 
     private function createConfirmedMfaAdmin(): User

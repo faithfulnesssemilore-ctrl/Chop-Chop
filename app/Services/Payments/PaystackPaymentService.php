@@ -2,22 +2,31 @@
 
 namespace App\Services\Payments;
 
+use App\Mail\ReceiptGenerated;
 use App\Models\InventoryReservation;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\Payment;
 use App\Models\PaymentAttempt;
+use App\Models\User;
+use App\Notifications\OperationalAlert;
+use App\Notifications\OrderStatusChanged;
 use App\Services\Inventory\InventoryService;
+use App\Services\ReceiptService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class PaystackPaymentService
 {
-    public function __construct(private readonly InventoryService $inventory) {}
+    public function __construct(
+        private readonly InventoryService $inventory,
+        private readonly ReceiptService $receipts,
+    ) {}
 
     public function isConfigured(): bool
     {
@@ -169,13 +178,13 @@ class PaystackPaymentService
         }
 
         try {
-            return DB::transaction(function () use ($attempt, $transaction): bool {
+            $settlement = DB::transaction(function () use ($attempt, $transaction): array {
                 $lockedAttempt = PaymentAttempt::query()->whereKey($attempt->id)->lockForUpdate()->firstOrFail();
                 $lockedPayment = Payment::query()->whereKey($lockedAttempt->payment_id)->lockForUpdate()->firstOrFail();
                 $order = Order::query()->whereKey($lockedPayment->order_id)->lockForUpdate()->firstOrFail();
 
                 if ($lockedPayment->status === 'paid') {
-                    return true;
+                    return ['settled' => false, 'order' => null, 'amount_cents' => null, 'status' => null];
                 }
 
                 $reservation = InventoryReservation::query()
@@ -183,8 +192,14 @@ class PaystackPaymentService
                     ->lockForUpdate()
                     ->first();
                 $nextOrderStatus = 'paid';
+                $inventoryReviewReason = 'Payment was verified after the inventory reservation expired; manual inventory review is required.';
 
                 if ($reservation?->status === 'active') {
+                    if (! $this->inventory->confirmLegacyProductStock($order)) {
+                        $nextOrderStatus = 'paid_inventory_review';
+                        $inventoryReviewReason = 'Payment was verified, but legacy product stock is insufficient; manual inventory review is required.';
+                    }
+
                     $this->inventory->confirm($reservation->id);
                 } else {
                     $nextOrderStatus = 'paid_inventory_review';
@@ -209,7 +224,7 @@ class PaystackPaymentService
                         'to_status' => $nextOrderStatus,
                         'actor_id' => null,
                         'reason' => $nextOrderStatus === 'paid_inventory_review'
-                            ? 'Payment was verified after the inventory reservation expired; manual inventory review is required.'
+                            ? $inventoryReviewReason
                             : 'Paystack payment verified.',
                     ]);
                     $order->update(['status' => $nextOrderStatus]);
@@ -220,8 +235,40 @@ class PaystackPaymentService
                     ->where('status', 'pending')
                     ->update(['status' => 'superseded']);
 
-                return true;
+                return [
+                    'settled' => true,
+                    'order' => $order->refresh(),
+                    'amount_cents' => $lockedPayment->amount_cents,
+                    'status' => $nextOrderStatus,
+                ];
             }, attempts: 3);
+
+            if ($settlement['settled']) {
+                /** @var Order $order */
+                $order = $settlement['order'];
+
+                if ($order->user_id !== null) {
+                    $order->user()->first()?->notify(new OrderStatusChanged($order, (string) $settlement['status']));
+                }
+
+                try {
+                    $receipt = $this->receipts->ensureForPaidOrder($order);
+                    Mail::to($order->customer_email)->send(new ReceiptGenerated($receipt));
+                    $receipt->update(['emailed_at' => now()]);
+                } catch (\Throwable $exception) {
+                    report($exception);
+                }
+
+                foreach (User::role(['admin', 'super_admin'])->where('status', 'active')->get() as $admin) {
+                    $admin->notify(new OperationalAlert(
+                        'Order payment received',
+                        'Order '.$order->uuid.' was paid successfully for ₦'.number_format(((int) $settlement['amount_cents']) / 100, 2).'.',
+                        route('admin.orders.show', ['order' => $order->id]),
+                    ));
+                }
+            }
+
+            return true;
         } catch (QueryException $exception) {
             throw $exception;
         }

@@ -20,11 +20,19 @@ final class Order extends Model
         'delivery_address',
         'status',
         'total_cents',
+        'promotion_id',
+        'promotion_code',
+        'subtotal_cents',
+        'discount_cents',
     ];
 
     protected function casts(): array
     {
-        return ['total_cents' => 'integer'];
+        return [
+            'total_cents' => 'integer',
+            'subtotal_cents' => 'integer',
+            'discount_cents' => 'integer',
+        ];
     }
 
     public function user(): BelongsTo
@@ -40,6 +48,11 @@ final class Order extends Model
     public function statusHistories(): HasMany
     {
         return $this->hasMany(OrderStatusHistory::class)->latest('created_at');
+    }
+
+    public function receipt(): HasOne
+    {
+        return $this->hasOne(Receipt::class);
     }
 
     public function payment(): HasOne

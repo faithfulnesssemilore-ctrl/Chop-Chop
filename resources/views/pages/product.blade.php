@@ -3,6 +3,19 @@
 @section('title', $product->name.' | Chop Chop Naija')
 
 @section('content')
+@php
+    $galleryMedia = $product->images
+        ->filter(fn ($media): bool => $media->variant_id === null || (int) $media->variant_id === $defaultVariant?->id)
+        ->sortBy(fn ($media): int => (int) $media->variant_id === $defaultVariant?->id ? 0 : 1)
+        ->values();
+    $initialMedia = $galleryMedia->first();
+    $initialIsVideo = $initialMedia?->media_type === 'video';
+    $initialVideoMimeType = match (strtolower(pathinfo($initialMedia?->path ?? '', PATHINFO_EXTENSION))) {
+        'webm' => 'video/webm',
+        'mov' => 'video/quicktime',
+        default => 'video/mp4',
+    };
+@endphp
 <section class="pdp-page">
     <div class="container py-4 py-lg-5">
         <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
@@ -16,19 +29,44 @@
         <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-7">
                 <div class="pdp-gallery">
-                    <img id="pdp-main-image" src="{{ $product->images->first()?->url() ?? $product->imageUrl() }}" alt="{{ $product->name }}" class="pdp-main-image">
+                    @if ($initialIsVideo)
+                        <video id="pdp-main-video" class="pdp-main-image" controls playsinline preload="metadata">
+                            <source src="{{ $initialMedia->url() }}" type="{{ $initialVideoMimeType }}">
+                        </video>
+                        <img id="pdp-main-image" src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="pdp-main-image" hidden>
+                    @else
+                        <img id="pdp-main-image" src="{{ $initialMedia?->url() ?? $product->imageUrl() }}" alt="{{ $product->name }}" class="pdp-main-image">
+                        <video id="pdp-main-video" class="pdp-main-image" controls playsinline preload="metadata" hidden></video>
+                    @endif
                     <span class="pdp-badge"><i class="fas fa-utensils" aria-hidden="true"></i> Chop Chop Naija</span>
                 </div>
                 <div class="pdp-thumbnails">
-                    @foreach ($product->images as $index => $media)
-                        @if ($media->media_type === 'image')
-                            <button type="button" class="pdp-thumb {{ $index === 0 ? 'active' : '' }}" data-image="{{ $media->url() }}" aria-label="View {{ $media->alt_text ?: $product->name }}">
+                    @foreach ($product->images as $media)
+                        @php
+                            $mediaMimeType = match (strtolower(pathinfo($media->path, PATHINFO_EXTENSION))) {
+                                'webm' => 'video/webm',
+                                'mov' => 'video/quicktime',
+                                default => 'video/mp4',
+                            };
+                            $isVisibleMedia = $media->variant_id === null || (int) $media->variant_id === $defaultVariant?->id;
+                        @endphp
+                        <button type="button"
+                                class="pdp-thumb {{ $initialMedia?->id === $media->id ? 'active' : '' }}"
+                                data-media-type="{{ $media->media_type }}"
+                                data-media-url="{{ $media->url() }}"
+                                data-media-mime="{{ $mediaMimeType }}"
+                                data-variant-id="{{ $media->variant_id ?? '' }}"
+                                aria-label="View {{ $media->alt_text ?: ($media->media_type === 'video' ? 'video' : $product->name) }}"
+                                @if (! $isVisibleMedia) hidden @endif>
+                            @if ($media->media_type === 'image')
                                 <img src="{{ $media->url() }}" alt="{{ $media->alt_text ?: '' }}">
-                            </button>
-                        @endif
+                            @else
+                                <span class="pdp-thumb-video"><i class="fas fa-circle-play" aria-hidden="true"></i> Video</span>
+                            @endif
+                        </button>
                     @endforeach
-                    @if ($product->images->isEmpty())
-                        <button type="button" class="pdp-thumb active" data-image="{{ $product->imageUrl() }}" aria-label="View main product image">
+                    @if ($galleryMedia->isEmpty())
+                        <button type="button" class="pdp-thumb active" data-media-type="image" data-media-url="{{ $product->imageUrl() }}" data-variant-id="" aria-label="View main product image">
                             <img src="{{ $product->imageUrl() }}" alt="">
                         </button>
                     @endif

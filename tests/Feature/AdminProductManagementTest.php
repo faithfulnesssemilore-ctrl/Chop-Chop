@@ -6,7 +6,6 @@ use App\Models\Inventory;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
-use App\Services\Admin\BulkProductImportService;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -79,6 +78,16 @@ class AdminProductManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Validate and preview')
             ->assertSee(route('admin.products.import.products-template'), false);
+    }
+
+    public function test_admin_with_reservation_permission_can_open_reservations(): void
+    {
+        $admin = $this->createConfirmedMfaAdmin();
+
+        $this->actingAs($admin)
+            ->get(route('admin.reservations.index'))
+            ->assertOk()
+            ->assertSee('Reservations');
     }
 
     public function test_customer_cannot_access_bulk_product_import(): void
@@ -211,27 +220,6 @@ class AdminProductManagementTest extends TestCase
         }
 
         $this->assertDatabaseCount('products', 0);
-    }
-
-    public function test_standard_s3_public_storage_is_accepted_without_custom_endpoint(): void
-    {
-        $importer = app(BulkProductImportService::class);
-        config([
-            'filesystems.disks.public.driver' => 's3',
-            'filesystems.disks.public.bucket' => 'chop-chop-public',
-            'filesystems.disks.public.url' => 'https://chop-chop-public.s3.amazonaws.com',
-            'filesystems.disks.public.endpoint' => null,
-            'filesystems.disks.public.key' => 'test-key',
-            'filesystems.disks.public.secret' => 'test-secret',
-            'filesystems.disks.public.region' => 'us-east-1',
-        ]);
-        $this->app->detectEnvironment(static fn (): string => 'production');
-
-        try {
-            $this->assertTrue($importer->persistentStorageAvailable());
-        } finally {
-            $this->app->detectEnvironment(static fn (): string => 'testing');
-        }
     }
 
     public function test_dashboard_uses_paid_at_and_shows_actionable_daily_metrics(): void
@@ -412,34 +400,6 @@ class AdminProductManagementTest extends TestCase
         $this->get(route('home'))->assertSee('Admin-created pepper soup');
     }
 
-    public function test_admin_can_feature_an_active_product_in_the_food_showcase(): void
-    {
-        $admin = $this->createConfirmedMfaAdmin();
-
-        $this->actingAs($admin)
-            ->post(route('admin.products.store'), [
-                'name' => 'Showcase Jollof',
-                'category' => 'Nigerian',
-                'description' => 'Jollof selected for the homepage showcase.',
-                'price' => '3500.00',
-                'stock_quantity' => 8,
-                'is_active' => '1',
-                'show_on_showcase' => '1',
-                'showcase_priority' => '10',
-                'showcase_title' => 'Signature Jollof',
-                'showcase_description' => 'Our featured party rice.',
-            ])
-            ->assertRedirect(route('admin.products.index'));
-
-        $product = Product::query()->where('name', 'Showcase Jollof')->firstOrFail();
-        $this->assertTrue($product->show_on_showcase);
-        $this->assertSame(10, $product->showcase_priority);
-
-        $this->get(route('home'))
-            ->assertSee('Signature Jollof')
-            ->assertSee('Our featured party rice.');
-    }
-
     public function test_admin_can_upload_a_product_image(): void
     {
         Storage::fake('public');
@@ -462,6 +422,120 @@ class AdminProductManagementTest extends TestCase
         $this->assertStringStartsWith('products/', $product->image_path);
         Storage::disk('public')->assertExists($product->image_path);
         $this->assertSame(Storage::disk('public')->url($product->image_path), $product->imageUrl());
+    }
+
+    public function test_admin_can_upload_and_display_product_video(): void
+    {
+        Storage::fake('public');
+        $admin = $this->createConfirmedMfaAdmin();
+        $product = Product::factory()->create([
+            'is_active' => true,
+            'status' => 'active',
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.products.images.store', $product), [
+                'media_type' => 'video',
+                'file' => UploadedFile::fake()->create('dish.mp4', 100, 'video/mp4'),
+                'alt_text' => 'Dish preparation video',
+            ])
+            ->assertRedirect();
+
+        $media = $product->images()->firstOrFail();
+        Storage::disk('public')->assertExists($media->path);
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('<video', false)
+            ->assertSee($media->url(), false);
+    }
+
+    public function test_production_product_media_upload_requires_persistent_public_storage(): void
+    {
+        Storage::fake('public');
+        config(['filesystems.disks.public.driver' => 'local']);
+        $this->app->detectEnvironment(static fn (): string => 'production');
+        $admin = $this->createConfirmedMfaAdmin();
+        $product = Product::factory()->create();
+
+        try {
+            $this->actingAs($admin)
+                ->withoutMiddleware(PreventRequestForgery::class)
+                ->post(route('admin.products.images.store', $product), [
+                    'media_type' => 'video',
+                    'file' => UploadedFile::fake()->create('dish.mp4', 100, 'video/mp4'),
+                    'alt_text' => 'Dish preparation video',
+                ])
+                ->assertStatus(503);
+        } finally {
+            $this->app->detectEnvironment(static fn (): string => 'testing');
+        }
+
+        $this->assertDatabaseCount('product_images', 0);
+    }
+
+    public function test_admin_variant_stock_is_transferred_once_instead_of_duplicated(): void
+    {
+        $admin = $this->createConfirmedMfaAdmin();
+        $product = Product::factory()->create([
+            'stock_quantity' => 12,
+            'is_active' => true,
+            'status' => 'active',
+        ]);
+
+        $this->actingAs($admin)->post(route('admin.products.variants.store', $product), [
+            'sku' => 'STOCK-TRANSFER-SMALL',
+            'title' => 'Small',
+            'attributes' => ['size' => 'Small'],
+            'price' => '10.00',
+            'is_active' => '1',
+        ])->assertRedirect();
+
+        $firstVariant = $product->variants()->where('sku', 'STOCK-TRANSFER-SMALL')->firstOrFail();
+        $this->assertSame(12, $firstVariant->inventory->quantity_on_hand);
+        $this->assertSame(0, $product->fresh()->stock_quantity);
+
+        $this->post(route('admin.products.variants.store', $product), [
+            'sku' => 'STOCK-TRANSFER-LARGE',
+            'title' => 'Large',
+            'attributes' => ['size' => 'Large'],
+            'price' => '15.00',
+            'is_active' => '1',
+        ])->assertRedirect();
+
+        $secondVariant = $product->variants()->where('sku', 'STOCK-TRANSFER-LARGE')->firstOrFail();
+        $this->assertSame(0, $secondVariant->inventory->quantity_on_hand);
+    }
+
+    public function test_activating_first_variant_transfers_legacy_stock_once(): void
+    {
+        $admin = $this->createConfirmedMfaAdmin();
+        $product = Product::factory()->create(['stock_quantity' => 8]);
+        $variant = $product->variants()->create([
+            'sku' => 'STOCK-ACTIVATE-001',
+            'title' => 'Regular',
+            'attributes' => ['size' => 'Regular'],
+            'price_minor' => 1000,
+            'is_active' => false,
+        ]);
+
+        $this->actingAs($admin)->patch(route('admin.variants.update', $variant), [
+            'sku' => $variant->sku,
+            'title' => $variant->title,
+            'attributes' => $variant->attributes,
+            'price' => '10.00',
+            'is_active' => '1',
+        ])->assertRedirect();
+
+        $this->assertSame(8, $variant->fresh()->inventory->quantity_on_hand);
+        $this->assertSame(0, $product->fresh()->stock_quantity);
+        $this->assertDatabaseHas('inventory_movements', [
+            'variant_id' => $variant->id,
+            'movement_type' => 'manual_adjustment',
+            'quantity' => 8,
+            'reason' => 'Initial stock transferred from product to first active variant',
+            'actor_id' => $admin->id,
+        ]);
     }
 
     public function test_admin_can_edit_product_and_unpublish_it(): void

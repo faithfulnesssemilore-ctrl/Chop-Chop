@@ -5,6 +5,7 @@ namespace App\Services\Orders;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\User;
+use App\Notifications\OrderStatusChanged;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -49,8 +50,13 @@ class OrderService
             ]);
 
             $lockedOrder->update(['status' => $nextStatus]);
+            $lockedOrder = $lockedOrder->refresh();
 
-            return $lockedOrder->refresh();
+            if ($lockedOrder->user_id !== null) {
+                $lockedOrder->user()->first()?->notify(new OrderStatusChanged($lockedOrder, $nextStatus));
+            }
+
+            return $lockedOrder;
         }, attempts: 3);
     }
 }

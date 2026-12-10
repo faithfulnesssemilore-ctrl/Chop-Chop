@@ -7,6 +7,7 @@ use App\Models\CartItem;
 use App\Models\Product;
 use App\Services\CartService;
 use App\Services\Payments\PaystackPaymentService;
+use App\Services\PromotionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 
 final class CartController extends Controller
 {
-    public function show(Request $request, PaystackPaymentService $paystack): View
+    public function show(Request $request, PaystackPaymentService $paystack, PromotionService $promotions): View
     {
         $cart = $this->resolveCart($request);
         $checkoutKey = $request->session()->get('checkout_idempotency_key');
@@ -34,14 +35,40 @@ final class CartController extends Controller
             $request->session()->put('checkout_idempotency_key', $checkoutKey);
         }
 
+        $promotionCode = $request->session()->get('promotion_code');
+        $promotionResult = $promotions->calculate($cart, is_string($promotionCode) ? $promotionCode : null);
+
         return view('pages.cart', [
             'cartItems' => $cartItems,
             'cartItemCount' => $cartItems->sum('quantity'),
-            'cartTotalCents' => $cartItems->sum(fn ($item): int => $item->display_unit_price_cents * $item->quantity),
+            'cartTotalCents' => $promotionResult['subtotal_cents'],
+            'promotionCode' => $promotionResult['promotion']?->code,
+            'discountCents' => $promotionResult['discount_cents'],
+            'checkoutTotalCents' => $promotionResult['total_cents'],
             'checkoutKey' => $checkoutKey,
             'paystackConfigured' => $paystack->isConfigured(),
             'savedAddresses' => $request->user()?->addresses()->orderByDesc('is_default')->get() ?? collect(),
         ]);
+    }
+
+    public function applyPromotion(Request $request, PromotionService $promotions): RedirectResponse
+    {
+        $validated = $request->validate([
+            'promotion_code' => ['required', 'string', 'max:50'],
+        ]);
+
+        $cart = $this->resolveCart($request);
+        $promotionResult = $promotions->calculate($cart, $validated['promotion_code']);
+        $request->session()->put('promotion_code', $promotionResult['promotion']->code);
+
+        return to_route('cart.show')->with('status', 'Promotion applied.');
+    }
+
+    public function removePromotion(Request $request): RedirectResponse
+    {
+        $request->session()->forget('promotion_code');
+
+        return to_route('cart.show')->with('status', 'Promotion removed.');
     }
 
     public function store(Request $request): JsonResponse

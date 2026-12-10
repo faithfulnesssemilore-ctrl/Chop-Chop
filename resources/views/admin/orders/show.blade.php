@@ -79,6 +79,19 @@
             </div>
         </section>
 
+        @if ($order->payment?->status === 'paid')
+            <section class="admin-panel mb-3">
+                <div class="admin-panel-header"><h2>Receipt</h2></div>
+                <div class="admin-panel-body d-grid gap-2">
+                    <a class="admin-button secondary" href="{{ route('admin.orders.receipt.download', $order) }}"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
+                    <form method="POST" action="{{ route('admin.orders.receipt.resend', $order) }}">
+                        @csrf
+                        <button class="admin-button" type="submit"><i class="fa-solid fa-envelope"></i> Email receipt</button>
+                    </form>
+                </div>
+            </section>
+        @endif
+
         <section class="admin-panel">
             <div class="admin-panel-header"><h2>Update fulfillment</h2></div>
             <div class="admin-panel-body">

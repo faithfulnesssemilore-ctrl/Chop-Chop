@@ -28,6 +28,7 @@
                 <span class="account-settings-nav-label">Account</span>
                 <a href="{{ route('account.index') }}"><i class="fas fa-grid-2" aria-hidden="true"></i> Overview</a>
                 <a href="{{ route('account.orders.index') }}"><i class="fas fa-receipt" aria-hidden="true"></i> Orders</a>
+                <a href="{{ route('account.notifications.index') }}"><i class="fas fa-bell" aria-hidden="true"></i> Notifications</a>
                 <a href="{{ route('account.addresses.index') }}"><i class="fas fa-location-dot" aria-hidden="true"></i> Addresses</a>
                 <a class="is-active" href="{{ route('account.settings') }}" aria-current="page"><i class="fas fa-sliders" aria-hidden="true"></i> Settings</a>
                 <a href="{{ route('account.security') }}"><i class="fas fa-shield-halved" aria-hidden="true"></i> Security &amp; MFA</a>

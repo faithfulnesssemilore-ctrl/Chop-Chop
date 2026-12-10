@@ -2555,8 +2555,10 @@ footer {
 .pdp-badge i { color: var(--secondary); margin-right: 5px; }
 .pdp-thumbnails { display: grid; grid-template-columns: repeat(2, 112px); gap: 10px; margin-top: 12px; }
 .pdp-thumb { height: 78px; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #fff; padding: 3px; }
+.pdp-thumb[hidden] { display: none; }
 .pdp-thumb.active { border-color: var(--primary); }
 .pdp-thumb img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
+.pdp-thumb-video { display: grid; width: 100%; height: 100%; place-content: center; gap: 4px; color: var(--primary); background: var(--cream2); font-size: 12px; }
 .pdp-summary { background: #fff; border: 1px solid #eee4d8; border-radius: 18px; padding: 24px; box-shadow: 0 12px 36px rgba(80, 48, 20, .07); }
 .pdp-eyebrow, .pdp-recommendations-heading span { color: var(--primary); text-transform: uppercase; font-size: .68rem; font-weight: 800; letter-spacing: .08em; }
 .pdp-summary h1 { font-family: "Playfair Display", serif; color: var(--dark); font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.12; margin: 6px 0 0; }

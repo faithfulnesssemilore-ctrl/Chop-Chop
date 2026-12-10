@@ -2,13 +2,16 @@
 
 use App\Http\Controllers\Account\AccountController;
 use App\Http\Controllers\Account\AddressController;
+use App\Http\Controllers\Account\NotificationController as AccountNotificationController;
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\Account\WishlistController;
 use App\Http\Controllers\Admin\AdminAuditLogController;
 use App\Http\Controllers\Admin\AdminInventoryController;
+use App\Http\Controllers\Admin\AdminNotificationController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductImageController;
 use App\Http\Controllers\Admin\AdminProductVariantController;
+use App\Http\Controllers\Admin\AdminPromotionController;
 use App\Http\Controllers\Admin\AdminReservationController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BulkProductImportController;
@@ -23,6 +26,7 @@ use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\Payments\PaystackController;
+use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
@@ -40,10 +44,16 @@ Route::patch('/cart/items/{product:slug}', [CartController::class, 'update'])->n
 Route::delete('/cart/items/{product:slug}', [CartController::class, 'destroy'])->name('cart.items.destroy');
 Route::patch('/cart/line-items/{cartItem}', [CartController::class, 'updateLineItem'])->name('cart.line-items.update');
 Route::delete('/cart/line-items/{cartItem}', [CartController::class, 'destroyLineItem'])->name('cart.line-items.destroy');
+Route::post('/cart/promotion', [CartController::class, 'applyPromotion'])
+    ->middleware('throttle:10,1')
+    ->name('cart.promotion.apply');
+Route::delete('/cart/promotion', [CartController::class, 'removePromotion'])
+    ->name('cart.promotion.remove');
 Route::post('/checkout', [CheckoutController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('checkout.store');
 Route::get('/orders/{order:uuid}', [CheckoutController::class, 'show'])->name('orders.show');
+Route::get('/orders/{order}/receipt', [ReceiptController::class, 'download'])->name('orders.receipt.download');
 Route::post('/orders/{order:uuid}/pay', [PaystackController::class, 'retry'])
     ->middleware('throttle:10,1')
     ->name('orders.pay');
@@ -65,6 +75,9 @@ Route::middleware(['auth', 'verified', 'account.active'])
         Route::get('/', [AccountController::class, 'index'])->name('index');
         Route::get('/settings', [AccountController::class, 'settings'])->name('settings');
         Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
+        Route::get('/notifications', [AccountNotificationController::class, 'index'])->name('notifications.index');
+        Route::post('/notifications/read-all', [AccountNotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::post('/notifications/{notification}/read', [AccountNotificationController::class, 'read'])->name('notifications.read');
         Route::get('/addresses', [AddressController::class, 'index'])->name('addresses.index');
         Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
         Route::patch('/addresses/{address}', [AddressController::class, 'update'])->name('addresses.update');
@@ -139,12 +152,6 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
             ->middleware(['can:manage_products', 'throttle:10,1'])
             ->name('products.import.store');
 
-        Route::post('/products/{product}/variants', [AdminProductVariantController::class, 'store'])
-            ->middleware('can:manage_products')
-            ->name('products.variants.store');
-        Route::patch('/variants/{variant}', [AdminProductVariantController::class, 'update'])
-            ->middleware('can:manage_products')
-            ->name('variants.update');
         Route::get('/reservations', [AdminReservationController::class, 'index'])
             ->middleware('can:manage_reservations')
             ->name('reservations.index');
@@ -152,6 +159,23 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
             ->middleware('can:manage_reservations')
             ->name('reservations.status');
 
+        Route::get('/notifications', [AdminNotificationController::class, 'index'])
+            ->middleware('can:manage_store_settings')
+            ->name('notifications.index');
+        Route::post('/notifications', [AdminNotificationController::class, 'store'])
+            ->middleware(['can:manage_store_settings', 'throttle:5,1'])
+            ->name('notifications.store');
+
+        Route::resource('promotions', AdminPromotionController::class)
+            ->only(['index', 'create', 'store', 'edit', 'update'])
+            ->middleware('can:manage_store_settings');
+
+        Route::post('/products/{product}/variants', [AdminProductVariantController::class, 'store'])
+            ->middleware('can:manage_products')
+            ->name('products.variants.store');
+        Route::patch('/variants/{variant}', [AdminProductVariantController::class, 'update'])
+            ->middleware('can:manage_products')
+            ->name('variants.update');
         Route::get('/inventory', [AdminInventoryController::class, 'index'])
             ->middleware('can:manage_inventory')
             ->name('inventory.index');
@@ -164,6 +188,12 @@ Route::middleware(['auth', 'verified', 'account.active', 'privileged.mfa'])
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
             ->middleware('can:manage_orders')
             ->name('orders.show');
+        Route::get('/orders/{order}/receipt', [ReceiptController::class, 'adminDownload'])
+            ->middleware('can:manage_orders')
+            ->name('orders.receipt.download');
+        Route::post('/orders/{order}/receipt/resend', [ReceiptController::class, 'resend'])
+            ->middleware(['can:manage_orders', 'throttle:10,1'])
+            ->name('orders.receipt.resend');
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->middleware('can:manage_orders')
             ->name('orders.status');

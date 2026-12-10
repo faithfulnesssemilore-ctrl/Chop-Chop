@@ -68,7 +68,8 @@ class PaystackPaymentTest extends TestCase
         $this->assertSame('pending', $order->payment->status);
         $this->assertSame('https://checkout.paystack.com/test-authorization', $attempt->authorization_url);
         $this->assertDatabaseHas('orders', ['total_cents' => 2598]);
-        $this->assertSame(1, $product->fresh()->stock_quantity);
+        $this->assertSame(3, $product->fresh()->stock_quantity);
+        $this->assertFalse(Order::query()->firstOrFail()->items()->firstOrFail()->stock_deducted);
 
         Http::assertSent(fn (HttpRequest $request): bool => $request->url() === 'https://api.paystack.co/transaction/initialize'
             && $request->hasHeader('Authorization', 'Bearer sk_test_for_tests_only')
@@ -113,6 +114,7 @@ class PaystackPaymentTest extends TestCase
             'is_active' => true,
             'is_default' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 3]);
         $this->addProductToCart($product, 2, $variant->id);
         $this->post(route('checkout.store'), $this->checkoutData())->assertRedirect('https://checkout.paystack.com/test-authorization');
         $order = Order::query()->firstOrFail();
@@ -136,6 +138,35 @@ class PaystackPaymentTest extends TestCase
         $this->get($callbackUrl)->assertRedirect(route('orders.show', ['order' => $order->uuid]));
         $this->assertSame(1, Inventory::query()->where('variant_id', $variant->id)->value('quantity_on_hand'));
         $this->assertDatabaseCount('order_status_histories', 1);
+    }
+
+    public function test_verified_paystack_callback_deducts_legacy_stock_once(): void
+    {
+        $this->configurePaystack();
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://api.paystack.co/transaction/initialize' => $this->initializeResponse(),
+            'https://api.paystack.co/transaction/verify/*' => fn (HttpRequest $request) => $this->verificationResponse($request, 2000),
+        ]);
+        $product = Product::factory()->create(['price_cents' => 1000, 'stock_quantity' => 3]);
+        $this->addProductToCart($product, 2);
+        $this->post(route('checkout.store'), $this->checkoutData())
+            ->assertRedirect('https://checkout.paystack.com/test-authorization');
+        $order = Order::query()->firstOrFail();
+        $attempt = PaymentAttempt::query()->firstOrFail();
+
+        $this->assertSame(3, $product->fresh()->stock_quantity);
+        $this->assertFalse($order->items()->firstOrFail()->stock_deducted);
+
+        $callbackUrl = route('payments.paystack.callback', ['reference' => $attempt->reference]);
+        $this->get($callbackUrl)->assertRedirect(route('orders.show', ['order' => $order->uuid]));
+
+        $this->assertSame('paid', $order->fresh()->status);
+        $this->assertSame(1, $product->fresh()->stock_quantity);
+        $this->assertTrue($order->items()->firstOrFail()->stock_deducted);
+
+        $this->get($callbackUrl)->assertRedirect(route('orders.show', ['order' => $order->uuid]));
+        $this->assertSame(1, $product->fresh()->stock_quantity);
     }
 
     public function test_expired_unpaid_order_releases_variant_and_legacy_product_stock(): void
@@ -251,6 +282,7 @@ class PaystackPaymentTest extends TestCase
             'price_minor' => 1000,
             'is_active' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 3]);
         $this->addProductToCart($product, 2, $variant->id);
         $this->post(route('checkout.store'), $this->checkoutData())->assertRedirect('https://checkout.paystack.com/test-authorization');
         $order = Order::query()->firstOrFail();

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Cart;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\CampaignAnnouncement;
 use App\Notifications\EmailVerificationOtp;
 use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\RoleSeeder;
@@ -251,6 +252,93 @@ class IamFoundationTest extends TestCase
             ->assertOk()
             ->assertDontSee('Staff sign in')
             ->assertDontSee(route('admin.login'));
+    }
+
+    public function test_customer_notification_center_marks_only_owned_notifications_as_read(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+        $otherCustomer = User::factory()->create(['email_verified_at' => now()]);
+        $otherCustomer->assignRole('customer');
+
+        $customer->notify(new CampaignAnnouncement('Weekend Sale', 'Save on selected meals.', '/products'));
+        $notification = $customer->notifications()->firstOrFail();
+
+        $this->actingAs($otherCustomer)
+            ->post(route('account.notifications.read', $notification))
+            ->assertNotFound();
+
+        $this->assertNull($notification->fresh()->read_at);
+
+        $this->actingAs($customer)
+            ->get(route('account.notifications.index'))
+            ->assertOk()
+            ->assertSee('Weekend Sale')
+            ->assertSee('Save on selected meals.');
+
+        $this->actingAs($customer)
+            ->post(route('account.notifications.read', $notification))
+            ->assertRedirect('/products');
+
+        $this->assertNotNull($notification->fresh()->read_at);
+    }
+
+    public function test_customer_notification_redirect_rejects_external_destinations(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+        $customer->notify(new CampaignAnnouncement('Unsafe link', 'Check this message.', '//outside.example/path'));
+        $notification = $customer->notifications()->firstOrFail();
+
+        $this->actingAs($customer)
+            ->post(route('account.notifications.read', $notification))
+            ->assertRedirect(route('account.notifications.index'));
+    }
+
+    public function test_super_admin_can_send_customer_announcements(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $superAdmin = User::factory()->create(['email_verified_at' => now()]);
+        $superAdmin->forceFill([
+            'two_factor_secret' => Crypt::encryptString('test-two-factor-secret'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+        $superAdmin->assignRole('super_admin');
+        $customer = User::factory()->create();
+        $customer->assignRole('customer');
+        Notification::fake();
+
+        $this->actingAs($superAdmin)
+            ->get(route('admin.notifications.index'))
+            ->assertOk()
+            ->assertSee('Send announcement');
+
+        $this->post(route('admin.notifications.store'), [
+            'audience' => 'customers',
+            'title' => 'Weekend offer',
+            'message' => 'Save on selected meals.',
+        ])
+            ->assertRedirect()
+            ->assertSessionHas('status', 'Announcement sent to 1 users.');
+
+        Notification::assertSentTo($customer, CampaignAnnouncement::class);
+    }
+
+    public function test_customer_cannot_send_admin_announcements(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+
+        $this->actingAs($customer)
+            ->post(route('admin.notifications.store'), [
+                'audience' => 'all',
+                'title' => 'Not allowed',
+                'message' => 'Only authorized staff may send this.',
+            ])
+            ->assertForbidden();
     }
 
     public function test_register_page_offers_google_sign_up(): void

@@ -5,6 +5,7 @@ namespace App\Services\Admin;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\Audit\AuditLogService;
+use App\Services\PublicStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,8 @@ use ZipArchive;
 
 class BulkProductImportService
 {
+    public function __construct(private readonly PublicStorageService $publicStorage) {}
+
     private const PRODUCT_HEADERS = [
         'product_code',
         'name',
@@ -489,16 +492,7 @@ class BulkProductImportService
 
     public function persistentStorageAvailable(): bool
     {
-        $disk = config('filesystems.disks.public');
-
-        return ! app()->environment('production') || (
-            ($disk['driver'] ?? null) === 's3'
-            && filled($disk['bucket'] ?? null)
-            && filled($disk['url'] ?? null)
-            && filled($disk['key'] ?? null)
-            && filled($disk['secret'] ?? null)
-            && filled($disk['region'] ?? null)
-        );
+        return $this->publicStorage->persistentPublicDiskAvailable();
     }
 
     private function moneyToMinorUnits(string $amount): int

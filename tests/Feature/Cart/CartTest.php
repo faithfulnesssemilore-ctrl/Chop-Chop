@@ -145,12 +145,15 @@ class CartTest extends TestCase
 
     private function createVariant(Product $product, string $sku, string $size, int $price): ProductVariant
     {
-        return $product->variants()->create([
+        $variant = $product->variants()->create([
             'sku' => $sku,
             'title' => $size,
             'attributes' => ['size' => $size],
             'price_minor' => $price,
             'is_active' => true,
         ]);
+        $variant->inventory()->update(['quantity_on_hand' => 5]);
+
+        return $variant;
     }
 }

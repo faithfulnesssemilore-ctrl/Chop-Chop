@@ -101,6 +101,10 @@
             @can('manage_products')
                 <a class="admin-nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box"></i><span>Products</span></a>
             @endcan
+            @can('manage_store_settings')
+                <a class="admin-nav-link {{ request()->routeIs('admin.promotions.*') ? 'active' : '' }}" href="{{ route('admin.promotions.index') }}"><i class="fa-solid fa-tags"></i><span>Promotions</span></a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.notifications.*') ? 'active' : '' }}" href="{{ route('admin.notifications.index') }}"><i class="fa-solid fa-bullhorn"></i><span>Notifications</span></a>
+            @endcan
             @can('manage_roles')
                 <a class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}"><i class="fa-solid fa-users-gear"></i><span>Accounts</span></a>
             @endcan

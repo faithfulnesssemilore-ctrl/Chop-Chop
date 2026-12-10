@@ -7,14 +7,21 @@ use App\Http\Requests\Admin\StoreProductImageRequest;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Services\PublicStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class AdminProductImageController extends Controller
 {
-    public function store(StoreProductImageRequest $request, Product $product): RedirectResponse
+    public function store(StoreProductImageRequest $request, Product $product, PublicStorageService $publicStorage): RedirectResponse
     {
+        abort_unless(
+            $publicStorage->persistentPublicDiskAvailable(),
+            503,
+            'Configure persistent public object storage before uploading product media in production.',
+        );
+
         $data = $request->validated();
 
         if (! empty($data['variant_id'])) {

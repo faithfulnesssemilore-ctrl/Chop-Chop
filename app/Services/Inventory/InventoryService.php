@@ -6,6 +6,7 @@ use App\Models\Inventory;
 use App\Models\InventoryMovement;
 use App\Models\InventoryReservation;
 use App\Models\InventoryReservationItem;
+use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\Product;
 use App\Models\ProductVariant;
@@ -180,6 +181,41 @@ class InventoryService
         }, attempts: 3);
     }
 
+    public function confirmLegacyProductStock(Order $order): bool
+    {
+        $items = $order->items()
+            ->whereNull('variant_id')
+            ->where('stock_deducted', false)
+            ->orderBy('product_id')
+            ->get();
+
+        if ($items->isEmpty()) {
+            return true;
+        }
+
+        $products = Product::query()
+            ->whereKey($items->pluck('product_id')->filter()->unique())
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('id');
+
+        foreach ($items as $item) {
+            $product = $products->get($item->product_id);
+
+            if ($product === null || $product->stock_quantity < $item->quantity) {
+                return false;
+            }
+        }
+
+        foreach ($items as $item) {
+            $products->get($item->product_id)->decrement('stock_quantity', $item->quantity);
+            $item->update(['stock_deducted' => true]);
+        }
+
+        return true;
+    }
+
     public function releaseExpiredReservations(): int
     {
         return DB::transaction(function (): int {
@@ -211,10 +247,11 @@ class InventoryService
 
                     $order = $reservation->order;
                     if ($order !== null && $order->payment?->status !== 'paid') {
-                        foreach ($order->items->whereNull('variant_id') as $orderItem) {
+                        foreach ($order->items->whereNull('variant_id')->where('stock_deducted', true) as $orderItem) {
                             if ($orderItem->product_id !== null) {
                                 Product::query()->whereKey($orderItem->product_id)->increment('stock_quantity', $orderItem->quantity);
                             }
+                            $orderItem->update(['stock_deducted' => false]);
                         }
 
                         if ($order->payment !== null) {

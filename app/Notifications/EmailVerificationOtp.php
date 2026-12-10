@@ -2,13 +2,14 @@
 
 namespace App\Notifications;
 
+use App\Notifications\Concerns\UsesBrandedEmail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class EmailVerificationOtp extends Notification
 {
-    use Queueable;
+    use Queueable, UsesBrandedEmail;
 
     public function __construct(private readonly string $code) {}
 
@@ -27,12 +28,15 @@ class EmailVerificationOtp extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
-            ->subject('Verify your email address')
-            ->greeting('Verify your email')
-            ->line('Use this verification code. It expires in 10 minutes.')
-            ->line('**'.$this->code.'**')
-            ->line('If you did not create an account, you can ignore this email.');
+        return $this->brandedMailMessage(
+            subject: 'Verify your email address',
+            eyebrow: 'ACCOUNT SECURITY',
+            title: 'Verify your email',
+            greeting: 'Welcome to Chop Chop Naija.',
+            message: 'Enter the one-time code below to verify your email address. It expires in 10 minutes.',
+            code: $this->code,
+            footerNote: 'If you did not create an account, you can ignore this message.',
+        );
     }
 
     /**

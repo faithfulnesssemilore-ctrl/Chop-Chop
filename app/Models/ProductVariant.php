@@ -41,7 +41,20 @@ class ProductVariant extends Model
                 Inventory::query()->firstOrCreate(
                     ['variant_id' => $variant->id],
                     [
-                        'quantity_on_hand' => $variant->product->stock_quantity,
+                        'quantity_on_hand' => 0,
+                        'reserved_quantity' => 0,
+                        'low_stock_threshold' => 5,
+                    ],
+                );
+            }
+        });
+
+        static::updated(function (ProductVariant $variant): void {
+            if ($variant->is_active) {
+                Inventory::query()->firstOrCreate(
+                    ['variant_id' => $variant->id],
+                    [
+                        'quantity_on_hand' => 0,
                         'reserved_quantity' => 0,
                         'low_stock_threshold' => 5,
                     ],

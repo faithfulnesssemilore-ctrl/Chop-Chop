@@ -121,6 +121,36 @@ class ExampleTest extends TestCase
         $this->assertSame(1, Newsletter::query()->count());
     }
 
+    public function test_reservation_creation_notifies_admin_and_super_admin_accounts(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $customer = User::factory()->create(['email_verified_at' => now()]);
+        $customer->assignRole('customer');
+        $admin = User::factory()->create(['email_verified_at' => now()]);
+        $admin->assignRole('admin');
+
+        $this->actingAs($customer)->post(route('reservations.store'), [
+            'phone' => '+2348000000000',
+            'guests' => 4,
+            'date' => now()->addDay()->toDateString(),
+            'time' => '19:00',
+            'special_requests' => 'Window seat.',
+        ])->assertSessionHas('success');
+
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_type' => User::class,
+            'notifiable_id' => $admin->id,
+        ]);
+        $this->assertDatabaseHas('reservations', [
+            'user_id' => $customer->id,
+            'status' => 'pending',
+        ]);
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_type' => User::class,
+            'notifiable_id' => $customer->id,
+        ]);
+    }
+
     public function test_duplicate_newsletter_signup_does_not_create_duplicate_rows(): void
     {
         $this->post(route('newsletter.store'), [

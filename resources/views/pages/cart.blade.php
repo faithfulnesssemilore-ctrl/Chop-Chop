@@ -60,9 +60,32 @@
                 <div class="col-lg-5">
                     <div class="store-checkout-panel">
                         <h2 class="h4 mb-3">Checkout</h2>
-                        <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
+                        <form action="{{ route('cart.promotion.apply') }}" method="POST" class="d-flex gap-2 mb-3">
+                            @csrf
+                            <label class="visually-hidden" for="promotion-code">Promotion code</label>
+                            <input id="promotion-code" name="promotion_code" class="form-control" maxlength="50" value="{{ old('promotion_code', $promotionCode) }}" placeholder="Promotion code">
+                            <button type="submit" class="btn btn-outline-dark">Apply</button>
+                        </form>
+                        @if ($promotionCode)
+                            <form action="{{ route('cart.promotion.remove') }}" method="POST" class="mb-3">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Remove {{ $promotionCode }}</button>
+                            </form>
+                        @endif
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
                             <span>Subtotal</span>
                             <strong>₦{{ number_format($cartTotalCents / 100, 2) }}</strong>
+                        </div>
+                        @if ($discountCents > 0)
+                            <div class="d-flex justify-content-between border-bottom pb-2 mb-2 text-success">
+                                <span>Discount</span>
+                                <strong>-₦{{ number_format($discountCents / 100, 2) }}</strong>
+                            </div>
+                        @endif
+                        <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
+                            <span>Total</span>
+                            <strong>₦{{ number_format($checkoutTotalCents / 100, 2) }}</strong>
                         </div>
                         @if ($paystackConfigured)
                             <p class="small text-secondary">Secure payment is processed by CHeckOut. Your order is confirmed after payment verification.</p>
@@ -72,6 +95,9 @@
                         <form action="{{ route('checkout.store') }}" method="POST" class="vstack gap-3">
                             @csrf
                             <input type="hidden" name="idempotency_key" value="{{ $checkoutKey }}">
+                            @if ($promotionCode)
+                                <input type="hidden" name="promotion_code" value="{{ $promotionCode }}">
+                            @endif
                             <div>
                                 <label class="form-label" for="customer-name">Full name</label>
                                 <input class="form-control" id="customer-name" name="customer_name" value="{{ old('customer_name', auth()->user()?->name) }}" autocomplete="name" required maxlength="255">
@@ -96,7 +122,7 @@
                                 @endif
                                 <textarea class="form-control" id="delivery-address" name="delivery_address" rows="3" autocomplete="street-address" required maxlength="2000">{{ old('delivery_address') }}</textarea>
                             </div>
-                            <button class="btn-red w-100 justify-content-center" type="submit" @disabled(! $paystackConfigured)>Continue to Paystack · ₦{{ number_format($cartTotalCents / 100, 2) }}</button>
+                            <button class="btn-red w-100 justify-content-center" type="submit" @disabled(! $paystackConfigured)>Continue to Paystack · ₦{{ number_format($checkoutTotalCents / 100, 2) }}</button>
                         </form>
                     </div>
                 </div>

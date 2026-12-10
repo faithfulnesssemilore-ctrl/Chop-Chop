@@ -29,7 +29,15 @@ final class CheckoutController extends Controller
             'customer_email' => ['required', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'max:40'],
             'delivery_address' => ['required', 'string', 'max:2000'],
+            'promotion_code' => ['nullable', 'string', 'max:50'],
         ]);
+
+        if (! isset($validated['promotion_code']) || trim($validated['promotion_code']) === '') {
+            $sessionCode = $request->session()->get('promotion_code');
+            if (is_string($sessionCode) && trim($sessionCode) !== '') {
+                $validated['promotion_code'] = $sessionCode;
+            }
+        }
 
         if (isset($validated['address_id'])) {
             $address = $request->user()?->addresses()->whereKey($validated['address_id'])->firstOrFail();

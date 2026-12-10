@@ -15,6 +15,7 @@ final class OrderItem extends Model
         'quantity',
         'unit_price_cents',
         'line_total_cents',
+        'stock_deducted',
     ];
 
     protected function casts(): array
@@ -23,6 +24,7 @@ final class OrderItem extends Model
             'quantity' => 'integer',
             'unit_price_cents' => 'integer',
             'line_total_cents' => 'integer',
+            'stock_deducted' => 'boolean',
         ];
     }
 

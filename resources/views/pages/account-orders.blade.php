@@ -26,7 +26,12 @@
                                     <td>{{ $order->created_at->format('M j, Y') }}</td>
                                     <td><span class="badge text-bg-light border">{{ str($order->status)->replace('_', ' ')->title() }}</span></td>
                                     <td>₦{{ number_format($order->total_cents / 100, 2) }}</td>
-                                    <td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{{ route('orders.show', $order) }}">View</a></td>
+                                    <td class="text-end">
+                                        @if ($order->payment?->status === 'paid')
+                                            <a class="btn btn-sm btn-outline-dark me-1" href="{{ route('orders.receipt.download', $order) }}">Receipt</a>
+                                        @endif
+                                        <a class="btn btn-sm btn-outline-dark" href="{{ route('orders.show', $order) }}">View</a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr><td colspan="5" class="text-center py-5 text-secondary">You have not placed any orders yet.</td></tr>

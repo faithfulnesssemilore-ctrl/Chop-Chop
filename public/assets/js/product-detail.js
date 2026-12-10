@@ -20,6 +20,47 @@
         }).format(cents / 100);
     }
 
+    function showGalleryMedia(button) {
+        var image = document.getElementById('pdp-main-image');
+        var video = document.getElementById('pdp-main-video');
+
+        if (button.dataset.mediaType === 'video') {
+            video.replaceChildren();
+            var source = document.createElement('source');
+            source.src = button.dataset.mediaUrl;
+            source.type = button.dataset.mediaMime || 'video/mp4';
+            video.appendChild(source);
+            image.hidden = true;
+            video.hidden = false;
+            video.load();
+            return;
+        }
+
+        video.pause();
+        video.replaceChildren();
+        video.hidden = true;
+        image.src = button.dataset.mediaUrl;
+        image.hidden = false;
+    }
+
+    function showGalleryForVariant(variantId) {
+        var thumbnails = Array.from(document.querySelectorAll('.pdp-thumb'));
+        var visibleThumbnails = thumbnails.filter(function (button) {
+            var visible = !button.dataset.variantId || button.dataset.variantId === variantId;
+            button.hidden = !visible;
+            button.classList.remove('active');
+            return visible;
+        });
+        var selectedThumbnail = visibleThumbnails.find(function (button) {
+            return button.dataset.variantId === variantId;
+        }) || visibleThumbnails[0];
+
+        if (selectedThumbnail) {
+            selectedThumbnail.classList.add('active');
+            showGalleryMedia(selectedThumbnail);
+        }
+    }
+
     function recalculate() {
         var selectedVariant = document.querySelector('.variant-option.active');
         var unitPrice = selectedVariant
@@ -50,6 +91,7 @@
             document.querySelectorAll('.variant-option').forEach(function (item) { item.classList.remove('active'); });
             button.classList.add('active');
             state.variantId = button.dataset.variantId;
+            showGalleryForVariant(state.variantId);
             recalculate();
         });
     });
@@ -72,7 +114,7 @@
         button.addEventListener('click', function () {
             document.querySelectorAll('.pdp-thumb').forEach(function (item) { item.classList.remove('active'); });
             button.classList.add('active');
-            document.getElementById('pdp-main-image').src = button.dataset.image;
+            showGalleryMedia(button);
         });
     });
 
